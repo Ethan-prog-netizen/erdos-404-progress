@@ -4,3 +4,6 @@ import Erdos404.UnboundedMultiRow
 import Erdos404.CriticalPrimeTwoBase
 import Erdos404.CriticalPrimeTwoPoly
 import Erdos404.CriticalPrimeTwo
+import Erdos404.HankelShortProducts
+import Erdos404.SuperpolyFixedStart
+import Erdos404.Q3TransferAndL2

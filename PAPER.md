@@ -1,7 +1,7 @@
-# Erdős Problem #404: Zero Measure at Critical Prime $p = 2$, Nowhere-Denseness of $K_p$, Universal Multi-Row Lifting, and Odd-Prime Reductions in Lean 4
+# Erdős Problem #404: Zero Measure at Critical Prime $p = 2$, Superpolynomial Fixed-Start Divisibility via Elementary Hankel Matrices, Nowhere-Denseness of $K_p$, and Multi-Row Lifting in Lean 4
 
 **Author:** Ethan Cheung Wang  
-**Formal Verification:** Lean 4 `v4.33.1` + Mathlib (`v4.33.1`), 7,010 lines across 6 modules, **57 public theorems**, zero `sorry`, zero custom `axiom`, zero `native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only.  
+**Formal Verification:** Lean 4 `v4.33.1` + Mathlib (`v4.33.1`), 10,828 lines across 10 files (9 modules), **95 public theorems**, zero `sorry`, zero custom `axiom`, zero `native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only.  
 **Repository:** [Ethan-prog-netizen/erdos-404-progress](https://github.com/Ethan-prog-netizen/erdos-404-progress)
 
 ---
@@ -14,13 +14,16 @@ be the supremum of $p$-adic valuations of finite sums of distinct factorials sta
 $$K_p = \left\{x \in \mathbb{Z}_p : \forall M \in \mathbb{N},\ \exists S \subseteq \mathbb{N}_{\ge 1}\text{ finite},\ p^M \mid 1 + \sum_{i \in S} \prod_{u=1}^i (x + u)\right\}$$
 be the compact $p$-adic set of starts admitting arbitrarily high normalized factorial-sum valuations. Erdős and Graham (1980) asked how $f(a, p)$ grows (Question 1) and whether there exists a fixed prime $p$ and $a \ge 1$ with $f(a, p) = \infty$ (Question 3).
 
-**Scope Notice.** Question 3 (existence of an integer $a \ge 1$ and prime $p$ with $f(a, p) = \infty$) remains **open**, as does deciding whether $K_2 \cap \mathbb{Z}_{>0} = \emptyset$. This paper establishes and fully machine-checks in Lean 4 three unconditional structural pillars toward Erdős Problem #404:
+**Scope Notice.** Question 3 (existence of an integer $a \ge 1$ and prime $p$ with $f(a, p) = \infty$) remains **open**, as does deciding whether $K_2 \cap \mathbb{Z}_{>0} = \emptyset$. This paper establishes and fully machine-checks in Lean 4 four unconditional structural pillars toward Erdős Problem #404:
 
-1. **Unconditional Resolution at Critical Prime $p = 2$ for Almost All Integers (Part III-A):** Whereas Branch (Nov 2026) and Davis (Dec 2026) proved positive Haar measure $\mu(K_p) > 0$ for every odd prime $p \ge 3$ (with $\mu(K_p) = 1 - p^{-1+o(1)} \to 1$), we prove unconditionally—from elementary integer polynomials, Hensel root counting, a Forced-Bit Lemma, and Cantor compactness, without external measure theory—that at critical $p = 2$ the measure collapses completely to zero:
+1. **Unconditional Resolution at Critical Prime $p = 2$ for Almost All Integers & Quantitative Sub-$\omega(a)$ Tightness (Parts III-A & IV):** Whereas Branch (Nov 2026) and Davis (Dec 2026) proved positive Haar measure $\mu(K_p) > 0$ for every odd prime $p \ge 3$ (with $\mu(K_p) = 1 - p^{-1+o(1)} \to 1$), we prove unconditionally—from elementary integer polynomials, Hensel root counting, a Forced-Bit Lemma, and Cantor compactness, without external measure theory—that at critical $p = 2$ the measure collapses completely to zero:
    $$\lim_{M \to \infty} \frac{|K_2^{(M)}|}{2^M} = 0, \qquad \lim_{Y \to \infty} \frac{\#\{a \in [1, Y] : f(a, 2) = \infty\}}{Y} = 0.$$
-   Thus $f(a, 2) < \infty$ holds for **100% of positive integers (natural density 1)**, establishing a sharp phase transition between $p = 2$ ($\mu(K_2) = 0$) and all odd primes $p \ge 3$ ($\mu(K_p) > 0$).
-2. **Universal Nowhere-Denseness of $K_p$ and Exact Infinite Freeze Families (Part I):** For **every** prime $p$ (odd or even), every $p$-adic ball $x_0 + p^r \mathbb{Z}$ contains an explicit infinite arithmetic progression on which $f(a, p) < \infty$. Hence $K_p$ has **empty interior in $\mathbb{Z}_p$** for every $p$, showing that no pure $p$-adic ball or positive-measure argument can locate a positive integer in $K_p$. We also certify König's compactness equivalence for Question 3 and four exact closed-form infinite families of finite $f(a, p)$.
-3. **Universal Multi-Row Jump Induction & Infinite-Horizon Odd-Prime Reductions (Parts II & III-B):** We break the single-row lifting wall $r \le \lfloor p \log_p 2 \rfloor$ universally via $L$-row carry windows, prove kernel-certified breakouts at $p = 5$ ($f(1,5), f(3,5) \ge 30$; $f(2,5) = f(4,5) = 0$) and deterministic zero-float records up to $f(a, 19) \ge 2{,}613{,}659$, remove both the $L < p$ and finite-$R$ ceilings in an unbounded multi-row Q3 reduction, and prove an exact global primitive Fourier $L^1$ decomposition showing that $\sum_{k=1}^\infty S_k(p) < 1$ implies $f(1, p) = \infty$.
+   Thus $f(a, 2) < \infty$ holds for **100% of positive integers (natural density 1)**, and moreover for **every** diverging function $\omega : \mathbb{N} \to \mathbb{N}$, natural density $1$ of positive integers $a$ satisfy $f(a, 2) < v_2(a!) + \omega(a)$ (`erdos404_p2_almost_all_sub_omega`), establishing a sharp phase transition between $p = 2$ ($\mu(K_2) = 0$) and all odd primes $p \ge 3$ ($\mu(K_p) > 0$).
+2. **Unconditional Superpolynomial Fixed-Start Divisibility Across a $1 - p^{-1/10}$ Fraction of the First Row via Elementary Hankel Matrices (Part IV-A/B):** Developing a completely self-contained elementary Hankel short-product coverage engine (`short_rising_prod_covers_mod`, using only Stirling numbers of the second kind, Pascal conjugation, symmetric Hankel rank-drop monotonicity, Lagrange interpolation, and elementary cosine-product Fourier decay—with zero external exponential-sum or Weil-bound black boxes), we give the first Lean 4 kernel-verified proof that for all sufficiently large primes $p$ and **every** start $1 \le a \le p - p^{9/10} - 1$ (strictly extending the $1 \le a \le p/2$ range to a $1 - p^{-1/10}$ fraction of the entire first row),
+   $$f(a, p) \ge \exp\!\left(\frac{1}{100}\,\frac{(\log p)^2}{\log\log p}\right),$$
+   beating every fixed power $p^D$ unconditionally (`erdos404_fixed_start_power_saving_first_row`, `erdos404_fixed_start_almost_all_first_row`, `erdos404_fixed_start_superpoly`, `erdos404_fixed_start_beats_every_power`).
+3. **Universal Nowhere-Denseness of $K_p$ and Exact Infinite Freeze Families (Part I):** For **every** prime $p$ (odd or even), every $p$-adic ball $x_0 + p^r \mathbb{Z}$ contains an explicit infinite arithmetic progression on which $f(a, p) < \infty$. Hence $K_p$ has **empty interior in $\mathbb{Z}_p$** for every $p$, showing that no pure $p$-adic ball or positive-measure argument can locate a positive integer in $K_p$. We also certify König's compactness equivalence for Question 3 and four exact closed-form infinite families of finite $f(a, p)$.
+4. **Universal Multi-Row Jump Induction & Exact Odd-Prime Question 3 Frontier (Parts II, III-B & IV-C):** We break the single-row lifting wall $r \le \lfloor p \log_p 2 \rfloor$ universally via $L$-row carry windows, prove kernel-certified breakouts at $p = 5$ ($f(1,5), f(3,5) \ge 30$; $f(2,5) = f(4,5) = 0$) and deterministic zero-float records up to $f(a, 19) \ge 2{,}613{,}659$, remove both the $L < p$ and finite-$R$ ceilings in an unbounded multi-row Q3 reduction, prove an exact Ruelle transfer-operator formulation $(\mathcal{L}_{p,k-1}\cdots\mathcal{L}_{p,0}\mathbf{1})(0) = 1 + \sum_{j=1}^k S_j(p)$, establish a purely arithmetic cosine-free Parseval collision-excess criterion for Question 3 (empirically summing to `0.205` at $p = 11$, `0.029` at $p = 13$, `0.004` at $p = 17$), and prove an exact half-integer coprime spike obstruction ruling out fixed-step $L^\infty$ transfer contraction.
 
 ---
 
@@ -219,7 +222,90 @@ For every prime $p$ and $M \ge 1$, the full nonzero Fourier $L^1$ norm of $\{2!,
 
 ---
 
-## 5. Open Frontier and Reproducibility
+## 5. Part IV: Elementary Hankel Short-Product Engine, Superpolynomial Fixed-Start Divisibility, and Quantitative $p = 2$ Tightness
 
-- **What remains open:** (1) Proving $\sum_{k=1}^\infty S_k(p) < 1$ analytically for some fixed odd prime $p$ (e.g. $p = 7$ or $p = 11$), or proving uniform multi-row coverage in Theorem 4.2, would settle Question 3 ($f(1, p) = \infty$). (2) At $p = 2$, deciding whether the zero-measure set $K_2$ contains any positive integer at all ($K_2 \cap \mathbb{Z}_{>0} = \emptyset$?) remains open.
-- **Verification & Audit:** All 6 Lean 4 modules (`Erdos404.lean`, `Foundations.lean`, `MultiRowLifting.lean`, `UnboundedMultiRow.lean`, `CriticalPrimeTwoBase.lean`, `CriticalPrimeTwoPoly.lean`, `CriticalPrimeTwo.lean`) compile cleanly under Lean `v4.33.1` + Mathlib (`lake build`: 3,036 jobs, 0 errors, 0 warnings). The complete forbidden-token scan and `#print axioms` audit across all 57 public theorems is recorded in `VERIFICATION_AUDIT.txt`, and all numerical tables are independently reproduced by `verify_404_p2_zeromeasure.py`, `verify_404_multirow.py`, and `verify_404_fourier_diagnostics.py`.
+Part IV is formalized across `Erdos404/HankelShortProducts.lean` (1,912 lines, 18 public theorems) and `Erdos404/SuperpolyFixedStart.lean` (962 lines, 10 public theorems) — **2,874 lines** of completely self-contained Lean 4 requiring zero external exponential-sum black boxes (no Weil/Deligne bounds, no Kloosterman bounds, no asymptotic filters).
+
+### 5.1 Elementary Hankel Short-Product Coverage Engine (`Erdos404/HankelShortProducts.lean`)
+
+Let $q \ge 3$ be any modulus, $d \ge 2$ a Hankel parameter, and $L = (L_0, \dots, L_{N-1})$ a list of units modulo $q$ satisfying the consecutive rising-product recurrence $L_{j+1} \equiv (b + j) L_j \pmod q$. For any nonzero frequency $\xi \in \{1, \dots, q-1\}$, write $g = \gcd(\xi, q)$, $Q = q/g \ge 2$, $\eta = \xi/g$ ($\gcd(\eta, Q) = 1$), and let $r_j \in (-Q/2, Q/2]$ be the balanced residue of $\eta L_j \bmod Q$ (`balRes`), so $|r_j| = Q \lVert \eta L_j / Q \rVert$.
+
+1. **Stirling Conversion & Exact Integer Shift (`sum_stirling2_le_factorial`, `stirling2_risingPoly0_eq_pow`, `sVal_shift_exact`, `sVal_congr_pow`):**
+   Define $s_k^{(t)} = \sum_{j=0}^k (-1)^{k-j} S(k, j)\, r_{t+j}$, where $S(k, j)$ are Stirling numbers of the second kind. Using the identity $\sum_{j=0}^k (-1)^{k-j} S(k, j) (X)_j = X^k$ and the Bell bound $\sum_{j=0}^k S(k, j) \le k!$, we prove the exact integer shift
+   $$s_k^{(t+1)} = \sum_{\ell=0}^k \binom{k}{\ell} s_{\ell+1}^{(t)}, \qquad s_k^{(t)} \equiv (b+t)^k r_t \pmod Q.$$
+2. **Exact Pascal Conjugation & Hankel Divisibility (`hankelMat_succ_eq`, `det_hankelMat_succ`, `pow_dvd_det_hankelMat`, `det_hankelMat_abs_le`, `det_hankelMat_zero_succ`):**
+   For the $m \times m$ Hankel matrix $H_m(t)_{i,j} = s_{i+j}^{(t)}$ and shifted Hankel matrix $\widetilde{H}_m(t)_{i,j} = s_{i+j+1}^{(t)}$, we prove exact conjugation $H_m(t+1) = P_m \widetilde{H}_m(t) P_m^T$ by the unit lower-triangular Pascal matrix $P_m$, hence $\det H_m(t+1) = \det \widetilde{H}_m(t)$. Modulo $Q$, $H_d(t)$ has rank $\le 1$, yielding $Q^{d-1} \mid \det H_d(t)$ unconditionally. If $\max_{j \le 2d-2} |r_{t+j}| < \frac{Q^{1-1/d}}{4 d (2d)!}$, Hadamard's/Leibniz's bound forces $|\det H_d(t)| < Q^{d-1}$, hence $\det H_d(t) = 0$.
+3. **Characteristic Shift, Lagrange Small-Values Bound & Run-Length Ceiling (`hankelPoly_eval_zero`, `hankelPoly_shift`, `lagrange_leading_sum`, `lagrange_small_values_card_le`, `hankel_nonzero_run_bound`, `hankel_vanishing_run_bound`):**
+   On any run where $\det H_m(t) \ne 0$ and $\det H_{m+1}(t) = 0$ ($1 \le m < d$), the monic characteristic polynomial $f_t(X) \in \mathbb{Q}[X]$ of degree $m$ satisfies $f_t(0) = (-1)^m \det H_m(t+1) / \det H_m(t)$ and shifts **identically** by $f_{t+1}(X) = f_t(X - 1)$. Consequently $|\det H_m(t_0 + K)| = |\det H_m(t_0)| \prod_{j=0}^{K-1} |f_{t_0}(-j)|$. Our discrete Lagrange small-values bound proves $\#\{j < K : |f(-j)| < R^m\} \le 2 R m$ for every monic $f \in \mathbb{Q}[X]$ of degree $m$ and integer $R \ge 1$. Combined with symmetric rank-drop monotonicity across $m = d-1, \dots, 1$, no small-residue run can exceed length $W = d^2(4 + 2(\lfloor\log_2 q\rfloor + 1)) + 2d + 1$.
+
+**Theorem 5.1 (Short consecutive rising-product coverage, `Erdos404.HankelShortProducts.short_rising_prod_covers_mod`).**
+Set
+$$W = d^2\bigl(4 + 2(\lfloor \log_2 q \rfloor + 1)\bigr) + 2d + 1, \qquad B = \left\lceil \frac{\log q}{2}\bigl(4 d (2d)!\, q^{1/d}\bigr)^2 \right\rceil, \qquad \mathrm{shortProdLen}(q, d) = (B + 1)(W + 1).$$
+For every modulus $q \ge 3$, every $d \ge 2$, and every list $L$ of length $N \ge \mathrm{shortProdLen}(q, d)$ consisting of units modulo $q$ satisfying $L_{j+1} \equiv (b + j) L_j \pmod q$, the subset sums of $L$ cover **every** residue class modulo $q$ (`CoversMod L q`).
+
+*Proof sketch.* Partition $\{0, \dots, N-1\}$ into $B + 1$ disjoint blocks of length $W + 1$. By `hankel_vanishing_run_bound`, each block contains an index $j$ with $\lVert \eta L_j / Q \rVert \ge \frac{1}{4 d (2d)!\, q^{1/d}}$. Applying the elementary inequality $|\cos(\pi x)| \le \exp(-2\lVert x \rVert^2)$ (`abs_cos_pi_le_exp_neg_two_sq`) over the $B + 1$ good indices bounds each Fourier term strictly below $\exp(-\log q) = 1/q$; summing over $\xi \in \{1, \dots, q-1\}$ gives Fourier $L^1$ norm $< (q-1)/q < 1$, and `fourier_L1_implies_full_cover` concludes `CoversMod L q`. $\square$
+
+### 5.2 Unconditional Superpolynomial Fixed-Start Divisibility & Quantitative $p = 2$ Tightness (`Erdos404/SuperpolyFixedStart.lean`)
+
+Feeding `short_rising_prod_covers_mod` into the single-row lifting engine (`risingTerms_single_row_covers`, `risingTerms_m0_bonus_covers`, `first_row_reachable_of_shortProdLen`, `fixed_start_power_lower_bound`) shows that whenever $\mathrm{shortProdLen}(p^R, d) \le p$ and $a + 1 + \mathrm{shortProdLen}(p, d) \le p$, we have `HasFactSumDiv p a (p ^ R)`. Choosing explicit zero-filter parameters $d = \lfloor \log p / (20 \log\log p) \rfloor$ and $R = \lfloor d / 4 \rfloor$ (`shortProdLen_superpoly_params`, valid for $\log p \ge 10^{20}$) yields $\mathrm{shortProdLen}(p^R, d) \le p^{9/10} \le p$ and $p^R \ge \exp\!\left(\frac{1}{100} \frac{(\log p)^2}{\log\log p}\right)$, establishing our headline Part IV theorems:
+
+**Theorem 5.2 (Power-saving first-row superpolynomial fixed-start bound, `Erdos404.SuperpolyFixedStart.erdos404_fixed_start_power_saving_first_row`).**
+There exist explicit $c = 1/100 > 0$ and $P_0 \in \mathbb{N}$ such that for every prime $p \ge P_0$ and **every** start $a \in \mathbb{N}$ satisfying
+$$1 \le a \le p - p^{9/10} - 1,$$
+there exists $K \in \mathbb{N}$ with $\mathrm{HasFactSumDiv}(p, a, K)$ and
+$$K \ge \exp\!\left(c\,\frac{(\log p)^2}{\log\log p}\right).$$
+
+In particular, this strictly extends the $1 \le a \le p/2$ range to a $1 - p^{-1/10}$ fraction of the entire first row $\{1, \dots, p-1\}$, yielding immediate corollaries for every $(1 - \varepsilon) p$ (`erdos404_fixed_start_almost_all_first_row`), for $1 \le a \le p/2$ (`erdos404_fixed_start_superpoly`), and beating every fixed polynomial power $p^D$ (`erdos404_fixed_start_beats_every_power`).
+
+**Theorem 5.3 (Quantitative Question 1 tightness at critical prime $p = 2$, `Erdos404.SuperpolyFixedStart.erdos404_p2_almost_all_sub_omega`).**
+For **every** diverging function $\omega : \mathbb{N} \to \mathbb{N}$ ($\forall M,\ \exists N_0,\ \forall n \ge N_0,\ M \le \omega(n)$) and every rational $\varepsilon > 0$, there exists $Y_0$ such that for all $Y \ge \max(Y_0, 1)$,
+$$\frac{\#\{a \in \{1, \dots, Y\} : \mathrm{HasFactSumDiv}(2, a, v_2(a!) + \omega(a))\}}{Y} < \varepsilon.$$
+Thus natural density $1$ of positive integers $a$ satisfy $f(a, 2) < v_2(a!) + \omega(a)$ (combining `mod_mem_K2Mod_of_hasFactSumDiv` with Theorem 3.6).
+
+### Explicit Hankel Crossover Table (`verify_404_part4_hankel.py`)
+
+With $d = \lfloor \log p / (20 \log\log p) \rfloor$ and $R = \lfloor d / 4 \rfloor$, independent numerical verification confirms $\mathrm{shortProdLen}(p^R, d) \le p^{9/10}$ well below the asymptotic threshold:
+
+| Prime Scale $p$ | $d$ | $R$ | $\log(\mathrm{shortProdLen}(p^R, d)) / \log p$ | Effective $c_{\mathrm{eff}} = \frac{R \log\log p}{\log p}$ |
+|---:|---:|---:|---:|---:|
+| $10^{500}$ | `8` | `2` | `0.5767` ($< 0.90$) | `0.01224` |
+| $10^{1000}$ | `14` | `3` | `0.5012` ($< 0.90$) | `0.01009` |
+| $10^{5000}$ | `61` | `15` | `0.5768` ($< 0.90$) | `0.01218` |
+| $10^{10000}$ | `114` | `28` | `0.5814` ($< 0.90$) | `0.01221` |
+| $10^{100000}$ | `932` | `233` | `0.6061` ($< 0.90$) | `0.01249` |
+
+### 5.3 Question 3 Structural Frontier: Exact Ruelle Transfer Operator, Cosine-Free Parseval Collision Criterion & Coprime Spike Obstruction (`Erdos404/Q3TransferAndL2.lean`)
+
+Formalized in `Erdos404/Q3TransferAndL2.lean` (941 lines, 10 public theorems), we sharpen the odd-prime Question 3 frontier in three directions:
+
+**Theorem 5.4 (Exact Ruelle transfer-operator formulation, `Erdos404.Q3TransferAndL2.ruelleIter_eq_sum`, `ruelleIter_eval_zero`, `ruelleIter_succ_eval_zero_sub`, `ruelle_transfer_lt_two_implies_Q3`).**
+For each valuation level $v \ge 0$, define the row weight
+$$w_{p,v}(\theta) = \prod_{\substack{2 \le j < p(v+1) \\ v_p(j!) = v}} \left|\cos\!\left(\pi \theta\,\frac{j!}{p^v}\right)\right|$$
+(automatically equal to $1$ at every Legendre valuation gap where no $j$ achieves $v_p(j!) = v$) and the non-autonomous Ruelle transfer operator $(\mathcal{L}_{p,v} g)(\theta) = \sum_{c=0}^{p-1} w_{p,v}((\theta+c)/p)\,g((\theta+c)/p)$. Then for every prime $p$ and every $k \ge 1$,
+$$(\mathcal{L}_{p,k-1} \circ \dots \circ \mathcal{L}_{p,0} \mathbf{1})(0) = 1 + \sum_{j=1}^k S_j(p),$$
+with each transfer step adding exactly $S_{k+1}(p)$ at the fixed point $0$. Consequently, $\forall k \ge 1,\; (\mathcal{L}_{p,k-1} \cdots \mathcal{L}_{p,0} \mathbf{1})(0) < 2$ implies $\mathrm{UnboundedVal}(p, 1)$ and $\mathrm{HasInfSeqValDiverges}(p, 1)$.
+
+**Theorem 5.5 (Purely arithmetic cosine-free Parseval collision criterion, `Erdos404.Q3TransferAndL2.fourier_L2_eq_collision_count`, `primitiveFourierL2_eq_collision_diff`, `primitiveFourierL1_le_sqrt_L2`, `collision_excess_implies_Q3`).**
+Let $\mathrm{collProb}(p, k) = 4^{-(pk-2)} \cdot \#\{(A, B) \subseteq \{2, \dots, pk-1\}^2 : \sum_{a \in A} a! \equiv \sum_{b \in B} b! \pmod{p^k}\}$ (with $\mathrm{collProb}(p, 0) = 1$). By exact discrete Parseval, the level-$k$ primitive $L^2$ mass $E_k(p) = \sum_{1 \le \eta < p^k,\ p \nmid \eta} \prod_{j=2}^{pk-1} \cos^2(\pi \eta j!/p^k)$ satisfies
+$$E_k(p) = p^k\,\mathrm{collProb}(p, k) - p^{k-1}\,\mathrm{collProb}(p, k - 1), \qquad S_k(p) \le \sqrt{(p - 1) p^{k-1}\, E_k(p)}.$$
+Therefore, if for some prime $p$ the purely arithmetic collision-excess sum $\sum_{k=1}^M \sqrt{(p - 1) p^{k-1}\bigl(p^k\mathrm{collProb}(p,k) - p^{k-1}\mathrm{collProb}(p,k-1)\bigr)} < 1$ holds for every $M \ge 1$, then $f(1, p) = \infty$.
+
+**Theorem 5.6 (Exact fixed-horizon coprime $L^\infty$ spike obstruction, `Erdos404.Q3TransferAndL2.half_freq_cos_eq`, `coprime_fixed_horizon_spike_obstruction`).**
+For every odd prime $p \ge 3$, every $k \ge 1$, and every $j \ge 2$, the coprime half-integer frequency $\eta = (p^k - 1)/2$ satisfies $|\cos(\pi \eta j!/p^k)| = |\cos(\pi j! / (2 p^k))|$. Consequently, for every fixed row horizon $t \ge 1$ and every $\varepsilon > 0$, for all sufficiently large $k$ there exists a coprime frequency $\eta \in (0, p^k)$ ($p \nmid \eta$) whose first $t$ row factors satisfy $\prod_{j=2}^{pt-1} |\cos(\pi \eta j!/p^k)| > 1 - \varepsilon$. This proves rigorously that no naive fixed-step $L^\infty$ contraction of $\mathcal{L}_{p,v}$ can hold even on the decoupled coprime subspace.
+
+### Empirical Level-by-Level Primitive $L^1$ ($S_k$) & Cosine-Free $L^2$ Cauchy–Schwarz ($\mathrm{CS}_k$) Table (`verify_404_q3_probe.py`)
+
+| Prime $p$ | Levels Computed | Cumulative $S_k$ ($L^1$) | Cumulative $\mathrm{CS}_k$ ($L^2$) | Notable Frontier Diagnostics |
+|---:|---:|---:|---:|---|
+| `5` | $k = 1\dots 9$ | `2.086362` ($> 1$) | `13.125114` | Valuation-gap $10\times$ spike at $k = 6$ ($S_6 = 0.4303$) |
+| `7` | $k = 1\dots 8$ | `0.543441` ($< 1$) | `1.888721` | Valuation-gap $6.2\times$ spike at $k = 8$ ($S_8 = 0.00361$) |
+| `11` | $k = 1\dots 6$ | **`0.114057`** ($< 1$) | **`0.205187`** ($< 1$) | Half-integer spike at $k = 6$ ($\eta/p^6 = 0.493$) |
+| `13` | $k = 1\dots 5$ | **`0.015408`** ($< 1$) | **`0.029201`** ($< 1$) | $S_5 = 1.07 \times 10^{-8}$, $\mathrm{CS}_5 = 6.10 \times 10^{-7}$ |
+| `17` | $k = 1\dots 4$ | **`0.002097`** ($< 1$) | **`0.004063`** ($< 1$) | $S_4 = 8.41 \times 10^{-9}$, $\mathrm{CS}_4 = 6.58 \times 10^{-7}$ |
+
+---
+
+## 6. Open Frontier and Reproducibility
+
+- **What remains open:** (1) Proving $(\mathcal{L}_{p,k-1}\cdots\mathcal{L}_{p,0}\mathbf{1})(0) < 2$ (Theorem 5.4), the cosine-free collision-excess bound (Theorem 5.5), or uniform multi-row coverage (Theorem 4.2) for a single fixed odd prime $p$ (e.g. $p = 11$, $13$, or $17$) would settle Question 3 ($f(1, p) = \infty$); Theorem 5.6 shows this must operate in an $L^1$/$L^2$ or weighted norm rather than fixed-step $L^\infty$. (2) At $p = 2$, deciding whether the zero-measure set $K_2$ contains any positive integer at all ($K_2 \cap \mathbb{Z}_{>0} = \emptyset$?) remains open.
+- **Verification & Audit:** All 10 Lean 4 files / 9 modules (`Erdos404.lean`, `Foundations.lean`, `MultiRowLifting.lean`, `UnboundedMultiRow.lean`, `CriticalPrimeTwoBase.lean`, `CriticalPrimeTwoPoly.lean`, `CriticalPrimeTwo.lean`, `HankelShortProducts.lean`, `SuperpolyFixedStart.lean`, `Q3TransferAndL2.lean` — 10,828 lines total) compile cleanly under Lean `v4.33.1` + Mathlib (`lake build`: 3,156 jobs, 0 errors, 0 warnings). The complete comment-stripped forbidden-token scan and `#print axioms` audit across all **95 public theorems** is recorded in `VERIFICATION_AUDIT.txt`, and all numerical tables and algebraic checks are independently reproduced by `verify_404_q3_probe.py`, `verify_404_part4_hankel.py`, `verify_404_p2_zeromeasure.py`, `verify_404_multirow.py`, and `verify_404_fourier_diagnostics.py`.
