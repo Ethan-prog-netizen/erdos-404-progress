@@ -1,8 +1,8 @@
-# Formalized Progress on Erdős Problem #404 (Parts I–VI)
+# Formalized Progress on Erdős Problem #404 (Parts I–VII)
 
 **Author:** Ethan Cheung Wang  
 **Lean Toolchain:** Lean 4 `v4.33.1` + Mathlib (`v4.33.1`)  
-**Scope Notice:** **Question 3** of Erdős Problem #404 (whether there exists a fixed prime $p$ and starting integer $a \ge 1$ with $f(a, p) = \infty$) remains **open**, as does deciding whether $K_2 \cap \mathbb{Z}_{>0} = \emptyset$. This repository delivers six fully Lean 4 kernel-verified layers (**21,426 lines** across 15 Lean files / 14 modules, **130 public theorems**, zero `sorry`, zero custom `axiom`, zero `native_decide`, zero `MeasureTheory`, zero `maxHeartbeats` overrides, standard axioms `[propext, Classical.choice, Quot.sound]` only):
+**Scope Notice:** **Question 3** of Erdős Problem #404 (whether there exists a fixed prime $p$ and starting integer $a \ge 1$ with $f(a, p) = \infty$) remains **open**, as does deciding whether $K_2 \cap \mathbb{Z}_{>0} = \emptyset$. This repository delivers seven fully Lean 4 kernel-verified layers (**23,523 lines** across 16 Lean files / 15 modules, **137 public theorems**, zero `sorry`, zero custom `axiom`, zero `native_decide`, zero `MeasureTheory`, zero `maxHeartbeats` overrides, standard axioms `[propext, Classical.choice, Quot.sound]` only):
 
 - **Part I (`Erdos404/Foundations.lean`):** $p$-adic foundations, König/compactness equivalence for Question 3, **Nowhere-Denseness of $K_p$ for every prime $p$**, and four exact closed-form infinite families of finite $f(a, p)$.
 - **Part II (`Erdos404/MultiRowLifting.lean`):** Universal Cauchy–Davenport/Wilson base, Tao's iterative lifting lemma, our **universal multi-row jump induction engine**, an analytic discrete Fourier $L^1$ bridge, kernel-certified breakouts past the single-row wall at $p = 5$, and deterministic zero-float multi-row records up to $f(a, 19) \ge 2{,}613{,}659$.
@@ -24,6 +24,10 @@
   Breaks Part V-A's exponential scale-separation bottleneck (`D = 2^{r_2}`) completely via our **Universal 5-of-8 Super-Forced-Bit Lemma** (`super_forced_5bit_mod64`, `super_forced_8bit_step`, `super_forced_interval_card_le`), a **sharp Case 4b-ii exact-derivative Hensel root bound** $\le 2^{d+3}$ (`case4bii_exact_deriv_root_card_le`), and a **4-layer dyadic derivative-valuation ladder** (`finite_intermediate_deriv_cover_explicit`, `finite_large_deriv_cover_explicit`), achieving **single-exponential scale separation** (`K2Mod_density_power_saving_dyadic`) and **power-saving polynomial decay** in $M$ (`K2Mod_density_power_saving_pow`, `K2Mod_density_power_saving`):
   $$\frac{|K_2^{(M)}|}{2^M} \le M^{-1/5000} \quad (\lfloor\log_2 M\rfloor \ge 500000), \qquad \frac{\#\{a \in [1, Y] : f(a, 2) = \infty\}}{Y} \le \frac{\#\{a \in [1, Y] : g_2(a) \ge \lfloor(\log_2 Y)/2\rfloor\}}{Y} \le \frac{2}{(\lfloor\log_2 Y\rfloor)^{1/5000}}$$
   (`erdos404_p2_power_saving_integer_density`), together with the **strengthened power-saving two-sided phase transition** (`erdos404_power_saving_two_sided_phase_transition`) — an **exponential improvement** over Part V-A in both $M$ and $Y$.
+- **Part VII (`Erdos404/FractalDimensionPrimeTwo.lean` — 100% Original Fractal Geometry of $K_2$):**
+  Establishes the opposite side of the geometry of the zero-measure, nowhere-dense critical set $K_2 \subset \mathbb{Z}_2$: constructs a **continuous, globally injective Cantor space embedding** $\Phi : (\mathbb{N} \to \mathrm{Bool}) \hookrightarrow K_2$ (`K2_cantor_embedding`), proving **$K_2$ is uncountable** (`K2_uncountable`); introduces a static 2/3-branching Case 3b tree of exact size $6^k$ with exact ultrametric separation (`tree_ultrametric_diff`) and 2-adic pole-exclusion budget to prove the **explicit exponential lower bound** $4 |K_2^{(M)}| \ge 3 \cdot 6^k$ (`K2Mod_card_exp_lower_bound_exact`, `K2Mod_card_exp_lower_bound`) and **unconditional lower Minkowski (box-counting) dimension**
+  $$\underline{\dim}_B(K_2) = \liminf_{M \to \infty} \frac{\log_2 |K_2^{(M)}|}{M} \ge \frac{\log_2 6}{4} \approx 0.64624$$
+  (`K2_lower_minkowski_dim_ge`), unified with Parts I and VI in `erdos404_p2_complete_fractal_dichotomy`.
 
 ---
 
@@ -275,37 +279,62 @@ Part V-A (`QuantitativeCriticalPrimeTwo.lean`) hit a double-exponential threshol
 
 ---
 
-## 7. Reproducibility & Audit
+## 7. Part VII — 100% Original Fractal Geometry of $K_2$: Cantor Space Embedding, Uncountability & Lower Minkowski Dimension $\ge \frac{\log_2 6}{4}$
+
+(`Erdos404/FractalDimensionPrimeTwo.lean` — **2,096 lines, 7 Public Theorems**, zero `MeasureTheory`, zero `native_decide`, zero `maxHeartbeats` overrides)
+
+While Part I proves $K_2$ is nowhere dense and Part VI proves $\mu(K_2) = 0$ with power-saving polynomial decay $|K_2^{(M)}|/2^M \le M^{-1/5000}$, Part VII proves that $K_2$ is nevertheless a **large uncountable fractal** of substantial dimension:
+
+1. **Static 2/3-Branching Case 3b Tree & Exact Ultrametric Separation (`tree_ultrametric_diff`):**
+   Every Case 3b root $t$ of `PPoly3b S` is automatically odd, so $t + j + 1 \equiv j \pmod 2$ is independent of $t$. Selecting `{(0,0), (1,0)}` on odd $j \ge 3$ and `{(0,0), (1,0), (0,1)}` on even $j \ge 4$ yields a static product tree of exact size $6^k$ (`card_treeFinset`) whose distinct leaves separate strictly at $v_2(Q_{2j_0}(t)/2) + 1 < v_2(Q_{2(j_0+1)}(t)/2)$.
+2. **Continuous Cantor Space Embedding & Uncountability (`K2_cantor_embedding`, `K2_uncountable`):**
+   Even-index Case 3b Hensel roots define an explicit continuous, globally injective embedding $\Phi : (\mathbb{N} \to \mathrm{Bool}) \hookrightarrow K_2$, proving $K_2$ is **uncountable** (continuum cardinality $2^{\aleph_0}$).
+3. **Explicit Exponential Lower Bound & Lower Minkowski Dimension (`K2Mod_card_exp_lower_bound_exact`, `K2Mod_card_exp_lower_bound`, `K2_lower_minkowski_dim_ge`):**
+   Combining our 2-adic pole bound $\sum_{s=2}^N v_2(t + s) \le (N - 2) + \max_{2 \le s \le N} v_2(t + s)$ (`sum_intV2_consecutive_le`) with an exact prefix-exclusion budget (`4 * |Bad| ≤ 6^k`) proves:
+   - For every $k \ge 1$ and every $M \ge 4k + 5\lfloor\log_2(2k+2)\rfloor + 30$, $4 |K_2^{(M)}| \ge 3 \cdot 6^k$.
+   - For every $M \ge 50$, $4 |K_2^{(M)}| \ge 3 \cdot 6^{\lfloor (M - 5\lfloor\log_2 M\rfloor - 30)/4 \rfloor}$.
+   - Unconditional lower Minkowski (box-counting) dimension:
+     $$\underline{\dim}_B(K_2) = \liminf_{M \to \infty} \frac{\log_2 |K_2^{(M)}|}{M} \ge \frac{\log_2 6}{4} \approx 0.64624.$$
+4. **Complete Fractal Dichotomy at Critical Prime $p = 2$ (`erdos404_p2_complete_fractal_dichotomy`):**
+   Unifies nowhere-denseness (Part I), power-saving zero measure $|K_2^{(M)}|/2^M \le M^{-1/5000}$ (Part VI), uncountability (Part VII), and lower Minkowski dimension $\ge \frac{\log_2 6}{4}$ (Part VII) in one kernel-verified theorem.
+
+---
+
+## 8. Reproducibility & Audit
 
 ```bash
-# 1. Build all 14 Lean 4 modules (Lean v4.33.1 + Mathlib, 3,161 jobs, 0 errors, 0 warnings)
+# 1. Build all 15 Lean 4 modules (Lean v4.33.1 + Mathlib, 3,162 jobs, 0 errors, 0 warnings)
 lake build
 
-# 2. Verify Part VI 5-of-8 Super-Forced-Bit Lemma, sharp Case 4b-ii root bound,
+# 2. Verify Part VII ultrametric separation, 2-adic pole bound, bad-pole budget,
+#    and exact 2/3-branching tree injectivity (dim_B(K_2) >= log_2(6)/4 = 0.646241)
+python3 -I -B verify_404_part7_fractal.py
+
+# 3. Verify Part VI 5-of-8 Super-Forced-Bit Lemma, sharp Case 4b-ii root bound,
 #    4-layer dyadic ladder, and M^(-1/5000) power-saving inequalities
 python3 -I -B verify_404_part6_powersaving.py
 
-# 3. Verify Part V finite-modulus phase transition, multi-scale Parseval, small-jump
+# 4. Verify Part V finite-modulus phase transition, multi-scale Parseval, small-jump
 #    vanishing, and recursive tail-decay exponent headroom
 python3 -I -B verify_404_part5_phase_transition.py
 
-# 4. Verify Part IV-C Ruelle transfer operator, exact integer-DP Parseval collisions,
+# 5. Verify Part IV-C Ruelle transfer operator, exact integer-DP Parseval collisions,
 #    half-integer coprime spike obstruction, and L^1 / L^2 tables
 python3 -I -B verify_404_q3_probe.py
 
-# 5. Verify Part IV-A/B Hankel algebra, Pascal conjugation, rank-drop shift,
+# 6. Verify Part IV-A/B Hankel algebra, Pascal conjugation, rank-drop shift,
 #    Lagrange small-values bound, and superpolynomial crossover table
 python3 -I -B verify_404_part4_hankel.py
 
-# 6. Verify Part III p = 2 densities (M = 1..15), 512-mask 6-case algebra,
+# 7. Verify Part III p = 2 densities (M = 1..15), 512-mask 6-case algebra,
 #    stopping-time/derivative bounds, and odd-prime S_k(p) diagnostics
 python3 -I -B verify_404_p2_zeromeasure.py
 
-# 7. Independently verify all Part II multi-row breakouts up to f(a, 19) >= 2,613,659
+# 8. Independently verify all Part II multi-row breakouts up to f(a, 19) >= 2,613,659
 python3 -I -B verify_404_multirow.py
 
-# 8. Reproduce the multi-row Fourier L^1 level decay diagnostics
+# 9. Reproduce the multi-row Fourier L^1 level decay diagnostics
 python3 -I -B verify_404_fourier_diagnostics.py
 ```
 
-See `VERIFICATION_AUDIT.txt` for the complete comment-stripped forbidden-token scan and kernel `#print axioms` audit across all **130 public theorems**.
+See `VERIFICATION_AUDIT.txt` for the complete comment-stripped forbidden-token scan and kernel `#print axioms` audit across all **137 public theorems**.

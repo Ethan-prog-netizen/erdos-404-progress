@@ -12,3 +12,4 @@ import Erdos404.OddPrimeTailEngine
 import Erdos404.OddPrimePositiveMeasure
 import Erdos404.PowerSavingPrimeTwoEngine
 import Erdos404.PowerSavingPrimeTwo
+import Erdos404.FractalDimensionPrimeTwo
