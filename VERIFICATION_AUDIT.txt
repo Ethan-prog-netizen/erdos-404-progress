@@ -1,0 +1,122 @@
+================================================================================
+ERDŐS PROBLEM #404 — LEAN 4 KERNEL & VERIFICATION AUDIT (PARTS I, II & III)
+================================================================================
+
+=== 1. Toolchain & Lake Build ===
+leanprover/lean4:v4.33.1
+Build completed successfully (3036 jobs).
+EXIT_CODE: 0
+
+=== 2. Line Counts ===
+     6 Erdos404.lean
+  1173 Erdos404/CriticalPrimeTwoBase.lean
+  1786 Erdos404/CriticalPrimeTwo.lean
+  1128 Erdos404/CriticalPrimeTwoPoly.lean
+  1105 Erdos404/Foundations.lean
+  1240 Erdos404/MultiRowLifting.lean
+   572 Erdos404/UnboundedMultiRow.lean
+    75 verify_404_fourier_diagnostics.py
+   150 verify_404_multirow.py
+   241 verify_404_p2_zeromeasure.py
+   147 README.md
+   159 PART3_OUTSOURCING_PROMPT.md
+  7782 total
+
+=== 3. Forbidden Token Scan (Code Only, Comments Stripped) ===
+CLEAN: zero forbidden tokens (sorry/axiom/admit/native_decide/unsafe/implemented_by) across 7 Lean files.
+
+=== 4. Kernel #print axioms Audit (All 57 Public Theorems) ===
+'Erdos404.Foundations.factorial_dvd_risingProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.Foundations.factorial_sum_div_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.Foundations.pow_dvd_factorial_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.Foundations.finite_witness_truncation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.Foundations.unboundedVal_iff_inKp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.Foundations.erdos404_compactness_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.Foundations.neg_congr_one_mod_q_not_in_Kp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.Foundations.finite_ap_congruence_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.Foundations.finite_ap_in_every_padic_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.Foundations.Kp_empty_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.Foundations.exact_freeze_mod_p_neg1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.Foundations.exact_freeze_mod_p_neg3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.Foundations.exact_freeze_mod9_p3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.Foundations.exact_freeze_mod16_p2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.MultiRowLifting.base_row_hits_zero_wilson' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.MultiRowLifting.single_row_covers_mod_p' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.MultiRowLifting.tao_extra_digits_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.MultiRowLifting.tao_iterative_lifting_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.MultiRowLifting.universal_p2_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.MultiRowLifting.padicVal_multirow_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.MultiRowLifting.multirow_jump_induction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.MultiRowLifting.multirow_jump_induction_with_bonus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.MultiRowLifting.fourier_L1_implies_full_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.MultiRowLifting.checkCoverMod_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.MultiRowLifting.p5_breaks_1row_wall_f_ge_30' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.MultiRowLifting.p5_complete_first_row_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.MultiRowLifting.p7_certified_f_ge_56' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.MultiRowLifting.p11_certified_f_ge_132' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.MultiRowLifting.p13_certified_f_ge_182' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.UnboundedMultiRow.padicVal_general_multirow_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.UnboundedMultiRow.unbounded_multirow_implies_Q3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.UnboundedMultiRow.global_fourier_L1_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.UnboundedMultiRow.global_fourier_L1_implies_Q3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.CriticalPrimeTwo.padicValNat_two_factorial_add_s2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.CriticalPrimeTwo.bad_s2_card_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.CriticalPrimeTwo.stopping_time_valuation_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.CriticalPrimeTwo.poly_taylor_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.CriticalPrimeTwo.hensel_unique_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.CriticalPrimeTwo.hensel_root_card_in_coset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.CriticalPrimeTwo.hensel_root_card_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.CriticalPrimeTwo.hensel_lift_odd_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.CriticalPrimeTwo.forced_bit_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.CriticalPrimeTwo.iInter_U_K2_eq_InK2Cantor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.CriticalPrimeTwo.compact_cylinder_density_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.CriticalPrimeTwo.QPoly_eq_pow_mul_QPrim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.CriticalPrimeTwo.case12_G_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.CriticalPrimeTwo.case3a_G_div2_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.CriticalPrimeTwo.GPolyS_eq_pow_mul_ReducedPoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.CriticalPrimeTwo.odd_deriv_simple_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.CriticalPrimeTwo.case4bii_structure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.CriticalPrimeTwo.Di_tail_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.CriticalPrimeTwo.Di_mid_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.CriticalPrimeTwo.unified_simple_branch_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.CriticalPrimeTwo.double_root_branch_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.CriticalPrimeTwo.K2_finite_density_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.CriticalPrimeTwo.erdos404_p2_finite_subset_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.CriticalPrimeTwo.erdos404_p2_almost_all_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== 5. Independent Python Verification (Part III p = 2 & Odd-Prime S_k) ===
+=== 1. Exact Finite-Modulus Densities |K_2^(M)| / 2^M (M = 1..15) ===
+  M =  1: |K_2^(M)| =     1 /     2 = 0.500000  (1/2)
+  M =  2: |K_2^(M)| =     2 /     4 = 0.500000  (1/2)
+  M =  3: |K_2^(M)| =     4 /     8 = 0.500000  (1/2)
+  M =  4: |K_2^(M)| =     6 /    16 = 0.375000  (3/8)
+  M =  5: |K_2^(M)| =    12 /    32 = 0.375000  (3/8)
+  M =  6: |K_2^(M)| =    24 /    64 = 0.375000  (3/8)
+  M =  7: |K_2^(M)| =    34 /   128 = 0.265625  (17/64)
+  M =  8: |K_2^(M)| =    62 /   256 = 0.242188  (31/128)
+  M =  9: |K_2^(M)| =   120 /   512 = 0.234375  (15/64)
+  M = 10: |K_2^(M)| =   238 /  1024 = 0.232422  (119/512)
+  M = 11: |K_2^(M)| =   426 /  2048 = 0.208008  (213/1024)
+  M = 12: |K_2^(M)| =   802 /  4096 = 0.195801  (401/2048)
+  M = 13: |K_2^(M)| =  1548 /  8192 = 0.188965  (387/2048)
+  M = 14: |K_2^(M)| =  2870 / 16384 = 0.175171  (1435/8192)
+  M = 15: |K_2^(M)| =  5252 / 32768 = 0.160278  (1313/8192)
+
+=== 2. Exhaustive 6-Case Gauss-Content Classification (512 masks, t in [-3, 5]) ===
+  Case1_2_G_odd               : 256 masks verified (PASS)
+  Case3a_G_div2_odd           :  64 masks verified (PASS)
+  Case3b_G_div2_simple        :  64 masks verified (PASS)
+  Case4a_G_div2_simple        :  64 masks verified (PASS)
+  Case4bi_G_div4_simple       :  32 masks verified (PASS)
+  Case4bii_G_div4_D_simple    :  32 masks verified (PASS)
+
+=== 3. Stopping-Time Valuation & Derivative Bounds (r = 5, 6) ===
+  r = 5: verified all 16 even residues xr < 2^5 (PASS)
+  r = 6: verified all 32 even residues xr < 2^6 (PASS)
+
+=== 4. Odd-Prime Primitive Fourier L^1 Diagnostic S_k(p) (Theorem 3.11) ===
+  p =  5: S_1=0.559017, S_2=0.405892, S_3=0.166319, S_4=0.082046, S_5=0.042675 | sum = 1.255949
+  p =  7: S_1=0.312500, S_2=0.143212, S_3=0.051051, S_4=0.029532, S_5=0.001351 | sum = 0.537646
+  p = 11: S_1=0.103952, S_2=0.009298, S_3=0.000760, S_4=0.000042, S_5=0.000003 | sum = 0.114055
+
+ALL VERIFICATIONS PASSED.
