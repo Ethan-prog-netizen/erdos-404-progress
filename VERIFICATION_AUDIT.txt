@@ -1,43 +1,47 @@
 ========================================================================
-ERDŐS PROBLEM #404 — LEAN 4 KERNEL VERIFICATION AUDIT (PARTS I–V)
+ERDŐS PROBLEM #404 — LEAN 4 KERNEL VERIFICATION AUDIT (PARTS I–VI)
 ========================================================================
-Date (UTC): 2026-12-22 12:39:54 UTC
+Date (UTC): 2026-12-22 19:56:00 UTC
 Lean Toolchain: leanprover/lean4:v4.33.1
 
 === 1. LINE COUNTS ===
-  Erdos404.lean                                       12 lines
-  Erdos404/CriticalPrimeTwo.lean                    1786 lines
-  Erdos404/CriticalPrimeTwoBase.lean                1173 lines
-  Erdos404/CriticalPrimeTwoPoly.lean                1128 lines
-  Erdos404/Foundations.lean                         1105 lines
-  Erdos404/HankelShortProducts.lean                 1912 lines
-  Erdos404/MultiRowLifting.lean                     1240 lines
-  Erdos404/OddPrimePositiveMeasure.lean             2551 lines
-  Erdos404/OddPrimeTailEngine.lean                  2827 lines
-  Erdos404/Q3TransferAndL2.lean                     1225 lines
-  Erdos404/QuantitativeCriticalPrimeTwo.lean        1713 lines
-  Erdos404/SuperpolyFixedStart.lean                  962 lines
-  Erdos404/UnboundedMultiRow.lean                    572 lines
-  TOTAL                                            18206 lines across 13 files
+  Erdos404.lean                                      14 lines
+  Erdos404/CriticalPrimeTwo.lean                   1786 lines
+  Erdos404/CriticalPrimeTwoBase.lean               1173 lines
+  Erdos404/CriticalPrimeTwoPoly.lean               1128 lines
+  Erdos404/Foundations.lean                        1105 lines
+  Erdos404/HankelShortProducts.lean                1912 lines
+  Erdos404/MultiRowLifting.lean                    1240 lines
+  Erdos404/OddPrimePositiveMeasure.lean            2551 lines
+  Erdos404/OddPrimeTailEngine.lean                 2827 lines
+  Erdos404/PowerSavingPrimeTwo.lean                1475 lines
+  Erdos404/PowerSavingPrimeTwoEngine.lean          1743 lines
+  Erdos404/Q3TransferAndL2.lean                    1225 lines
+  Erdos404/QuantitativeCriticalPrimeTwo.lean       1713 lines
+  Erdos404/SuperpolyFixedStart.lean                 962 lines
+  Erdos404/UnboundedMultiRow.lean                   572 lines
+  TOTAL                                           21426 lines across 15 files
 
 === 2. COMMENT-STRIPPED FORBIDDEN TOKEN SCAN ===
   CLEAN: 0 occurrences of sorry / admit / axiom / native_decide / unsafe / implemented_by / partial / opaque / ofReduceBool
   CLEAN: 0 occurrences of MeasureTheory / maxHeartbeats
 
 === 3. PUBLIC THEOREM INVENTORY ===
-  Erdos404/CriticalPrimeTwo.lean                     5 public theorems
-  Erdos404/CriticalPrimeTwoBase.lean                11 public theorems
-  Erdos404/CriticalPrimeTwoPoly.lean                 8 public theorems
-  Erdos404/Foundations.lean                         14 public theorems
-  Erdos404/HankelShortProducts.lean                 18 public theorems
-  Erdos404/MultiRowLifting.lean                     15 public theorems
-  Erdos404/OddPrimePositiveMeasure.lean              7 public theorems
-  Erdos404/OddPrimeTailEngine.lean                   6 public theorems
-  Erdos404/Q3TransferAndL2.lean                     14 public theorems
-  Erdos404/QuantitativeCriticalPrimeTwo.lean         7 public theorems
-  Erdos404/SuperpolyFixedStart.lean                 10 public theorems
-  Erdos404/UnboundedMultiRow.lean                    4 public theorems
-  TOTAL                                            119 public theorems
+  Erdos404/CriticalPrimeTwo.lean                    5 public theorems
+  Erdos404/CriticalPrimeTwoBase.lean               11 public theorems
+  Erdos404/CriticalPrimeTwoPoly.lean                8 public theorems
+  Erdos404/Foundations.lean                        14 public theorems
+  Erdos404/HankelShortProducts.lean                18 public theorems
+  Erdos404/MultiRowLifting.lean                    15 public theorems
+  Erdos404/OddPrimePositiveMeasure.lean             7 public theorems
+  Erdos404/OddPrimeTailEngine.lean                  6 public theorems
+  Erdos404/PowerSavingPrimeTwo.lean                 7 public theorems
+  Erdos404/PowerSavingPrimeTwoEngine.lean           4 public theorems
+  Erdos404/Q3TransferAndL2.lean                    14 public theorems
+  Erdos404/QuantitativeCriticalPrimeTwo.lean        7 public theorems
+  Erdos404/SuperpolyFixedStart.lean                10 public theorems
+  Erdos404/UnboundedMultiRow.lean                   4 public theorems
+  TOTAL                                           130 public theorems
 
 === 4. KERNEL #print axioms AUDIT ===
   'Erdos404.CriticalPrimeTwo.unified_simple_branch_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -124,6 +128,17 @@ Lean Toolchain: leanprover/lean4:v4.33.1
   'Erdos404.OddPrimeTailEngine.Dk_eq_zero_of_small_jumps' depends on axioms: [propext, Classical.choice, Quot.sound]
   'Erdos404.OddPrimeTailEngine.J_tail_recursion_step' depends on axioms: [propext, Classical.choice, Quot.sound]
   'Erdos404.OddPrimeTailEngine.I_tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Erdos404.PowerSavingPrimeTwo.finite_intermediate_deriv_cover_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Erdos404.PowerSavingPrimeTwo.finite_large_deriv_cover_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Erdos404.PowerSavingPrimeTwo.K2Mod_density_power_saving_dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Erdos404.PowerSavingPrimeTwo.K2Mod_density_power_saving_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Erdos404.PowerSavingPrimeTwo.K2Mod_density_power_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Erdos404.PowerSavingPrimeTwo.erdos404_p2_power_saving_integer_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Erdos404.PowerSavingPrimeTwo.erdos404_power_saving_two_sided_phase_transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Erdos404.PowerSavingPrimeTwo.super_forced_5bit_mod64' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Erdos404.PowerSavingPrimeTwo.super_forced_8bit_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Erdos404.PowerSavingPrimeTwo.super_forced_interval_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Erdos404.PowerSavingPrimeTwo.case4bii_exact_deriv_root_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
   'Erdos404.Q3TransferAndL2.ruelleIter_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
   'Erdos404.Q3TransferAndL2.ruelleIter_eval_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
   'Erdos404.Q3TransferAndL2.ruelleIter_succ_eval_zero_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -160,4 +175,4 @@ Lean Toolchain: leanprover/lean4:v4.33.1
   'Erdos404.UnboundedMultiRow.global_fourier_L1_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
   'Erdos404.UnboundedMultiRow.global_fourier_L1_implies_Q3' depends on axioms: [propext, Classical.choice, Quot.sound]
 
-VERDICT: ALL 119 PUBLIC THEOREMS KERNEL-VERIFIED WITH STANDARD AXIOMS ONLY (propext, Classical.choice, Quot.sound).
+VERDICT: ALL 130 PUBLIC THEOREMS KERNEL-VERIFIED WITH STANDARD AXIOMS ONLY (propext, Classical.choice, Quot.sound).

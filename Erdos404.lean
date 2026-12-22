@@ -10,3 +10,5 @@ import Erdos404.Q3TransferAndL2
 import Erdos404.QuantitativeCriticalPrimeTwo
 import Erdos404.OddPrimeTailEngine
 import Erdos404.OddPrimePositiveMeasure
+import Erdos404.PowerSavingPrimeTwoEngine
+import Erdos404.PowerSavingPrimeTwo

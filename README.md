@@ -1,8 +1,8 @@
-# Formalized Progress on Erdős Problem #404 (Parts I–V)
+# Formalized Progress on Erdős Problem #404 (Parts I–VI)
 
 **Author:** Ethan Cheung Wang  
 **Lean Toolchain:** Lean 4 `v4.33.1` + Mathlib (`v4.33.1`)  
-**Scope Notice:** **Question 3** of Erdős Problem #404 (whether there exists a fixed prime $p$ and starting integer $a \ge 1$ with $f(a, p) = \infty$) remains **open**, as does deciding whether $K_2 \cap \mathbb{Z}_{>0} = \emptyset$. This repository delivers five fully Lean 4 kernel-verified layers (**18,206 lines** across 13 Lean files / 12 modules, **119 public theorems**, zero `sorry`, zero custom `axiom`, zero `native_decide`, zero `MeasureTheory`, zero `maxHeartbeats` overrides, standard axioms `[propext, Classical.choice, Quot.sound]` only):
+**Scope Notice:** **Question 3** of Erdős Problem #404 (whether there exists a fixed prime $p$ and starting integer $a \ge 1$ with $f(a, p) = \infty$) remains **open**, as does deciding whether $K_2 \cap \mathbb{Z}_{>0} = \emptyset$. This repository delivers six fully Lean 4 kernel-verified layers (**21,426 lines** across 15 Lean files / 14 modules, **130 public theorems**, zero `sorry`, zero custom `axiom`, zero `native_decide`, zero `MeasureTheory`, zero `maxHeartbeats` overrides, standard axioms `[propext, Classical.choice, Quot.sound]` only):
 
 - **Part I (`Erdos404/Foundations.lean`):** $p$-adic foundations, König/compactness equivalence for Question 3, **Nowhere-Denseness of $K_p$ for every prime $p$**, and four exact closed-form infinite families of finite $f(a, p)$.
 - **Part II (`Erdos404/MultiRowLifting.lean`):** Universal Cauchy–Davenport/Wilson base, Tao's iterative lifting lemma, our **universal multi-row jump induction engine**, an analytic discrete Fourier $L^1$ bridge, kernel-certified breakouts past the single-row wall at $p = 5$, and deterministic zero-float multi-row records up to $f(a, 19) \ge 2{,}613{,}659$.
@@ -16,12 +16,14 @@
   2. **Quantitative Question 1 Tightness at Critical Prime $p = 2$ (`erdos404_p2_almost_all_sub_omega`):** For **every** diverging function $\omega : \mathbb{N} \to \mathbb{N}$, natural density $1$ of positive integers $a$ satisfy $f(a, 2) < v_2(a!) + \omega(a)$.
   3. **Question 3 Structural Frontier — Exact Ruelle Transfer Operator, Cosine-Free Parseval & Steinhaus $L^2$ Split Criteria, Coprime Spike Obstruction & $p$-adic Zero-Sum Equivalence (`Erdos404/Q3TransferAndL2.lean`):** Proves the exact Ruelle transfer-operator identity $(\mathcal{L}_{p,k-1} \cdots \mathcal{L}_{p,0} \mathbf{1})(0) = 1 + \sum_{j=1}^k S_j(p)$ (`ruelleIter_eval_zero`, `ruelle_transfer_lt_two_implies_Q3`), the cosine-free Parseval collision criterion (`fourier_L2_eq_collision_count`, `primitiveFourierL2_eq_collision_diff`, `collision_excess_implies_Q3`), the sharper **Steinhaus / pigeonhole $L^2$ split criterion** (`subsetSum_card_ge_of_collCount`, `pigeonhole_sumset_covers_mod`, `steinhaus_L2_split_implies_Q3` — eliminating the entire $\sqrt{(p-1)p^{k-1}}$ factor, all cosines, and all level differencing), the exact nonzero $p$-adic zero-sum equivalence (`exists_start_Q3_iff_nonzero_padic_zero_sum`), and the half-integer coprime spike obstruction (`half_freq_cos_eq`, `coprime_fixed_horizon_spike_obstruction`).
 - **Part V (`Erdos404/QuantitativeCriticalPrimeTwo.lean`, `Erdos404/OddPrimeTailEngine.lean` & `Erdos404/OddPrimePositiveMeasure.lean`):**
-  1. **Part V-A — 100% Original Explicit Quantitative Decay Rate at Critical Prime $p = 2$ (`Erdos404/QuantitativeCriticalPrimeTwo.lean`):** Eliminates the ineffective Cantor compactness step in Part III-A completely, proving explicit finite-modulus decay rates
-     $$\frac{|K_2^{(M)}|}{2^M} \le \frac{103\,r_2}{2^{r_2}} \quad (r_2 \ge 4,\ M \ge 2^{2^{r_2+6}+1}), \qquad \frac{|K_2^{(M)}|}{2^M} \le \frac{26368\,\lfloor\log_2\lfloor\log_2 M\rfloor\rfloor}{\lfloor\log_2 M\rfloor} \quad (\lfloor\log_2 M\rfloor \ge 1025),$$
-     and explicit quantitative natural-density bounds on $[1, Y]$ for both the finite-level gain $g_2(a) \ge \lfloor(\log_2 Y)/2\rfloor$ and the infinite-valuation set $f(a, 2) = \infty$ (`K2Mod_density_explicit_dyadic`, `K2Mod_density_explicit_log`, `erdos404_p2_quantitative_finite_gain_density`, `erdos404_p2_quantitative_infinite_density`).
-  2. **Part V-B — First-Ever Lean 4 Formalization of the Complete Two-Sided Phase Transition & Odd-Prime Superpolynomial Integer Density (`Erdos404/OddPrimeTailEngine.lean` & `Erdos404/OddPrimePositiveMeasure.lean`):** Formalizes from first principles (crediting Durfee, Branch, and Davis–Codex for the written recursive Fourier–derivative tail and integer-levels strategy, powered by our Part IV Hankel short-product engine with zero `MeasureTheory` imports) the recursive tail engine (`I_tail_bound`), the sharp uniform Haar measure sandwich $1 - p^{-1+\varepsilon} \le |K_p^{(M)}|/p^M \le 1 - 1/p$ (`KpMod_density_lower_bound_explicit`), the complete **two-sided phase transition** between $p = 2$ ($\mu(K_2) = 0$ quantitatively) and large odd primes $p$ ($\mu(K_p) = 1 - p^{-1+o(1)} \to 1$) (`erdos404_two_sided_phase_transition`), and the **superpolynomial-multiplier positive integer density theorem** (`erdos404_odd_prime_superpoly_integer_density`): for every $\varepsilon > 0$ and large primes $p$, there exists $A_p \ge \exp(\frac{1}{1000}(\log p)^2/\log\log p)$ such that
+  1. **Part V-A — 100% Original Explicit Logarithmic Decay Rate at Critical Prime $p = 2$ (`Erdos404/QuantitativeCriticalPrimeTwo.lean`):** Eliminates the ineffective Cantor compactness step in Part III-A completely, proving explicit finite-modulus decay $|K_2^{(M)}|/2^M \le 26368\,\lfloor\log_2\lfloor\log_2 M\rfloor\rfloor / \lfloor\log_2 M\rfloor$ and explicit natural-density bounds on $[1, Y]$.
+  2. **Part V-B — First-Ever Lean 4 Formalization of the Complete Two-Sided Phase Transition & Odd-Prime Superpolynomial Integer Density (`Erdos404/OddPrimeTailEngine.lean` & `Erdos404/OddPrimePositiveMeasure.lean`):** Formalizes from first principles (crediting Durfee, Branch, and Davis–Codex for the written recursive Fourier–derivative tail and integer-levels strategy, powered by our Part IV Hankel short-product engine with zero `MeasureTheory` imports) the recursive tail engine (`I_tail_bound`), the sharp uniform Haar measure sandwich $1 - p^{-1+\varepsilon} \le |K_p^{(M)}|/p^M \le 1 - 1/p$ (`KpMod_density_lower_bound_explicit`), the complete **two-sided phase transition** (`erdos404_two_sided_phase_transition`), and the **superpolynomial-multiplier positive integer density theorem** (`erdos404_odd_prime_superpoly_integer_density`): for every $\varepsilon > 0$ and large primes $p$, there exists $A_p \ge \exp(\frac{1}{1000}(\log p)^2/\log\log p)$ such that
      $$\frac{\#\{a \in [1, Y] : g_p(a) \ge A_p \lfloor\log_p Y\rfloor\}}{Y} \ge 1 - p^{-1+\varepsilon}$$
      for all sufficiently large $Y$.
+- **Part VI (`Erdos404/PowerSavingPrimeTwoEngine.lean` & `Erdos404/PowerSavingPrimeTwo.lean` — 100% Original Power-Saving Polynomial Decay at Critical Prime $p = 2$):**
+  Breaks Part V-A's exponential scale-separation bottleneck (`D = 2^{r_2}`) completely via our **Universal 5-of-8 Super-Forced-Bit Lemma** (`super_forced_5bit_mod64`, `super_forced_8bit_step`, `super_forced_interval_card_le`), a **sharp Case 4b-ii exact-derivative Hensel root bound** $\le 2^{d+3}$ (`case4bii_exact_deriv_root_card_le`), and a **4-layer dyadic derivative-valuation ladder** (`finite_intermediate_deriv_cover_explicit`, `finite_large_deriv_cover_explicit`), achieving **single-exponential scale separation** (`K2Mod_density_power_saving_dyadic`) and **power-saving polynomial decay** in $M$ (`K2Mod_density_power_saving_pow`, `K2Mod_density_power_saving`):
+  $$\frac{|K_2^{(M)}|}{2^M} \le M^{-1/5000} \quad (\lfloor\log_2 M\rfloor \ge 500000), \qquad \frac{\#\{a \in [1, Y] : f(a, 2) = \infty\}}{Y} \le \frac{\#\{a \in [1, Y] : g_2(a) \ge \lfloor(\log_2 Y)/2\rfloor\}}{Y} \le \frac{2}{(\lfloor\log_2 Y\rfloor)^{1/5000}}$$
+  (`erdos404_p2_power_saving_integer_density`), together with the **strengthened power-saving two-sided phase transition** (`erdos404_power_saving_two_sided_phase_transition`) — an **exponential improvement** over Part V-A in both $M$ and $Y$.
 
 ---
 
@@ -250,33 +252,60 @@ Part III-A (`CriticalPrimeTwo.lean`) deduced $|K_2^{(M)}|/2^M \to 0$ via Cantor 
 
 ---
 
-## 6. Reproducibility & Audit
+## 6. Part VI — 100% Original Power-Saving Polynomial Decay at Critical Prime $p = 2$
+
+(`Erdos404/PowerSavingPrimeTwoEngine.lean` — 1,743 lines, 4 Public Theorems; `Erdos404/PowerSavingPrimeTwo.lean` — 1,475 lines, 7 Public Theorems — **3,218 lines, 11 Public Theorems**, zero `MeasureTheory`, zero `native_decide`, zero `maxHeartbeats` overrides)
+
+Part V-A (`QuantitativeCriticalPrimeTwo.lean`) hit a double-exponential threshold $M \ge 2^{2^{r_2+6}+1}$ (giving logarithmic decay $O(\log\log M / \log M)$) because separating the Case 4b-ii double-root branch from the simple-derivative branch required an exponential derivative threshold $D = 2^{r_2}$. Part VI eliminates that bottleneck completely, delivering an **exponential improvement** in both $M$ and $Y$:
+
+1. **Universal 5-of-8 Super-Forced-Bit Lemma (`super_forced_5bit_mod64`, `super_forced_8bit_step`, `super_forced_interval_card_le`):**
+   For every $b \equiv 2 \pmod 8$, $64 \mid P_6(b)$ and the five consecutive rising products $P_1(b), \dots, P_5(b)$ collapse modulo $64$ (after parity cancellation and division by $4 u$) to just two universal 4-tuples modulo $16$ (`[1, 5, 14, 2]` and `[1, 13, 6, 10]`), each with maximum subset-sum fiber $2$ out of $16$ — saving **4 full bits out of 5**. Coupled with the adjacent 2-bit pair $(P_6, P_7)$, every aligned 8-index period saves **5 full bits out of 8** ($5/8 > 1/2$), strictly breaking the $1/2$ parity barrier even across deep 2-adic poles.
+2. **Sharp Case 4b-ii Exact-Derivative Hensel Root Bound (`case4bii_exact_deriv_root_card_le`):**
+   Exploiting $H'_S = 2 D_S$ with $D'_S \equiv 1 \pmod 2$ identically (`case4bii_structure`), fixing parity pins any root of $2^d \mid D_S(t)$ uniquely modulo $2^d$, bounding the number of roots of $2^L \mid H_S(t)$ with exact derivative valuation $v_2(D_S(t)) = d$ by **$2^{d+3}$** (improving generic $2^{2d+3}$ by a full factor of $2^d$).
+3. **Unified 4-Layer Dyadic Derivative-Valuation Ladder (`finite_intermediate_deriv_cover_explicit`, `finite_large_deriv_cover_explicit`):**
+   Applying the 5-of-8 Super-Forced-Bit Lemma across four dyadic precision layers $(P_0, P_1, P_2, P_3) = (\lfloor d/8 \rfloor + 1, \lfloor d/4 \rfloor + 1, \lfloor d/2 \rfloor + 1, d)$ saves $\approx \frac{5}{8}\cdot\frac{15}{8} d = \frac{75}{64} d > d$ bits in the intermediate regime $128 r_2 \le d < \lceil L/2 \rceil$ (beating the $2^{d+3}$ root count with linear surplus $\ge (d - 128 r_2)/6 + 4 r_2$) and $\approx \frac{75}{128} m$ bits in the large regime $d \ge \lceil L/2 \rceil$ (where $\frac{75}{128} m + \frac{m}{2} = \frac{139}{128} m > m + 4 r_2$).
+4. **Single-Exponential Scale Separation, Power-Saving Polynomial Decay & Strengthened Phase Transition:**
+   - **Theorem 6.7 (`K2Mod_density_power_saving_dyadic`):** For every $r_2 \ge 25$ and every $M \ge 2^{4120 r_2 + 241}$ (**single-exponential** in $r_2$),
+     $$\frac{|K_2^{(M)}|}{2^M} \le \frac{1300\,r_2}{2^{r_2}}.$$
+   - **Theorems 6.8–6.9 (`K2Mod_density_power_saving_pow`, `K2Mod_density_power_saving`):** For every $M$ with $\lfloor \log_2 M \rfloor \ge 500000$,
+     $$\left(\frac{|K_2^{(M)}|}{2^M}\right)^{5000} \le \frac{1}{M}, \qquad \frac{|K_2^{(M)}|}{2^M} \le M^{-1/5000}.$$
+   - **Theorem 6.10 (`erdos404_p2_power_saving_integer_density`):** For every $Y$ with $\lfloor \log_2 \lfloor \log_2 Y \rfloor \rfloor \ge 500001$,
+     $$\frac{\#\{a \in [1, Y] : f(a, 2) = \infty\}}{Y} \le \frac{\#\{a \in [1, Y] : g_2(a) \ge \lfloor(\log_2 Y)/2\rfloor\}}{Y} \le \frac{2}{(\lfloor\log_2 Y\rfloor)^{1/5000}}.$$
+   - **Theorem 6.11 (`erdos404_power_saving_two_sided_phase_transition`):** Unifies the power-saving $p = 2$ decay $|K_2^{(M)}|/2^M \le M^{-1/5000} \to 0$ with the sharp odd-prime positive Haar measure sandwich $1 - p^{-1+\varepsilon} \le |K_p^{(M)}|/p^M \le 1 - 1/p$ inside one kernel-verified theorem.
+
+---
+
+## 7. Reproducibility & Audit
 
 ```bash
-# 1. Build all 12 Lean 4 modules (Lean v4.33.1 + Mathlib, 3,159 jobs, 0 errors, 0 warnings)
+# 1. Build all 14 Lean 4 modules (Lean v4.33.1 + Mathlib, 3,161 jobs, 0 errors, 0 warnings)
 lake build
 
-# 2. Verify Part V finite-modulus phase transition, multi-scale Parseval, small-jump
+# 2. Verify Part VI 5-of-8 Super-Forced-Bit Lemma, sharp Case 4b-ii root bound,
+#    4-layer dyadic ladder, and M^(-1/5000) power-saving inequalities
+python3 -I -B verify_404_part6_powersaving.py
+
+# 3. Verify Part V finite-modulus phase transition, multi-scale Parseval, small-jump
 #    vanishing, and recursive tail-decay exponent headroom
 python3 -I -B verify_404_part5_phase_transition.py
 
-# 3. Verify Part IV-C Ruelle transfer operator, exact integer-DP Parseval collisions,
+# 4. Verify Part IV-C Ruelle transfer operator, exact integer-DP Parseval collisions,
 #    half-integer coprime spike obstruction, and L^1 / L^2 tables
 python3 -I -B verify_404_q3_probe.py
 
-# 4. Verify Part IV-A/B Hankel algebra, Pascal conjugation, rank-drop shift,
+# 5. Verify Part IV-A/B Hankel algebra, Pascal conjugation, rank-drop shift,
 #    Lagrange small-values bound, and superpolynomial crossover table
 python3 -I -B verify_404_part4_hankel.py
 
-# 5. Verify Part III p = 2 densities (M = 1..15), 512-mask 6-case algebra,
+# 6. Verify Part III p = 2 densities (M = 1..15), 512-mask 6-case algebra,
 #    stopping-time/derivative bounds, and odd-prime S_k(p) diagnostics
 python3 -I -B verify_404_p2_zeromeasure.py
 
-# 6. Independently verify all Part II multi-row breakouts up to f(a, 19) >= 2,613,659
+# 7. Independently verify all Part II multi-row breakouts up to f(a, 19) >= 2,613,659
 python3 -I -B verify_404_multirow.py
 
-# 7. Reproduce the multi-row Fourier L^1 level decay diagnostics
+# 8. Reproduce the multi-row Fourier L^1 level decay diagnostics
 python3 -I -B verify_404_fourier_diagnostics.py
 ```
 
-See `VERIFICATION_AUDIT.txt` for the complete comment-stripped forbidden-token scan and kernel `#print axioms` audit across all **119 public theorems**.
+See `VERIFICATION_AUDIT.txt` for the complete comment-stripped forbidden-token scan and kernel `#print axioms` audit across all **130 public theorems**.
