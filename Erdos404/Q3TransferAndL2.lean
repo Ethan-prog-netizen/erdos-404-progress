@@ -938,4 +938,288 @@ theorem coprime_fixed_horizon_spike_obstruction {p : ℕ} [hp : Fact p.Prime] (h
         _ = ε / 2 := by field_simp [ne_of_gt hpt_pos]
     linarith
 
+/-! ### Section 4: Steinhaus / Pigeonhole `L²` Split Criterion & Nonzero `p`-adic Zero-Sum Equivalence
+
+This section strictly strengthens `collision_excess_implies_Q3` by **eliminating the entire
+`√((p-1)p^(k-1))` exponential factor, all cosines, and all level differencing**: splitting
+`{2, 3, ...}` into two disjoint subsets `U ⊔ V`, a mere factor-of-2 collision bound
+`p^M * collProb(I_U, p^M) < 2` and `p^M * collProb(I_V, p^M) < 2` forces both subset-sum images
+to occupy strictly more than half of `ℤ/p^Mℤ`, whence finite pigeonhole covers every residue
+(including `-1 mod p^M`), settling Question 3 (`UnboundedVal p 1`).
+-/
+
+/-- The set of residue classes modulo `q` attained by subset sums of `{n! : n ∈ I}`. -/
+def factSubsetImg (I : Finset ℕ) (q : ℕ) : Finset ℕ :=
+  I.powerset.image (fun S => (∑ n ∈ S, n.factorial) % q)
+
+/-- **Theorem 5.11 (`subsetSum_card_ge_of_collCount` — Cauchy–Schwarz Density Floor):**
+For any `I : Finset ℕ` and `q ≥ 1`,
+`4^|I| ≤ |factSubsetImg I q| * factCollCount I q`.
+Equivalently, `|factSubsetImg I q| ≥ 1 / collProb(I, q)`. -/
+theorem subsetSum_card_ge_of_collCount (I : Finset ℕ) {q : ℕ} (_hq : 0 < q) :
+    4 ^ I.card ≤ (factSubsetImg I q).card * factCollCount I q := by
+  set R := factSubsetImg I q
+  let f : ℕ → ℕ := fun r => (I.powerset.filter (fun S => (∑ n ∈ S, n.factorial) % q = r)).card
+  have hsum_f : ∑ r ∈ R, f r = 2 ^ I.card := by
+    have h1 := Finset.sum_card_fiberwise_eq_card_filter I.powerset R
+      (fun S => (∑ n ∈ S, n.factorial) % q)
+    have hfilt : I.powerset.filter (fun S => (∑ n ∈ S, n.factorial) % q ∈ R) = I.powerset := by
+      refine Finset.filter_true_of_mem fun S hS => ?_
+      exact Finset.mem_image.mpr ⟨S, hS, rfl⟩
+    rw [hfilt, Finset.card_powerset] at h1
+    exact h1
+  have hsum_sq : ∑ r ∈ R, (f r) ^ 2 = factCollCount I q := by
+    unfold factCollCount
+    have hpart :
+        ((I.powerset ×ˢ I.powerset).filter fun ab =>
+          (∑ a ∈ ab.1, a.factorial) % q = (∑ b ∈ ab.2, b.factorial) % q).card =
+        ∑ r ∈ R, (((I.powerset ×ˢ I.powerset).filter fun ab =>
+          (∑ a ∈ ab.1, a.factorial) % q = (∑ b ∈ ab.2, b.factorial) % q).filter
+            (fun ab => (∑ a ∈ ab.1, a.factorial) % q = r)).card := by
+      symm
+      have h1 := Finset.sum_card_fiberwise_eq_card_filter
+        ((I.powerset ×ˢ I.powerset).filter fun ab =>
+          (∑ a ∈ ab.1, a.factorial) % q = (∑ b ∈ ab.2, b.factorial) % q)
+        R (fun ab => (∑ a ∈ ab.1, a.factorial) % q)
+      have hfilt : (((I.powerset ×ˢ I.powerset).filter fun ab =>
+          (∑ a ∈ ab.1, a.factorial) % q = (∑ b ∈ ab.2, b.factorial) % q).filter
+            fun ab => (∑ a ∈ ab.1, a.factorial) % q ∈ R) =
+          ((I.powerset ×ˢ I.powerset).filter fun ab =>
+            (∑ a ∈ ab.1, a.factorial) % q = (∑ b ∈ ab.2, b.factorial) % q) := by
+        refine Finset.filter_true_of_mem fun ab hab => ?_
+        have hA : ab.1 ∈ I.powerset := (Finset.mem_product.mp (Finset.mem_filter.mp hab).1).1
+        exact Finset.mem_image.mpr ⟨ab.1, hA, rfl⟩
+      rwa [hfilt] at h1
+    rw [hpart]
+    refine Finset.sum_congr rfl fun r _ => ?_
+    have hfib : (((I.powerset ×ˢ I.powerset).filter fun ab =>
+        (∑ a ∈ ab.1, a.factorial) % q = (∑ b ∈ ab.2, b.factorial) % q).filter
+          (fun ab => (∑ a ∈ ab.1, a.factorial) % q = r)) =
+        (I.powerset.filter (fun S => (∑ n ∈ S, n.factorial) % q = r)) ×ˢ
+        (I.powerset.filter (fun S => (∑ n ∈ S, n.factorial) % q = r)) := by
+      ext ab
+      simp only [Finset.mem_filter, Finset.mem_product]
+      constructor
+      · rintro ⟨⟨⟨hA, hB⟩, heq⟩, hAr⟩
+        exact ⟨⟨hA, hAr⟩, ⟨hB, heq.symm.trans hAr⟩⟩
+      · rintro ⟨⟨hA, hAr⟩, ⟨hB, hBr⟩⟩
+        exact ⟨⟨⟨hA, hB⟩, hAr.trans hBr.symm⟩, hAr⟩
+    rw [hfib, Finset.card_product, sq]
+  have hcs_real := Finset.sum_mul_sq_le_sq_mul_sq R (fun _ => (1 : ℝ)) (fun r => (f r : ℝ))
+  simp only [one_mul, one_pow, Finset.sum_const, nsmul_eq_mul, mul_one] at hcs_real
+  have h4 : ((4 ^ I.card : ℕ) : ℝ) = ((2 ^ I.card : ℕ) : ℝ) ^ 2 := by
+    rw [show (4 : ℕ) = 2 ^ 2 by norm_num, ← pow_mul, mul_comm, pow_mul]; push_cast; rfl
+  have hsum_fR : (∑ r ∈ R, (f r : ℝ)) = ((2 ^ I.card : ℕ) : ℝ) := by exact_mod_cast hsum_f
+  have hsum_sqR : (∑ r ∈ R, (f r : ℝ) ^ 2) = (factCollCount I q : ℝ) := by exact_mod_cast hsum_sq
+  rw [hsum_fR, hsum_sqR] at hcs_real
+  have hreal : ((4 ^ I.card : ℕ) : ℝ) ≤ ((R.card * factCollCount I q : ℕ) : ℝ) := by
+    rw [h4, Nat.cast_mul]; exact hcs_real
+  exact_mod_cast hreal
+
+/-- **Theorem 5.12 (`pigeonhole_sumset_covers_mod` — Finite Steinhaus / Pigeonhole Sumset Covering):**
+If `A, B ⊆ Finset.range q` satisfy `q < A.card + B.card`, then every residue `r < q` is
+represented as `(a + b) % q = r` for some `a ∈ A` and `b ∈ B`. -/
+theorem pigeonhole_sumset_covers_mod {q : ℕ} (hq : 0 < q) {A B : Finset ℕ}
+    (hA : A ⊆ Finset.range q) (hB : B ⊆ Finset.range q) (hcard : q < A.card + B.card)
+    {r : ℕ} (hr : r < q) :
+    ∃ a ∈ A, ∃ b ∈ B, (a + b) % q = r := by
+  let shift : ℕ → ℕ := fun b => (r + q - b) % q
+  have hshift_maps : B.image shift ⊆ Finset.range q := by
+    intro x hx
+    rcases Finset.mem_image.mp hx with ⟨b, _, rfl⟩
+    exact Finset.mem_range.mpr (Nat.mod_lt _ hq)
+  have hshift_inj : Set.InjOn shift (B : Set ℕ) := by
+    intro b₁ hb₁ b₂ hb₂ heq
+    have hb1 : b₁ < q := Finset.mem_range.mp (hB hb₁)
+    have hb2 : b₂ < q := Finset.mem_range.mp (hB hb₂)
+    dsimp [shift] at heq
+    have h1 : (r + q - b₁) % q = if b₁ ≤ r then r - b₁ else r + q - b₁ := by
+      split_ifs with hle
+      · rw [show r + q - b₁ = (r - b₁) + q by omega, Nat.add_mod_right, Nat.mod_eq_of_lt (by omega)]
+      · exact Nat.mod_eq_of_lt (by omega)
+    have h2 : (r + q - b₂) % q = if b₂ ≤ r then r - b₂ else r + q - b₂ := by
+      split_ifs with hle
+      · rw [show r + q - b₂ = (r - b₂) + q by omega, Nat.add_mod_right, Nat.mod_eq_of_lt (by omega)]
+      · exact Nat.mod_eq_of_lt (by omega)
+    rw [h1, h2] at heq
+    split_ifs at heq <;> omega
+  have himg_card : (B.image shift).card = B.card := Finset.card_image_of_injOn hshift_inj
+  have hnot_disj : ¬ Disjoint A (B.image shift) := by
+    intro hdisj
+    have hu_sub : A ∪ B.image shift ⊆ Finset.range q := Finset.union_subset hA hshift_maps
+    have hle : (A ∪ B.image shift).card ≤ (Finset.range q).card := Finset.card_le_card hu_sub
+    rw [Finset.card_union_of_disjoint hdisj, himg_card, Finset.card_range] at hle
+    omega
+  rw [Finset.not_disjoint_iff] at hnot_disj
+  rcases hnot_disj with ⟨a, haA, haImg⟩
+  rcases Finset.mem_image.mp haImg with ⟨b, hbB, hba⟩
+  have hb_lt : b < q := Finset.mem_range.mp (hB hbB)
+  refine ⟨a, haA, b, hbB, ?_⟩
+  rw [← hba]
+  dsimp [shift]
+  rw [Nat.mod_add_mod, show r + q - b + b = r + q by omega, Nat.add_mod_right, Nat.mod_eq_of_lt hr]
+
+/-- **Theorem 5.13 (`steinhaus_L2_split_implies_Q3` — Cosine-Free Steinhaus / Pigeonhole `L²` Q3 Criterion):**
+For any prime `p` and any boolean partition `U : ℕ → Bool` of `{2, 3, ...}` into two disjoint
+halves `I_U(M) = {j ∈ [2, pM) : U j = true}` and `I_V(M) = {j ∈ [2, pM) : U j = false}`, if for
+every `M ≥ 1` both halves satisfy the pure factor-of-2 collision bound
+`p^M * factCollCount(I_U(M), p^M) < 2 * 4^|I_U(M)|` and
+`p^M * factCollCount(I_V(M), p^M) < 2 * 4^|I_V(M)|`
+(dropping the entire `√((p-1)p^(k-1))` factor, all cosines, and all differencing from
+`collision_excess_implies_Q3`), then `UnboundedVal p 1 ∧ HasInfSeqValDiverges p 1` (Question 3). -/
+theorem steinhaus_L2_split_implies_Q3 {p : ℕ} [hp : Fact p.Prime] (U : ℕ → Bool)
+    (hU : ∀ M, 1 ≤ M →
+      let IU := (Finset.Ico 2 (p * M)).filter (fun j => U j = true)
+      p ^ M * factCollCount IU (p ^ M) < 2 * 4 ^ IU.card)
+    (hV : ∀ M, 1 ≤ M →
+      let IV := (Finset.Ico 2 (p * M)).filter (fun j => U j = false)
+      p ^ M * factCollCount IV (p ^ M) < 2 * 4 ^ IV.card) :
+    UnboundedVal p 1 ∧ HasInfSeqValDiverges p 1 := by
+  have hunb : UnboundedVal p 1 := by
+    intro M
+    by_cases hM0 : M = 0
+    · subst hM0; exact ⟨∅, by simp, by simp⟩
+    · have hM1 : 1 ≤ M := by omega
+      set q := p ^ M
+      have hq_pos : 0 < q := pow_pos hp.out.pos M
+      have hq2 : 2 ≤ q := by
+        calc 2 ≤ p := hp.out.two_le
+          _ = p ^ 1 := (pow_one p).symm
+          _ ≤ p ^ M := Nat.pow_le_pow_right hp.out.pos hM1
+      set IU := (Finset.Ico 2 (p * M)).filter (fun j => U j = true)
+      set IV := (Finset.Ico 2 (p * M)).filter (fun j => U j = false)
+      have hAU_gt : q < 2 * (factSubsetImg IU q).card := by
+        have hcs := subsetSum_card_ge_of_collCount IU hq_pos
+        have hUb := hU M hM1
+        have hcoll_pos : 0 < factCollCount IU q := by
+          by_contra h0
+          have hz : factCollCount IU q = 0 := by omega
+          rw [hz, mul_zero] at hcs
+          have h4pos : 0 < 4 ^ IU.card := by positivity
+          omega
+        have hmul : q * factCollCount IU q < (2 * (factSubsetImg IU q).card) * factCollCount IU q := by
+          calc q * factCollCount IU q < 2 * 4 ^ IU.card := hUb
+            _ ≤ 2 * ((factSubsetImg IU q).card * factCollCount IU q) := Nat.mul_le_mul_left 2 hcs
+            _ = (2 * (factSubsetImg IU q).card) * factCollCount IU q := by ring
+        exact Nat.lt_of_mul_lt_mul_right hmul
+      have hAV_gt : q < 2 * (factSubsetImg IV q).card := by
+        have hcs := subsetSum_card_ge_of_collCount IV hq_pos
+        have hVb := hV M hM1
+        have hcoll_pos : 0 < factCollCount IV q := by
+          by_contra h0
+          have hz : factCollCount IV q = 0 := by omega
+          rw [hz, mul_zero] at hcs
+          have h4pos : 0 < 4 ^ IV.card := by positivity
+          omega
+        have hmul : q * factCollCount IV q < (2 * (factSubsetImg IV q).card) * factCollCount IV q := by
+          calc q * factCollCount IV q < 2 * 4 ^ IV.card := hVb
+            _ ≤ 2 * ((factSubsetImg IV q).card * factCollCount IV q) := Nat.mul_le_mul_left 2 hcs
+            _ = (2 * (factSubsetImg IV q).card) * factCollCount IV q := by ring
+        exact Nat.lt_of_mul_lt_mul_right hmul
+      have hsum_card : q < (factSubsetImg IU q).card + (factSubsetImg IV q).card := by omega
+      have hsubU : factSubsetImg IU q ⊆ Finset.range q := by
+        intro x hx
+        rcases Finset.mem_image.mp hx with ⟨S, _, rfl⟩
+        exact Finset.mem_range.mpr (Nat.mod_lt _ hq_pos)
+      have hsubV : factSubsetImg IV q ⊆ Finset.range q := by
+        intro x hx
+        rcases Finset.mem_image.mp hx with ⟨S, _, rfl⟩
+        exact Finset.mem_range.mpr (Nat.mod_lt _ hq_pos)
+      rcases pigeonhole_sumset_covers_mod hq_pos hsubU hsubV hsum_card (r := q - 1) (by omega) with
+        ⟨a, ha, b, hb, hab⟩
+      rcases Finset.mem_image.mp ha with ⟨SU, hSU, rfl⟩
+      rcases Finset.mem_image.mp hb with ⟨SV, hSV, rfl⟩
+      have hSU_sub : SU ⊆ IU := Finset.mem_powerset.mp hSU
+      have hSV_sub : SV ⊆ IV := Finset.mem_powerset.mp hSV
+      have hdisj : Disjoint SU SV := by
+        rw [Finset.disjoint_left]
+        intro j hjU hjV
+        have h1 := (Finset.mem_filter.mp (hSU_sub hjU)).2
+        have h2 := (Finset.mem_filter.mp (hSV_sub hjV)).2
+        rw [h1] at h2; contradiction
+      refine ⟨SU ∪ SV, ?_, ?_⟩
+      · intro n hn
+        rcases Finset.mem_union.mp hn with hnU | hnV
+        · have := (Finset.mem_Ico.mp (Finset.mem_filter.mp (hSU_sub hnU)).1).1; omega
+        · have := (Finset.mem_Ico.mp (Finset.mem_filter.mp (hSV_sub hnV)).1).1; omega
+      · rw [Nat.factorial_one, Finset.sum_union hdisj]
+        have hmod : (1 + (∑ n ∈ SU, n.factorial + ∑ n ∈ SV, n.factorial)) % q = 0 := by
+          rw [Nat.add_mod, Nat.add_mod (∑ n ∈ SU, n.factorial), hab,
+            Nat.mod_eq_of_lt (by omega : 1 < q), show 1 + (q - 1) = q by omega, Nat.mod_self]
+        exact Nat.dvd_of_mod_eq_zero hmod
+  exact ⟨hunb, (erdos404_compactness_equiv 1).mp hunb⟩
+
+/-- **Theorem 5.14 (`exists_start_Q3_iff_nonzero_padic_zero_sum` — Exact Nonzero `p`-adic Zero-Sum Equivalence):**
+For any prime `p`, Question 3 holds at prime `p` (`∃ a ≥ 1, UnboundedVal p a`) if and only if
+there exists a non-identically-false binary sequence `e : ℕ → Bool` (`∃ n ≥ 1, e n = true`) whose
+factorial sum vanishes at every `p`-adic precision `p^M` (equivalently, `∑_{n ≥ 1} e_n n! = 0`
+in `ℤ_p` with `e ≠ 0`). -/
+theorem exists_start_Q3_iff_nonzero_padic_zero_sum {p : ℕ} [hp : Fact p.Prime] :
+    (∃ a : ℕ, 1 ≤ a ∧ UnboundedVal p a) ↔
+      ∃ e : ℕ → Bool, (∃ n, 1 ≤ n ∧ e n = true) ∧
+        ∀ M : ℕ, ∃ N : ℕ, ∀ N' ≥ N,
+          p ^ M ∣ ∑ n ∈ (Finset.Icc 1 N').filter (fun n => e n = true), n.factorial := by
+  constructor
+  · rintro ⟨a, ha1, hunb⟩
+    rcases (erdos404_compactness_equiv a).mp hunb with ⟨seq, hseq0, hstrict, hdiv⟩
+    classical
+    let e : ℕ → Bool := fun n => decide (∃ k, seq k = n)
+    refine ⟨e, ⟨a, ha1, by simp [e]; exact ⟨0, hseq0⟩⟩, fun M => ?_⟩
+    rcases hdiv M with ⟨K, hK⟩
+    refine ⟨max (seq K) (p * M), fun N' hN' => ?_⟩
+    -- All `k` with `seq k ≤ N'` form an initial segment `0..K'` with `K' ≥ K`
+    have hge_id : ∀ k, k ≤ seq k := hstrict.id_le
+    let Sidx := (Finset.range (N' + 1)).filter (fun k => seq k ≤ N')
+    have hK_mem : K ∈ Sidx := Finset.mem_filter.mpr
+      ⟨Finset.mem_range.mpr (by have := hge_id K; have := le_trans (le_max_left (seq K) (p * M)) hN'; omega),
+       le_trans (le_max_left _ _) hN'⟩
+    have hSidx_ne : Sidx.Nonempty := ⟨K, hK_mem⟩
+    let K' := Sidx.max' hSidx_ne
+    have hK_le : K ≤ K' := Finset.le_max' Sidx K hK_mem
+    have hK'_le : seq K' ≤ N' := (Finset.mem_filter.mp (Finset.max'_mem Sidx hSidx_ne)).2
+    have hseq_mono : StrictMono seq := hstrict
+    have hfilt_eq : (Finset.Icc 1 N').filter (fun n => e n = true) =
+        (Finset.range (K' + 1)).image seq := by
+      ext n
+      simp only [Finset.mem_filter, Finset.mem_Icc, Finset.mem_image, Finset.mem_range, e,
+        decide_eq_true_eq]
+      constructor
+      · rintro ⟨⟨_, hnN⟩, ⟨k, rfl⟩⟩
+        refine ⟨k, ?_, rfl⟩
+        have hk_mem : k ∈ Sidx := Finset.mem_filter.mpr
+          ⟨Finset.mem_range.mpr (by have := hge_id k; omega), hnN⟩
+        exact Nat.lt_succ_of_le (Finset.le_max' Sidx k hk_mem)
+      · rintro ⟨k, hklt, rfl⟩
+        have hk_le : k ≤ K' := Nat.lt_succ_iff.mp hklt
+        refine ⟨⟨?_, le_trans (hseq_mono.monotone hk_le) hK'_le⟩, ⟨k, rfl⟩⟩
+        have h0le : seq 0 ≤ seq k := hseq_mono.monotone (Nat.zero_le k)
+        omega
+    rw [hfilt_eq, Finset.sum_image (fun x _ y _ hxy => hseq_mono.injective hxy)]
+    exact hK K' hK_le
+  · rintro ⟨e, ⟨n₀, hn₀1, hn₀t⟩, hvan⟩
+    classical
+    -- Take the minimal `a ≥ 1` with `e a = true`
+    have hex : ∃ n, 1 ≤ n ∧ e n = true := ⟨n₀, hn₀1, hn₀t⟩
+    let a := Nat.find hex
+    have ha_spec : 1 ≤ a ∧ e a = true := Nat.find_spec hex
+    have ha_min : ∀ n, 1 ≤ n → n < a → e n ≠ true := fun n hn1 hlt => by
+      intro htr
+      exact Nat.find_min hex hlt ⟨hn1, htr⟩
+    refine ⟨a, ha_spec.1, fun M => ?_⟩
+    rcases hvan M with ⟨N, hN⟩
+    let N' := max N a
+    have hdv := hN N' (le_max_left N a)
+    let T := (Finset.Icc 1 N').filter (fun n => e n = true)
+    have ha_mem : a ∈ T := Finset.mem_filter.mpr
+      ⟨Finset.mem_Icc.mpr ⟨ha_spec.1, le_max_right N a⟩, ha_spec.2⟩
+    refine ⟨T.erase a, ?_, ?_⟩
+    · intro n hn
+      rcases Finset.mem_erase.mp hn with ⟨hne, hnT⟩
+      rcases Finset.mem_filter.mp hnT with ⟨hnI, hnt⟩
+      have hn1 := (Finset.mem_Icc.mp hnI).1
+      have hnot_lt : ¬ n < a := fun hlt => ha_min n hn1 hlt hnt
+      omega
+    · rw [Finset.add_sum_erase T (fun n => n.factorial) ha_mem]
+      exact hdv
+
 end Erdos404.Q3TransferAndL2

@@ -607,7 +607,7 @@ def DoubleRootAt (x e : ℕ → Bool) : Prop :=
 
 /-- Forced-Bit Lemma instantiated on the Case 4b-ii tail `[k+1, m]` at `α₀`:
 at most `2^(m - k - (m - k - 1) / 2)` tails `S_tail ⊆ Icc (k+1) m` solve `2^L ∣ H(α₀)`. -/
-private lemma double_root_tail_card_bound {r xr v k m L α₀ : ℕ}
+lemma double_root_tail_card_bound {r xr v k m L α₀ : ℕ}
     (hv : 1 ≤ v) (hr : 1 ≤ r) (hxr : xr < 2 ^ r) (hm_eq : m = 2 ^ r - 1 - xr)
     (hL_eq : L = m + s2 xr - v - 2) (hk8 : 8 ≤ k + 1) (hkm : k < m)
     (hmod : (2 * α₀) % 2 ^ r = xr) (hball : (2 * α₀) % 2 ^ (v + 1) = 2 ^ v - 2)

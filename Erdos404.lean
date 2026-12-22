@@ -7,3 +7,6 @@ import Erdos404.CriticalPrimeTwo
 import Erdos404.HankelShortProducts
 import Erdos404.SuperpolyFixedStart
 import Erdos404.Q3TransferAndL2
+import Erdos404.QuantitativeCriticalPrimeTwo
+import Erdos404.OddPrimeTailEngine
+import Erdos404.OddPrimePositiveMeasure

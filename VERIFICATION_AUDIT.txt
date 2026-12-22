@@ -1,36 +1,43 @@
 ========================================================================
-ERDŐS PROBLEM #404 — LEAN 4 KERNEL VERIFICATION AUDIT (PARTS I–IV)
+ERDŐS PROBLEM #404 — LEAN 4 KERNEL VERIFICATION AUDIT (PARTS I–V)
 ========================================================================
-Date (UTC): 2026-12-22 06:42:09 UTC
+Date (UTC): 2026-12-22 12:39:54 UTC
 Lean Toolchain: leanprover/lean4:v4.33.1
 
 === 1. LINE COUNTS ===
-  Erdos404.lean                                  9 lines
-  Erdos404/CriticalPrimeTwo.lean              1786 lines
-  Erdos404/CriticalPrimeTwoBase.lean          1173 lines
-  Erdos404/CriticalPrimeTwoPoly.lean          1128 lines
-  Erdos404/Foundations.lean                   1105 lines
-  Erdos404/HankelShortProducts.lean           1912 lines
-  Erdos404/MultiRowLifting.lean               1240 lines
-  Erdos404/Q3TransferAndL2.lean                941 lines
-  Erdos404/SuperpolyFixedStart.lean            962 lines
-  Erdos404/UnboundedMultiRow.lean              572 lines
-  TOTAL                                      10828 lines across 10 files
+  Erdos404.lean                                       12 lines
+  Erdos404/CriticalPrimeTwo.lean                    1786 lines
+  Erdos404/CriticalPrimeTwoBase.lean                1173 lines
+  Erdos404/CriticalPrimeTwoPoly.lean                1128 lines
+  Erdos404/Foundations.lean                         1105 lines
+  Erdos404/HankelShortProducts.lean                 1912 lines
+  Erdos404/MultiRowLifting.lean                     1240 lines
+  Erdos404/OddPrimePositiveMeasure.lean             2551 lines
+  Erdos404/OddPrimeTailEngine.lean                  2827 lines
+  Erdos404/Q3TransferAndL2.lean                     1225 lines
+  Erdos404/QuantitativeCriticalPrimeTwo.lean        1713 lines
+  Erdos404/SuperpolyFixedStart.lean                  962 lines
+  Erdos404/UnboundedMultiRow.lean                    572 lines
+  TOTAL                                            18206 lines across 13 files
 
 === 2. COMMENT-STRIPPED FORBIDDEN TOKEN SCAN ===
   CLEAN: 0 occurrences of sorry / admit / axiom / native_decide / unsafe / implemented_by / partial / opaque / ofReduceBool
+  CLEAN: 0 occurrences of MeasureTheory / maxHeartbeats
 
 === 3. PUBLIC THEOREM INVENTORY ===
-  Erdos404/CriticalPrimeTwo.lean               5 public theorems
-  Erdos404/CriticalPrimeTwoBase.lean          11 public theorems
-  Erdos404/CriticalPrimeTwoPoly.lean           8 public theorems
-  Erdos404/Foundations.lean                   14 public theorems
-  Erdos404/HankelShortProducts.lean           18 public theorems
-  Erdos404/MultiRowLifting.lean               15 public theorems
-  Erdos404/Q3TransferAndL2.lean               10 public theorems
-  Erdos404/SuperpolyFixedStart.lean           10 public theorems
-  Erdos404/UnboundedMultiRow.lean              4 public theorems
-  TOTAL                                       95 public theorems
+  Erdos404/CriticalPrimeTwo.lean                     5 public theorems
+  Erdos404/CriticalPrimeTwoBase.lean                11 public theorems
+  Erdos404/CriticalPrimeTwoPoly.lean                 8 public theorems
+  Erdos404/Foundations.lean                         14 public theorems
+  Erdos404/HankelShortProducts.lean                 18 public theorems
+  Erdos404/MultiRowLifting.lean                     15 public theorems
+  Erdos404/OddPrimePositiveMeasure.lean              7 public theorems
+  Erdos404/OddPrimeTailEngine.lean                   6 public theorems
+  Erdos404/Q3TransferAndL2.lean                     14 public theorems
+  Erdos404/QuantitativeCriticalPrimeTwo.lean         7 public theorems
+  Erdos404/SuperpolyFixedStart.lean                 10 public theorems
+  Erdos404/UnboundedMultiRow.lean                    4 public theorems
+  TOTAL                                            119 public theorems
 
 === 4. KERNEL #print axioms AUDIT ===
   'Erdos404.CriticalPrimeTwo.unified_simple_branch_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -104,6 +111,19 @@ Lean Toolchain: leanprover/lean4:v4.33.1
   'Erdos404.MultiRowLifting.p7_certified_f_ge_56' depends on axioms: [propext, Classical.choice, Quot.sound]
   'Erdos404.MultiRowLifting.p11_certified_f_ge_132' depends on axioms: [propext, Classical.choice, Quot.sound]
   'Erdos404.MultiRowLifting.p13_certified_f_ge_182' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Erdos404.OddPrimePositiveMeasure.hasFactSumDiv_iff_mod_mem_KpMod' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Erdos404.OddPrimePositiveMeasure.KpMod_density_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Erdos404.OddPrimePositiveMeasure.KpMod_density_upper_one_sub_inv_p' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Erdos404.OddPrimePositiveMeasure.good_tail_fraction_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Erdos404.OddPrimePositiveMeasure.KpMod_density_lower_bound_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Erdos404.OddPrimePositiveMeasure.erdos404_two_sided_phase_transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Erdos404.OddPrimePositiveMeasure.erdos404_odd_prime_superpoly_integer_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Erdos404.OddPrimeTailEngine.exists_disjoint_uniformRowWords' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Erdos404.OddPrimeTailEngine.tail_parseval_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Erdos404.OddPrimeTailEngine.steinhaus_two_group_tail_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Erdos404.OddPrimeTailEngine.Dk_eq_zero_of_small_jumps' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Erdos404.OddPrimeTailEngine.J_tail_recursion_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Erdos404.OddPrimeTailEngine.I_tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
   'Erdos404.Q3TransferAndL2.ruelleIter_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
   'Erdos404.Q3TransferAndL2.ruelleIter_eval_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
   'Erdos404.Q3TransferAndL2.ruelleIter_succ_eval_zero_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -114,6 +134,17 @@ Lean Toolchain: leanprover/lean4:v4.33.1
   'Erdos404.Q3TransferAndL2.collision_excess_implies_Q3' depends on axioms: [propext, Classical.choice, Quot.sound]
   'Erdos404.Q3TransferAndL2.half_freq_cos_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
   'Erdos404.Q3TransferAndL2.coprime_fixed_horizon_spike_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Erdos404.Q3TransferAndL2.subsetSum_card_ge_of_collCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Erdos404.Q3TransferAndL2.pigeonhole_sumset_covers_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Erdos404.Q3TransferAndL2.steinhaus_L2_split_implies_Q3' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Erdos404.Q3TransferAndL2.exists_start_Q3_iff_nonzero_padic_zero_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Erdos404.QuantitativeCriticalPrimeTwo.finite_cyl_cover_density_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Erdos404.QuantitativeCriticalPrimeTwo.finite_simple_branch_cover_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Erdos404.QuantitativeCriticalPrimeTwo.finite_double_root_branch_cover_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Erdos404.QuantitativeCriticalPrimeTwo.K2Mod_density_explicit_dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Erdos404.QuantitativeCriticalPrimeTwo.K2Mod_density_explicit_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Erdos404.QuantitativeCriticalPrimeTwo.erdos404_p2_quantitative_finite_gain_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Erdos404.QuantitativeCriticalPrimeTwo.erdos404_p2_quantitative_infinite_density' depends on axioms: [propext, Classical.choice, Quot.sound]
   'Erdos404.SuperpolyFixedStart.risingTerms_single_row_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
   'Erdos404.SuperpolyFixedStart.risingTerms_m0_bonus_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
   'Erdos404.SuperpolyFixedStart.first_row_reachable_of_shortProdLen' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -129,4 +160,4 @@ Lean Toolchain: leanprover/lean4:v4.33.1
   'Erdos404.UnboundedMultiRow.global_fourier_L1_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
   'Erdos404.UnboundedMultiRow.global_fourier_L1_implies_Q3' depends on axioms: [propext, Classical.choice, Quot.sound]
 
-RESULT: PASS — 95/95 public theorems verified; ALL depend exclusively on standard Lean axioms [propext, Classical.choice, Quot.sound].
+VERDICT: ALL 119 PUBLIC THEOREMS KERNEL-VERIFIED WITH STANDARD AXIOMS ONLY (propext, Classical.choice, Quot.sound).

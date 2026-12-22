@@ -1,20 +1,27 @@
-# Formalized Progress on Erdős Problem #404 (Parts I–IV)
+# Formalized Progress on Erdős Problem #404 (Parts I–V)
 
 **Author:** Ethan Cheung Wang  
 **Lean Toolchain:** Lean 4 `v4.33.1` + Mathlib (`v4.33.1`)  
-**Scope Notice:** **Question 3** of Erdős Problem #404 (whether there exists a fixed prime $p$ and starting integer $a \ge 1$ with $f(a, p) = \infty$) remains **open**, as does deciding whether $K_2 \cap \mathbb{Z}_{>0} = \emptyset$. This repository delivers four fully Lean 4 kernel-verified layers (**10,828 lines** across 10 Lean files / 9 modules, **95 public theorems**, zero `sorry`, zero custom `axiom`, zero `native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only):
+**Scope Notice:** **Question 3** of Erdős Problem #404 (whether there exists a fixed prime $p$ and starting integer $a \ge 1$ with $f(a, p) = \infty$) remains **open**, as does deciding whether $K_2 \cap \mathbb{Z}_{>0} = \emptyset$. This repository delivers five fully Lean 4 kernel-verified layers (**18,206 lines** across 13 Lean files / 12 modules, **119 public theorems**, zero `sorry`, zero custom `axiom`, zero `native_decide`, zero `MeasureTheory`, zero `maxHeartbeats` overrides, standard axioms `[propext, Classical.choice, Quot.sound]` only):
 
 - **Part I (`Erdos404/Foundations.lean`):** $p$-adic foundations, König/compactness equivalence for Question 3, **Nowhere-Denseness of $K_p$ for every prime $p$**, and four exact closed-form infinite families of finite $f(a, p)$.
 - **Part II (`Erdos404/MultiRowLifting.lean`):** Universal Cauchy–Davenport/Wilson base, Tao's iterative lifting lemma, our **universal multi-row jump induction engine**, an analytic discrete Fourier $L^1$ bridge, kernel-certified breakouts past the single-row wall at $p = 5$, and deterministic zero-float multi-row records up to $f(a, 19) \ge 2{,}613{,}659$.
 - **Part III (`Erdos404/CriticalPrimeTwo*.lean` & `Erdos404/UnboundedMultiRow.lean`):**
-  1. **Unconditional Resolution of Erdős #404 Question 1 at Critical Prime $p = 2$ for Almost Every Integer:** Complete, elementary, zero-black-box proof that $\mu(K_2) = 0$ (`K2_finite_density_tendsto_zero`) and that $f(a, 2) < \infty$ for **100% of positive integers (natural density 1)** (`erdos404_p2_almost_all_finite`), establishing a sharp phase transition between critical $p = 2$ ($\mu(K_2) = 0$) and every odd prime $p \ge 3$ ($\mu(K_p) > 0$, Branch Nov 2026 / Davis Dec 2026).
+  1. **Unconditional Resolution of Erdős #404 Question 1 at Critical Prime $p = 2$ for Almost Every Integer:** Complete, elementary, zero-black-box proof that $\mu(K_2) = 0$ (`K2_finite_density_tendsto_zero`) and that $f(a, 2) < \infty$ for **100% of positive integers (natural density 1)** (`erdos404_p2_almost_all_finite`).
   2. **Odd-Prime Frontier Reductions to Question 3 (`Erdos404/UnboundedMultiRow.lean`):** Unbounded multi-row lifting (`padicVal_general_multirow_jump`, `unbounded_multirow_implies_Q3`) removing both Part II ceilings ($L < p$ and finite $R$), plus the exact global primitive Fourier $L^1$ decomposition & Question 3 criterion (`global_fourier_L1_decomp`, `global_fourier_L1_implies_Q3`).
 - **Part IV (`Erdos404/HankelShortProducts.lean`, `Erdos404/SuperpolyFixedStart.lean` & `Erdos404/Q3TransferAndL2.lean`):**
   1. **First Lean 4 Kernel-Verified Unconditional Superpolynomial Fixed-Start Divisibility (Strictly Extending $1 \le a \le p/2$ to $1 \le a \le p - p^{9/10} - 1$):** Completely self-contained Elementary Hankel Short-Product Coverage Engine (`short_rising_prod_covers_mod`, zero external exponential-sum black boxes) proving unconditionally that for all sufficiently large primes $p$ and **every** start $1 \le a \le p - p^{9/10} - 1$ (covering a $1 - p^{-1/10}$ fraction of the entire first row, strictly strengthening the $1 \le a \le p/2$ range),
      $$f(a, p) \ge \exp\!\left(\frac{1}{100}\,\frac{(\log p)^2}{\log\log p}\right)$$
      (`erdos404_fixed_start_power_saving_first_row`, `erdos404_fixed_start_almost_all_first_row`, `erdos404_fixed_start_superpoly`, `erdos404_fixed_start_beats_every_power`).
   2. **Quantitative Question 1 Tightness at Critical Prime $p = 2$ (`erdos404_p2_almost_all_sub_omega`):** For **every** diverging function $\omega : \mathbb{N} \to \mathbb{N}$, natural density $1$ of positive integers $a$ satisfy $f(a, 2) < v_2(a!) + \omega(a)$.
-  3. **Question 3 Structural Frontier — Exact Ruelle Transfer Operator, Cosine-Free Parseval Collision Criterion & Coprime Spike Obstruction (`Erdos404/Q3TransferAndL2.lean`):** Proves the exact Ruelle transfer-operator identity $(\mathcal{L}_{p,k-1} \cdots \mathcal{L}_{p,0} \mathbf{1})(0) = 1 + \sum_{j=1}^k S_j(p)$ (`ruelleIter_eval_zero`, `ruelle_transfer_lt_two_implies_Q3`), the purely arithmetic cosine-free Parseval collision criterion (`fourier_L2_eq_collision_count`, `primitiveFourierL2_eq_collision_diff`, `collision_excess_implies_Q3`, empirically `0.205` at $p = 11$, `0.029` at $p = 13$, `0.004` at $p = 17$), and the exact half-integer coprime spike obstruction explaining why fixed-step $L^\infty$ contraction fails (`half_freq_cos_eq`, `coprime_fixed_horizon_spike_obstruction`).
+  3. **Question 3 Structural Frontier — Exact Ruelle Transfer Operator, Cosine-Free Parseval & Steinhaus $L^2$ Split Criteria, Coprime Spike Obstruction & $p$-adic Zero-Sum Equivalence (`Erdos404/Q3TransferAndL2.lean`):** Proves the exact Ruelle transfer-operator identity $(\mathcal{L}_{p,k-1} \cdots \mathcal{L}_{p,0} \mathbf{1})(0) = 1 + \sum_{j=1}^k S_j(p)$ (`ruelleIter_eval_zero`, `ruelle_transfer_lt_two_implies_Q3`), the cosine-free Parseval collision criterion (`fourier_L2_eq_collision_count`, `primitiveFourierL2_eq_collision_diff`, `collision_excess_implies_Q3`), the sharper **Steinhaus / pigeonhole $L^2$ split criterion** (`subsetSum_card_ge_of_collCount`, `pigeonhole_sumset_covers_mod`, `steinhaus_L2_split_implies_Q3` — eliminating the entire $\sqrt{(p-1)p^{k-1}}$ factor, all cosines, and all level differencing), the exact nonzero $p$-adic zero-sum equivalence (`exists_start_Q3_iff_nonzero_padic_zero_sum`), and the half-integer coprime spike obstruction (`half_freq_cos_eq`, `coprime_fixed_horizon_spike_obstruction`).
+- **Part V (`Erdos404/QuantitativeCriticalPrimeTwo.lean`, `Erdos404/OddPrimeTailEngine.lean` & `Erdos404/OddPrimePositiveMeasure.lean`):**
+  1. **Part V-A — 100% Original Explicit Quantitative Decay Rate at Critical Prime $p = 2$ (`Erdos404/QuantitativeCriticalPrimeTwo.lean`):** Eliminates the ineffective Cantor compactness step in Part III-A completely, proving explicit finite-modulus decay rates
+     $$\frac{|K_2^{(M)}|}{2^M} \le \frac{103\,r_2}{2^{r_2}} \quad (r_2 \ge 4,\ M \ge 2^{2^{r_2+6}+1}), \qquad \frac{|K_2^{(M)}|}{2^M} \le \frac{26368\,\lfloor\log_2\lfloor\log_2 M\rfloor\rfloor}{\lfloor\log_2 M\rfloor} \quad (\lfloor\log_2 M\rfloor \ge 1025),$$
+     and explicit quantitative natural-density bounds on $[1, Y]$ for both the finite-level gain $g_2(a) \ge \lfloor(\log_2 Y)/2\rfloor$ and the infinite-valuation set $f(a, 2) = \infty$ (`K2Mod_density_explicit_dyadic`, `K2Mod_density_explicit_log`, `erdos404_p2_quantitative_finite_gain_density`, `erdos404_p2_quantitative_infinite_density`).
+  2. **Part V-B — First-Ever Lean 4 Formalization of the Complete Two-Sided Phase Transition & Odd-Prime Superpolynomial Integer Density (`Erdos404/OddPrimeTailEngine.lean` & `Erdos404/OddPrimePositiveMeasure.lean`):** Formalizes from first principles (crediting Durfee, Branch, and Davis–Codex for the written recursive Fourier–derivative tail and integer-levels strategy, powered by our Part IV Hankel short-product engine with zero `MeasureTheory` imports) the recursive tail engine (`I_tail_bound`), the sharp uniform Haar measure sandwich $1 - p^{-1+\varepsilon} \le |K_p^{(M)}|/p^M \le 1 - 1/p$ (`KpMod_density_lower_bound_explicit`), the complete **two-sided phase transition** between $p = 2$ ($\mu(K_2) = 0$ quantitatively) and large odd primes $p$ ($\mu(K_p) = 1 - p^{-1+o(1)} \to 1$) (`erdos404_two_sided_phase_transition`), and the **superpolynomial-multiplier positive integer density theorem** (`erdos404_odd_prime_superpoly_integer_density`): for every $\varepsilon > 0$ and large primes $p$, there exists $A_p \ge \exp(\frac{1}{1000}(\log p)^2/\log\log p)$ such that
+     $$\frac{\#\{a \in [1, Y] : g_p(a) \ge A_p \lfloor\log_p Y\rfloor\}}{Y} \ge 1 - p^{-1+\varepsilon}$$
+     for all sufficiently large $Y$.
 
 ---
 
@@ -65,9 +72,9 @@ Plugging deterministic zero-float coverage certificates directly into `multirow_
 ## 3. Part III — Critical Prime $p = 2$ Zero-Measure Resolution & Odd-Prime Frontier Reductions
 
 ### 3A. Unconditional Zero-Measure Theorem $\mu(K_2) = 0$ & Density-1 Finiteness of $f(a, 2)$
-(`Erdos404/CriticalPrimeTwoBase.lean`, `Erdos404/CriticalPrimeTwoPoly.lean`, `Erdos404/CriticalPrimeTwo.lean` — **24 Public Theorems**)
+(`Erdos404/CriticalPrimeTwoBase.lean`, `Erdos404/CriticalPrimeTwoPoly.lean`, `Erdos404/CriticalPrimeTwo.lean` — **4,087 lines, 24 Public Theorems**)
 
-While Branch (Nov 2026) and Davis (Dec 2026) showed $\mu(K_p) > 0$ for every odd prime $p \ge 3$, we prove unconditionally — using zero external measure theory and zero black-box theorems — that at the critical prime $p = 2$ the measure collapses completely to **zero**:
+While Branch (Nov 2026) and Davis (Dec 2026) showed $\mu(K_p) > 0$ for odd primes (formalized in Lean 4 in Part V-B below), we prove unconditionally — using zero external measure theory and zero black-box theorems — that at the critical prime $p = 2$ the measure collapses completely to **zero**:
 
 - **Theorem 3.6 (`K2_finite_density_tendsto_zero`):**
   $$\lim_{M \to \infty} \frac{|K_2^{(M)}|}{2^M} = 0,$$
@@ -84,7 +91,7 @@ While Branch (Nov 2026) and Davis (Dec 2026) showed $\mu(K_p) > 0$ for every odd
 3. **Unified Simple-Branch & Double-Root Cylinder Covers (`CriticalPrimeTwo.lean`):**
    - `unified_simple_branch_cover`: At level $m = 2^r - 1 - x_r$, the Hensel precision $M - v - c \approx m + s_2(x_r)$ beats the mask entropy $2^m$ by the surplus $s_2(x_r) - O(r)$ for every good residue with $s_2(x_r) \ge r/4$, covering all of Cases 3b, 4a, 4b-i and the non-double-root sub-branch of Case 4b-ii by a single unified theorem.
    - `double_root_branch_cover`: On the exact double-root sub-branch of Case 4b-ii (`DoubleRootAt x e`), splitting at $k = \lfloor 2m/3 \rfloor$ pins the unique Hensel root $\alpha_0$ of $D_{S_0}$ to precision $W \ge L/2$, so Taylor expansion kills the linear and quadratic terms of $H_S(\alpha_0) \equiv 0 \pmod{2^L}$; then `forced_bit_lemma` on the $\lfloor (m-k)/2 \rfloor$ even indices in $(k, m]$ saves $\approx m/6$ bits of entropy!
-   - Combining all covers over $B_v = \{x : v_2(x+2) = v\}$ via countable $\varepsilon/2^{n+1}$ budgeting and `compact_cylinder_density_bound` proves `K2_finite_density_tendsto_zero` and `erdos404_p2_almost_all_finite`.
+   - Combining all covers over $B_v = \{x : v_2(x+2) = v\}$ via countable $\varepsilon/2^{n+1}$ budgeting and `compact_cylinder_density_bound` proves `K2_finite_density_tendsto_zero` and `erdos404_p2_almost_all_finite` (and Part V-A below replaces the Cantor compactness step by an explicit quantitative rate).
 
 #### Exact Finite-Modulus Density Table (`verify_404_p2_zeromeasure.py`)
 
@@ -108,7 +115,7 @@ While Branch (Nov 2026) and Davis (Dec 2026) showed $\mu(K_p) > 0$ for every odd
 
 ---
 
-### 3B. Odd-Prime Frontier Reductions to Question 3 (`Erdos404/UnboundedMultiRow.lean` — 4 Public Theorems)
+### 3B. Odd-Prime Frontier Reductions to Question 3 (`Erdos404/UnboundedMultiRow.lean` — 572 lines, 4 Public Theorems)
 
 For odd primes $p \ge 3$ (where Question 3 remains open), we establish two general infinite-horizon reductions in Lean 4:
 1. **Unbounded Multi-Row Valuation Jump (`padicVal_general_multirow_jump`):**
@@ -129,11 +136,9 @@ For odd primes $p \ge 3$ (where Question 3 remains open), we establish two gener
 | `7` | `0.312500` | `0.143212` | `0.051051` | `0.029532` | `0.001351` | `0.537646` |
 | `11` | `0.103952` | `0.009298` | `0.000760` | `0.000042` | `0.000003` | `0.114055` |
 
-*(Proving $\sum_{k=1}^\infty S_k(p) < 1$ analytically for some fixed odd prime $p$ — e.g. $p = 7$ or $p = 11$ — would immediately complete Question 3 via `global_fourier_L1_implies_Q3`, and remains the clean open analytic frontier.)*
-
 ---
 
-## 4. Part IV — Elementary Hankel Short-Product Engine, Superpolynomial Fixed-Start Divisibility & Quantitative $p = 2$ Tightness
+## 4. Part IV — Elementary Hankel Short-Product Engine, Superpolynomial Fixed-Start Divisibility & Question 3 Frontier
 
 ### 4A. Completely Self-Contained Elementary Hankel Short-Product Coverage (`Erdos404/HankelShortProducts.lean` — 1,912 lines, 18 Public Theorems)
 
@@ -174,18 +179,20 @@ Plugging `short_rising_prod_covers_mod` directly into the single-row lifting eng
 | $10^{10000}$ | `114` | `28` | `0.5814` ($< 0.90$) | `0.01221` |
 | $10^{100000}$ | `932` | `233` | `0.6061` ($< 0.90$) | `0.01249` |
 
-### 4C. Question 3 Structural Frontier: Exact Ruelle Transfer Operator, Cosine-Free Parseval Collision Criterion & Coprime Spike Obstruction (`Erdos404/Q3TransferAndL2.lean` — 941 lines, 10 Public Theorems)
+### 4C. Question 3 Structural Frontier: Ruelle Transfer Operator, Cosine-Free Parseval & Steinhaus $L^2$ Split Criteria, Coprime Spike Obstruction & Zero-Sum Equivalence (`Erdos404/Q3TransferAndL2.lean` — 1,225 lines, 14 Public Theorems)
 
-To dissect the remaining open Question 3 frontier ($f(1, p) = \infty$ for a fixed odd prime $p$), we formalize three completely self-contained structural theorems:
+To dissect the remaining open Question 3 frontier ($f(a, p) = \infty$ for a fixed odd prime $p$), we formalize four completely self-contained structural blocks:
 
 1. **Exact Non-Autonomous Ruelle Transfer Operator (`ruelleIter_eq_sum`, `ruelleIter_eval_zero`, `ruelleIter_succ_eval_zero_sub`, `ruelle_transfer_lt_two_implies_Q3`):**
    Defining the row weight $w_{p,v}(\theta) = \prod_{v_p(j!)=v} |\cos(\pi \theta (j!/p^v))|$ (automatically equal to $1$ at every Legendre valuation gap) and $(\mathcal{L}_{p,v} g)(\theta) = \sum_{c=0}^{p-1} w_{p,v}((\theta+c)/p)\, g((\theta+c)/p)$, we prove identically for every prime $p$ and $k \ge 1$:
    $$(\mathcal{L}_{p,k-1} \circ \dots \circ \mathcal{L}_{p,0} \mathbf{1})(0) = 1 + \sum_{j=1}^k S_j(p),$$
    so $\forall k \ge 1,\; (\mathcal{L}_{p,k-1} \cdots \mathcal{L}_{p,0}\mathbf{1})(0) < 2$ implies $f(1, p) = \infty$.
 2. **Purely Arithmetic Cosine-Free Parseval Collision Criterion (`fourier_L2_eq_collision_count`, `primitiveFourierL2_eq_collision_diff`, `primitiveFourierL1_le_sqrt_L2`, `collision_excess_implies_Q3`):**
-   Proves exact discrete Parseval $E_k(p) = p^k \mathrm{collProb}(p, k) - p^{k-1} \mathrm{collProb}(p, k - 1)$ (in terms of integer subset-sum collision counts mod $p^k$, zero cosines) and level-by-level Cauchy–Schwarz $S_k(p) \le \sqrt{(p-1)p^{k-1} E_k(p)}$. Hence $\sum_{k=1}^M \sqrt{(p-1)p^{k-1}(p^k \mathrm{collProb}(p,k) - p^{k-1}\mathrm{collProb}(p,k-1))} < 1$ for all $M \ge 1$ settles Question 3 — and already sums well below $1$ on all computed levels (`0.205` at $p = 11$ through $k = 6$, `0.029` at $p = 13$ through $k = 5$, `0.004` at $p = 17$ through $k = 4$).
+   Proves exact discrete Parseval $E_k(p) = p^k \mathrm{collProb}(p, k) - p^{k-1} \mathrm{collProb}(p, k - 1)$ and level-by-level Cauchy–Schwarz $S_k(p) \le \sqrt{(p-1)p^{k-1} E_k(p)}$.
 3. **Exact Fixed-Horizon Coprime $L^\infty$ Spike Obstruction (`half_freq_cos_eq`, `coprime_fixed_horizon_spike_obstruction`):**
-   Even on the decoupled coprime subspace $\{1 \le \eta < p^k : p \nmid \eta\}$, the explicit half-integer frequency $\eta = (p^k - 1)/2$ satisfies $|\cos(\pi \eta j! / p^k)| = |\cos(\pi j! / (2 p^k))|$ for every $j \ge 2$; hence for any fixed horizon $t \ge 1$ and $\varepsilon > 0$, for all sufficiently large $k$ its first $t$ rows have product $> 1 - \varepsilon$, rigorously obstructing naive fixed-step $L^\infty$ transfer contraction.
+   Even on the decoupled coprime subspace $\{1 \le \eta < p^k : p \nmid \eta\}$, the explicit half-integer frequency $\eta = (p^k - 1)/2$ satisfies $|\cos(\pi \eta j! / p^k)| = |\cos(\pi j! / (2 p^k))|$ for every $j \ge 2$, rigorously obstructing naive fixed-step $L^\infty$ transfer contraction.
+4. **Cosine-Free Steinhaus / Pigeonhole $L^2$ Split Criterion & Exact $p$-adic Zero-Sum Equivalence (`subsetSum_card_ge_of_collCount`, `pigeonhole_sumset_covers_mod`, `steinhaus_L2_split_implies_Q3`, `exists_start_Q3_iff_nonzero_padic_zero_sum`):**
+   Strictly strengthens `collision_excess_implies_Q3` by **eliminating the entire $\sqrt{(p-1)p^{k-1}}$ exponential factor, all cosines, and all level differencing**: partitioning $\{2, 3, \dots\}$ into two disjoint halves $U \sqcup V$, a mere factor-of-2 collision bound $p^M \cdot \mathrm{factCollCount}(I_U(M), p^M) < 2 \cdot 4^{|I_U(M)|}$ and $p^M \cdot \mathrm{factCollCount}(I_V(M), p^M) < 2 \cdot 4^{|I_V(M)|}$ forces both subset-sum images to exceed half of $\mathbb{Z}/p^M\mathbb{Z}$, whence finite pigeonhole covers every residue and settles Question 3 (`UnboundedVal p 1`). Also proves the exact equivalence: $\exists a \ge 1,\ f(a, p) = \infty \iff \exists e : \mathbb{N} \to \mathrm{Bool}$ not identically false on $\mathbb{N}_{\ge 1}$ with $\sum_{n \ge 1} e_n n! = 0$ in $\mathbb{Z}_p$.
 
 #### Exact Level-by-Level Primitive $L^1$ ($S_k$) & Cosine-Free $L^2$ Cauchy–Schwarz ($\mathrm{CS}_k$) Summary (`verify_404_q3_probe.py`)
 
@@ -199,29 +206,77 @@ To dissect the remaining open Question 3 frontier ($f(1, p) = \infty$ for a fixe
 
 ---
 
-## 5. Reproducibility & Audit
+## 5. Part V — Quantitative $p = 2$ Decay Rate, Complete Two-Sided Phase Transition & Odd-Prime Positive Integer Density
+
+Part V adds **7,091 lines** across three new modules (**20 public theorems**) with zero `MeasureTheory` imports and zero `maxHeartbeats` overrides.
+
+### 5A. Explicit Quantitative Decay Rate at Critical Prime $p = 2$ — 100% Original (`Erdos404/QuantitativeCriticalPrimeTwo.lean` — 1,713 lines, 7 Public Theorems)
+
+Part III-A (`CriticalPrimeTwo.lean`) deduced $|K_2^{(M)}|/2^M \to 0$ via Cantor compactness (`compact_cylinder_density_bound`), yielding an ineffective threshold $M_0(\varepsilon)$. Part V-A completely eliminates compactness by proving direct finite-modulus cylinder covers inside $\mathbb{Z}/2^M\mathbb{Z}$ (`finite_cyl_cover_density_le`, `finite_simple_branch_cover_explicit`, `finite_double_root_branch_cover_explicit`):
+
+- **Theorem 5.4 (`K2Mod_density_explicit_dyadic`):** For every $r_2 \ge 4$ and $M \ge 2^{2^{r_2 + 6} + 1}$,
+  $$\frac{|K_2^{(M)}|}{2^M} \le \frac{103\,r_2}{2^{r_2}}.$$
+- **Theorem 5.5 (`K2Mod_density_explicit_log`):** For every $M$ with $\lfloor \log_2 M \rfloor \ge 1025$,
+  $$\frac{|K_2^{(M)}|}{2^M} \le \frac{26368\,\lfloor \log_2 \lfloor \log_2 M \rfloor \rfloor}{\lfloor \log_2 M \rfloor}.$$
+- **Theorem 5.6 (`erdos404_p2_quantitative_finite_gain_density`) & Theorem 5.7 (`erdos404_p2_quantitative_infinite_density`):** For every $Y$ with $\lfloor \log_2 \lfloor \log_2 Y \rfloor \rfloor \ge 1026$,
+  $$\frac{\#\{a \in [1, Y] : f(a, 2) = \infty\}}{Y} \le \frac{\#\{a \in [1, Y] : g_2(a) \ge \lfloor(\log_2 Y)/2\rfloor\}}{Y} \le \frac{53000\,\lfloor\log_2\lfloor\log_2\lfloor\log_2 Y\rfloor\rfloor\rfloor}{\lfloor\log_2\lfloor\log_2 Y\rfloor\rfloor}.$$
+
+### 5B. Recursive Fourier–Derivative Tail Engine & Complete Two-Sided Phase Transition — First-Ever Lean 4 Formalization (`Erdos404/OddPrimeTailEngine.lean` — 2,827 lines, 6 Public Theorems; `Erdos404/OddPrimePositiveMeasure.lean` — 2,551 lines, 7 Public Theorems)
+
+*(Attribution: Part V-B is the first complete Lean 4 kernel formalization of the odd-prime positive-measure and superpolynomial-integer-levels strategy due in written form to Durfee, Branch, and Davis–Codex, coupled directly to our Part IV Hankel short-product coverage engine and our Part V-A quantitative $p = 2$ decay theorem.)*
+
+1. **Recursive Fourier–Derivative Tail Engine (`OddPrimeTailEngine.lean`):**
+   - `exists_disjoint_uniformRowWords`: Builds two disjoint uniform row-word families $U_1, U_2$ of size $p^H$ inside every $p$-row via our Part IV Hankel engine `short_rising_prod_covers_mod`.
+   - `tail_parseval_collision` & `steinhaus_two_group_tail_cover`: Proves exact multi-scale Parseval decomposition of the tail collision excess into level-$k$ masses $D_k(U, z)$ and finite Steinhaus/pigeonhole covering of $\mathbb{Z}/p^M\mathbb{Z}$ whenever $W_M(z) = \sum_{\ell=1}^M (D_\ell(U_1, z) + D_\ell(U_2, z)) < 1$.
+   - `Dk_eq_zero_of_small_jumps`: Proves exact vanishing $D_k(U, p w) = 0$ whenever all row jumps in $[1, k]$ are $\le H$.
+   - `J_tail_recursion_step` & `I_tail_bound`: Formalizes the derivative-conditioned prefix/tail recursion (`prefix_value_deriv_prob_bound`, excess-jump splitting, Hensel congruence lifting) to prove superexponential tail decay of `ITail U k B` for all $k > p^H$.
+2. **Sharp Haar Measure Sandwich, Complete Two-Sided Phase Transition & Positive Integer Density (`OddPrimePositiveMeasure.lean`):**
+   - `hasFactSumDiv_iff_mod_mem_KpMod`, `KpMod_density_antitone`, `KpMod_density_upper_one_sub_inv_p`: Exact finite-modulus survivor set $K_p^{(M)}$ (`KpMod p M`), density monotonicity, and sharp universal upper bound $|K_p^{(M)}|/p^M \le 1 - 1/p$.
+   - `good_tail_fraction_ge` & `KpMod_density_lower_bound_explicit`: Combines `I_tail_bound`, Markov concentration, and prefix–tail gluing to prove that for every $\varepsilon > 0$ there exists $P_0$ such that for every prime $p \ge P_0$ and **every** $M \ge 1$,
+     $$1 - p^{-1 + \varepsilon} \le \frac{|K_p^{(M)}|}{p^M} \le 1 - \frac{1}{p}.$$
+   - **Theorem 5.19 (`erdos404_two_sided_phase_transition`):** Unifies Part V-A ($p = 2$: explicit decay $|K_2^{(M)}|/2^M \le 26368\lfloor\log_2\lfloor\log_2 M\rfloor\rfloor / \lfloor\log_2 M\rfloor \to 0$) and Part V-B (large odd primes $p$: $1 - p^{-1+\varepsilon} \le |K_p^{(M)}|/p^M \le 1 - 1/p$ uniformly in $M \ge 1$) into a single kernel-verified theorem — even though $K_p$ has empty interior (`Kp_empty_interior`) in $\mathbb{Z}_p$ for every prime $p$.
+   - **Theorem 5.20 (`erdos404_odd_prime_superpoly_integer_density`):** Using finite-interval sampling over $[1, Y]$ (`integer_sampling_tail_bound`), proves that for every $\varepsilon > 0$ there exists $P_0$ such that for every prime $p \ge P_0$, there is a superpolynomial multiplier $A_p \ge \exp\!\left(\frac{1}{1000}\frac{(\log p)^2}{\log\log p}\right)$ with
+     $$\frac{\#\{a \in [1, Y] : g_p(a) \ge A_p \lfloor\log_p Y\rfloor\}}{Y} \ge 1 - p^{-1+\varepsilon}$$
+     for all sufficiently large $Y$.
+
+#### Exact Finite-Modulus Phase Transition Comparison (`verify_404_part5_phase_transition.py`)
+
+| Prime $p$ | $M = 1$ | $M = 2$ | $M = 3$ | $M = 4$ | $M = 5$ | $M = 6$ | Universal Upper $1 - 1/p$ |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| `2` | `0.500000` | `0.500000` | `0.500000` | `0.375000` | `0.375000` | `0.375000` | `0.500000` ($\to 0$) |
+| `3` | `0.666667` | `0.555556` | `0.518519` | `0.456790` | `0.432099` | `0.421125` | `0.666667` |
+| `5` | `0.600000` | `0.560000` | `0.544000` | `0.539200` | — | — | `0.800000` |
+| `7` | `0.714286` | `0.632653` | `0.632653` | — | — | — | `0.857143` |
+
+---
+
+## 6. Reproducibility & Audit
 
 ```bash
-# 1. Build all 9 Lean 4 modules (Lean v4.33.1 + Mathlib, 3,156 jobs, 0 errors, 0 warnings)
+# 1. Build all 12 Lean 4 modules (Lean v4.33.1 + Mathlib, 3,159 jobs, 0 errors, 0 warnings)
 lake build
 
-# 2. Verify Part IV-C Ruelle transfer operator, exact integer-DP Parseval collisions,
+# 2. Verify Part V finite-modulus phase transition, multi-scale Parseval, small-jump
+#    vanishing, and recursive tail-decay exponent headroom
+python3 -I -B verify_404_part5_phase_transition.py
+
+# 3. Verify Part IV-C Ruelle transfer operator, exact integer-DP Parseval collisions,
 #    half-integer coprime spike obstruction, and L^1 / L^2 tables
 python3 -I -B verify_404_q3_probe.py
 
-# 3. Verify Part IV-A/B Hankel algebra, Pascal conjugation, rank-drop shift,
+# 4. Verify Part IV-A/B Hankel algebra, Pascal conjugation, rank-drop shift,
 #    Lagrange small-values bound, and superpolynomial crossover table
 python3 -I -B verify_404_part4_hankel.py
 
-# 4. Verify Part III p = 2 densities (M = 1..15), 512-mask 6-case algebra,
+# 5. Verify Part III p = 2 densities (M = 1..15), 512-mask 6-case algebra,
 #    stopping-time/derivative bounds, and odd-prime S_k(p) diagnostics
 python3 -I -B verify_404_p2_zeromeasure.py
 
-# 5. Independently verify all Part II multi-row breakouts up to f(a, 19) >= 2,613,659
+# 6. Independently verify all Part II multi-row breakouts up to f(a, 19) >= 2,613,659
 python3 -I -B verify_404_multirow.py
 
-# 6. Reproduce the multi-row Fourier L^1 level decay diagnostics
+# 7. Reproduce the multi-row Fourier L^1 level decay diagnostics
 python3 -I -B verify_404_fourier_diagnostics.py
 ```
 
-See `VERIFICATION_AUDIT.txt` for the complete comment-stripped forbidden-token scan and kernel `#print axioms` audit across all **95 public theorems**.
+See `VERIFICATION_AUDIT.txt` for the complete comment-stripped forbidden-token scan and kernel `#print axioms` audit across all **119 public theorems**.
