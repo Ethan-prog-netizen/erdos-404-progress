@@ -1,7 +1,7 @@
 # Erdős Problem #404: Power-Saving Polynomial Decay and Fractal Dimension of $K_2$, Complete Two-Sided $p$-adic Phase Transition, Superpolynomial Fixed-Start Divisibility, Nowhere-Denseness of $K_p$, and Multi-Row Lifting in Lean 4
 
-**Author:** Ethan Cheung Wang  
-**Formal Verification:** Lean 4 `v4.33.1` + Mathlib (`v4.33.1`), 23,523 lines across 16 files (15 modules), **137 public theorems**, zero `sorry`, zero custom `axiom`, zero `native_decide`, zero `MeasureTheory`, zero `maxHeartbeats` overrides, standard axioms `[propext, Classical.choice, Quot.sound]` only.  
+**Author:** Ethan Cheung Wang (Part VIII `SparseTail.lean`, `BlockTransfer.lean`, and `AllWindows.lean` contributed by Astra 6.3 and re-verified here)  
+**Formal Verification:** Lean 4 `v4.33.1` + Mathlib (`v4.33.1`), 25,373 lines across 19 files (18 modules), **173 public theorems**, zero `sorry`, zero custom `axiom`, zero `native_decide`, zero `MeasureTheory`, zero `maxHeartbeats` overrides, standard axioms `[propext, Classical.choice, Quot.sound]` only.  
 **Repository:** [Ethan-prog-netizen/erdos-404-progress](https://github.com/Ethan-prog-netizen/erdos-404-progress)
 
 ---

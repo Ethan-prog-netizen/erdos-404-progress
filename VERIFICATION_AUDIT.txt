@@ -1,17 +1,19 @@
-Erdos Problem #404 — Complete Lean 4 Kernel Verification Audit (Parts I-VII)
-==============================================================================
+Erdos Problem #404 — Complete Lean 4 Kernel Verification Audit (Parts I-VIII)
+===============================================================================
 
 Toolchain: Lean 4 v4.33.1 + Mathlib (v4.33.1)
-Files: 16 Lean files (15 modules)
-Total Lines: 23,523
-Public Theorems Audited: 137
-Build Status: lake build succeeded (3,162 jobs, 0 errors, 0 warnings)
+Files: 19 Lean files (18 modules)
+Total Lines: 25,373
+Public Theorems Audited: 173
+Build Status: lake build succeeded (3,165 jobs, 0 errors, 0 warnings)
 Forbidden Tokens (comment-stripped sorry/admit/axiom/native_decide/unsafe/implemented_by/partial/opaque/ofReduceBool): 0
 MeasureTheory / maxHeartbeats (comment-stripped): 0
-Kernel Axiom Check: ALL 137/137 theorems use strictly standard axioms [propext, Classical.choice, Quot.sound] (or none).
+Kernel Axiom Check: ALL 173/173 theorems use strictly standard axioms [propext, Classical.choice, Quot.sound] (or none).
 
 --- Line Counts ---
-      15  Erdos404.lean
+      18  Erdos404.lean
+     737  Erdos404/AllWindows.lean
+     741  Erdos404/BlockTransfer.lean
     1786  Erdos404/CriticalPrimeTwo.lean
     1173  Erdos404/CriticalPrimeTwoBase.lean
     1128  Erdos404/CriticalPrimeTwoPoly.lean
@@ -25,9 +27,10 @@ Kernel Axiom Check: ALL 137/137 theorems use strictly standard axioms [propext, 
     1743  Erdos404/PowerSavingPrimeTwoEngine.lean
     1225  Erdos404/Q3TransferAndL2.lean
     1713  Erdos404/QuantitativeCriticalPrimeTwo.lean
+     369  Erdos404/SparseTail.lean
      962  Erdos404/SuperpolyFixedStart.lean
      572  Erdos404/UnboundedMultiRow.lean
-   23523  TOTAL
+   25373  TOTAL
 
 --- Kernel #print axioms Output ---
 'Erdos404.CriticalPrimeTwo.unified_simple_branch_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -167,3 +170,39 @@ Kernel Axiom Check: ALL 137/137 theorems use strictly standard axioms [propext, 
 'Erdos404.UnboundedMultiRow.unbounded_multirow_implies_Q3' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos404.UnboundedMultiRow.global_fourier_L1_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos404.UnboundedMultiRow.global_fourier_L1_implies_Q3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.SparseTail.cancel_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.SparseTail.sparse_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.SparseTail.reach_of_sparse_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.SparseTail.sparse_implies_Q3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.SparseTail.excess_eq_energy_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.SparseTail.collision_increment_implies_Q3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.SparseTail.retained_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.SparseTail.first_cutoff_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.SparseTail.large_prime_first_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.BlockTransfer.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.BlockTransfer.transfer_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.BlockTransfer.local_eq_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.BlockTransfer.shifted_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.BlockTransfer.shifted_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.BlockTransfer.adaptive_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.BlockTransfer.adaptive_implies_Q3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.BlockTransfer.fixed_batch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.BlockTransfer.fixed_batch_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.BlockTransfer.fixed_offset_almost_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.BlockTransfer.fixed_offset_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.BlockTransfer.ratio_implies_Q3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.BlockTransfer.large_prime_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.AllWindows.absolute_count_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.AllWindows.reindex_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.AllWindows.all_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.AllWindows.weighted_implies_Q3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.AllWindows.reciprocal_implies_Q3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.AllWindows.averaged_implies_Q3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.AllWindows.fibre_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.AllWindows.spike_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.AllWindows.correction_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.AllWindows.spike_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.AllWindows.thin_spikes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.AllWindows.nonspike_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.AllWindows.earlier_cut_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.AllWindows.large_prime_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -13,3 +13,6 @@ import Erdos404.OddPrimePositiveMeasure
 import Erdos404.PowerSavingPrimeTwoEngine
 import Erdos404.PowerSavingPrimeTwo
 import Erdos404.FractalDimensionPrimeTwo
+import Erdos404.SparseTail
+import Erdos404.BlockTransfer
+import Erdos404.AllWindows

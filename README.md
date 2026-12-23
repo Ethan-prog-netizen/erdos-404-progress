@@ -1,8 +1,8 @@
-# Formalized Progress on Erdős Problem #404 (Parts I–VII)
+# Formalized Progress on Erdős Problem #404 (Parts I–VIII)
 
-**Author:** Ethan Cheung Wang  
+**Author:** Ethan Cheung Wang (with Part VIII fixed-offset Q3 modules `SparseTail.lean`, `BlockTransfer.lean`, and `AllWindows.lean` contributed by Astra 6.3 and independently audited here)  
 **Lean Toolchain:** Lean 4 `v4.33.1` + Mathlib (`v4.33.1`)  
-**Scope Notice:** **Question 3** of Erdős Problem #404 (whether there exists a fixed prime $p$ and starting integer $a \ge 1$ with $f(a, p) = \infty$) remains **open**, as does deciding whether $K_2 \cap \mathbb{Z}_{>0} = \emptyset$. This repository delivers seven fully Lean 4 kernel-verified layers (**23,523 lines** across 16 Lean files / 15 modules, **137 public theorems**, zero `sorry`, zero custom `axiom`, zero `native_decide`, zero `MeasureTheory`, zero `maxHeartbeats` overrides, standard axioms `[propext, Classical.choice, Quot.sound]` only):
+**Scope Notice:** **Question 3** of Erdős Problem #404 (whether there exists a fixed prime $p$ and starting integer $a \ge 1$ with $f(a, p) = \infty$) remains **open**, as does deciding whether $K_2 \cap \mathbb{Z}_{>0} = \emptyset$. This repository delivers eight fully Lean 4 kernel-verified layers (**25,373 lines** across 19 Lean files / 18 modules, **173 public theorems**, zero `sorry`, zero custom `axiom`, zero `native_decide`, zero `MeasureTheory`, zero `maxHeartbeats` overrides, standard axioms `[propext, Classical.choice, Quot.sound]` only):
 
 - **Part I (`Erdos404/Foundations.lean`):** $p$-adic foundations, König/compactness equivalence for Question 3, **Nowhere-Denseness of $K_p$ for every prime $p$**, and four exact closed-form infinite families of finite $f(a, p)$.
 - **Part II (`Erdos404/MultiRowLifting.lean`):** Universal Cauchy–Davenport/Wilson base, Tao's iterative lifting lemma, our **universal multi-row jump induction engine**, an analytic discrete Fourier $L^1$ bridge, kernel-certified breakouts past the single-row wall at $p = 5$, and deterministic zero-float multi-row records up to $f(a, 19) \ge 2{,}613{,}659$.
@@ -28,6 +28,8 @@
   Establishes the opposite side of the geometry of the zero-measure, nowhere-dense critical set $K_2 \subset \mathbb{Z}_2$: constructs a **continuous, globally injective Cantor space embedding** $\Phi : (\mathbb{N} \to \mathrm{Bool}) \hookrightarrow K_2$ (`K2_cantor_embedding`), proving **$K_2$ is uncountable** (`K2_uncountable`); introduces a static 2/3-branching Case 3b tree of exact size $6^k$ with exact ultrametric separation (`tree_ultrametric_diff`) and 2-adic pole-exclusion budget to prove the **explicit exponential lower bound** $4 |K_2^{(M)}| \ge 3 \cdot 6^k$ (`K2Mod_card_exp_lower_bound_exact`, `K2Mod_card_exp_lower_bound`) and **unconditional lower Minkowski (box-counting) dimension**
   $$\underline{\dim}_B(K_2) = \liminf_{M \to \infty} \frac{\log_2 |K_2^{(M)}|}{M} \ge \frac{\log_2 6}{4} \approx 0.64624$$
   (`K2_lower_minkowski_dim_ge`), unified with Parts I and VI in `erdos404_p2_complete_fractal_dichotomy`.
+- **Part VIII (`Erdos404/SparseTail.lean`, `Erdos404/BlockTransfer.lean`, `Erdos404/AllWindows.lean` — Fixed-Offset $z = p$ Question 3 Reductions, Exceptional-Set Elimination & Spike-Gain Analysis):**
+  For the fixed integer start $z = p$, proves exact cancellation of the first $2H$ Fourier levels of every valuation jump (`cancel_depth`, `sparse_identity`), exact retained level count $N + v_p(N!)$ (`retained_count`), exact adaptive multi-row transfer retaining the nonnegative correction $C_{j,k}$ (`shifted_transfer`), exceptional-set elimination across **all** $n \ge 1$ (`all_windows`), reduction of Question 3 to the reciprocal restricted estimate $\mathcal{R}_\ell \le p^{2H}/(64\ell)$ over at most $2\lfloor(2\ell+2)/p^{2H}\rfloor$ active offsets (`active_card`, `reciprocal_implies_Q3`, `large_prime_reduction`), the absolute-count barrier (`absolute_count_floor`), and the $p^{-(H-2)j}$ thin-spike / $p^{-Hj}$ non-spike cancellation theorems (`fibre_total`, `correction_gain`, `thin_spikes`, `nonspike_gain`, `earlier_cut_bound`).
 
 ---
 
@@ -300,10 +302,23 @@ While Part I proves $K_2$ is nowhere dense and Part VI proves $\mu(K_2) = 0$ wit
 
 ---
 
-## 8. Reproducibility & Audit
+## 8. Part VIII — Fixed-Offset ($z = p$) Question 3 Reductions, Exceptional-Set Elimination & Thin-Spike Cancellation
+
+(`Erdos404/SparseTail.lean` — 369 lines, 9 audited theorems; `Erdos404/BlockTransfer.lean` — 741 lines, 13 audited theorems; `Erdos404/AllWindows.lean` — 737 lines, 14 audited theorems — **1,847 lines, 36 audited theorems**, zero `MeasureTheory`, zero `native_decide`, zero `maxHeartbeats` overrides; authored by Astra 6.3 and re-verified byte-for-byte here)
+
+1. **Exact Sparse Cancellation at Fixed $z = p$ (`SparseTail.lean`):**
+   Even when a valuation jump exceeds $2H$, its first $2H$ Fourier levels vanish identically (`cancel_depth`, `sparse_identity`), so only exceptional rows ending at multiples of $p^{2H+1}$ can contribute, retaining exactly $N + v_p(N!)$ levels across the first $N$ exceptional rows (`retained_count`). Proves `sparse_implies_Q3`, `collision_increment_implies_Q3` ($E(b_n + 1 + v_p(n)) - E(b_n) \le 1/(n(n+1))$), and `large_prime_first_cutoff`.
+2. **Adaptive Multi-Row Transfer & Ratio Criterion (`BlockTransfer.lean`):**
+   Proves the exact shifted transfer identity retaining the nonnegative correction $C_{j,k}$ (`shifted_transfer`), the fixed-offset collective estimate outside an explicit exceptional set (`fixed_offset_almost_all`, `fixed_offset_count`), `ratio_implies_Q3` ($\forall N, \sum_{n=1}^N R_n < 1/2 \implies \text{Q3}$), and `large_prime_windows`.
+3. **Exceptional-Set Elimination & Reciprocal Sufficient Condition (`AllWindows.lean`):**
+   Averaging over prefix cuts $\lfloor k/8 \rfloor \le j \le \lfloor k/4 \rfloor$ eliminates the exceptional set completely across **all** $n \ge 1$ (`reindex_cuts`, `all_windows`) and weakens the sufficient target from exponential decay to the reciprocal bound $\mathcal{R}_\ell \le p^{2H}/(64\ell)$ (`reciprocal_implies_Q3`, `large_prime_reduction`) over at most $2\lfloor(2\ell+2)/p^{2H}\rfloor$ active offsets (`active_card`). Also proves the joint-count barrier `absolute_count_floor` and the correction-adjusted thin-spike bounds (`fibre_total`, `correction_gain`, `thin_spikes`, `nonspike_gain`, `earlier_cut_bound`).
+
+---
+
+## 9. Reproducibility & Audit
 
 ```bash
-# 1. Build all 15 Lean 4 modules (Lean v4.33.1 + Mathlib, 3,162 jobs, 0 errors, 0 warnings)
+# 1. Build all 18 Lean 4 modules (Lean v4.33.1 + Mathlib, 3,165 jobs, 0 errors, 0 warnings)
 lake build
 
 # 2. Verify Part VII ultrametric separation, 2-adic pole bound, bad-pole budget,
@@ -337,4 +352,4 @@ python3 -I -B verify_404_multirow.py
 python3 -I -B verify_404_fourier_diagnostics.py
 ```
 
-See `VERIFICATION_AUDIT.txt` for the complete comment-stripped forbidden-token scan and kernel `#print axioms` audit across all **137 public theorems**.
+See `VERIFICATION_AUDIT.txt` for the complete comment-stripped forbidden-token scan and kernel `#print axioms` audit across all **173 public theorems**.
