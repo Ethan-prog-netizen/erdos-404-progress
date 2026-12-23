@@ -16,3 +16,4 @@ import Erdos404.FractalDimensionPrimeTwo
 import Erdos404.SparseTail
 import Erdos404.BlockTransfer
 import Erdos404.AllWindows
+import Erdos404.SharpFractalPrimeTwo

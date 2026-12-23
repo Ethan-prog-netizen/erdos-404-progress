@@ -318,7 +318,7 @@ While Part I proves $K_2$ is nowhere dense and Part VI proves $\mu(K_2) = 0$ wit
 ## 9. Reproducibility & Audit
 
 ```bash
-# 1. Build all 18 Lean 4 modules (Lean v4.33.1 + Mathlib, 3,165 jobs, 0 errors, 0 warnings)
+# 1. Build all 19 Lean 4 modules (Lean v4.33.1 + Mathlib, 3,166 jobs, 0 errors, 0 warnings)
 lake build
 
 # 2. Verify Part VII ultrametric separation, 2-adic pole bound, bad-pole budget,
@@ -352,4 +352,12 @@ python3 -I -B verify_404_multirow.py
 python3 -I -B verify_404_fourier_diagnostics.py
 ```
 
-See `VERIFICATION_AUDIT.txt` for the complete comment-stripped forbidden-token scan and kernel `#print axioms` audit across all **173 public theorems**.
+See `VERIFICATION_AUDIT.txt` for the complete comment-stripped forbidden-token scan and kernel `#print axioms` audit across all **185 public theorems** (20 Lean files, 27,580 lines).
+
+### Part IX — Sharp Fractal Dimension & Elementary Hausdorff Bound for $K_2$ (Steps 1–2)
+- [`Erdos404/SharpFractalPrimeTwo.lean`](Erdos404/SharpFractalPrimeTwo.lean) (**2,206 lines, 12 public theorems**, zero `MeasureTheory`, zero `native_decide`, zero `maxHeartbeats`):
+  - **24-certificate local alphabet (`eightTerm_alphabet`):** Kernel-verified via `decide +kernel`; yields `arity (2k) = 91` and `arity (2k+1) = 120` (paired branching factor `10,920`).
+  - **Pole-invariant paired tree (`GoodNode`, `baseNode`, `exists_children`, `pairNode`):** Preserves `t ≡ -1 (mod 2^62)` and `v_2(t + s) ≤ 4·log_2(s) + 7` across arbitrary depth with 31-bit Taylor linearity (`PPoly3b_shift_mod`) and exact Horner digit sums (`QPoly_digit_sum_nat`).
+  - **Step 1 (`K2_lower_minkowski_dim_ge_log10920_16`, `K2_lower_minkowski_dim_ge_four_fifths`, `K2_lower_minkowski_dim_gt_three_quarters`):** Unconditional $\underline{\dim}_B(K_2) \ge \frac{\log_2(10920)}{16} \approx 0.83842$ (beating Part VII's $\frac{\log_2 6}{4} \approx 0.64624$).
+  - **Step 2 (`sharpEmbed_mem_InK2Cantor`, `sharpEmbed_continuous`, `sharpFrostman_card_le`, `sharpFrostman_ball_bound`, `K2_hausdorff_cover_bound_finset`, `K2_hausdorff_dim_ge_four_fifths`):** Elementary zero-`MeasureTheory` Frostman ball bound $\nu_K(\mathrm{cyl}\, m\, a) \le 2^{457/5} \cdot 2^{-4m/5}$ and countable cylinder-cover Hausdorff dimension lower bound $\dim_H(K_2) \ge 4/5$.
+  - *Scope:* Step 3 ($\dim_B(K_2) = 1$), Step 4 (polynomial lower bound $M^{-C}$), Step 5A ($K_2 \cap \mathbb{Z}_{>0} = \emptyset$), and Question 3 ($f(1,p)=\infty$) remain open.

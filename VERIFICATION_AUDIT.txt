@@ -1,17 +1,17 @@
-Erdos Problem #404 — Complete Lean 4 Kernel Verification Audit (Parts I-VIII)
+Erdos Problem #404 — Complete Lean 4 Kernel Verification Audit (Parts I-IX)
 ===============================================================================
 
 Toolchain: Lean 4 v4.33.1 + Mathlib (v4.33.1)
-Files: 19 Lean files (18 modules)
-Total Lines: 25,373
-Public Theorems Audited: 173
-Build Status: lake build succeeded (3,165 jobs, 0 errors, 0 warnings)
+Files: 20 Lean files (19 modules)
+Total Lines: 27,580
+Public Theorems Audited: 185
+Build Status: lake build succeeded (3,166 jobs, 0 errors, 0 warnings)
 Forbidden Tokens (comment-stripped sorry/admit/axiom/native_decide/unsafe/implemented_by/partial/opaque/ofReduceBool): 0
 MeasureTheory / maxHeartbeats (comment-stripped): 0
-Kernel Axiom Check: ALL 173/173 theorems use strictly standard axioms [propext, Classical.choice, Quot.sound] (or none).
+Kernel Axiom Check: ALL 185/185 theorems use strictly standard axioms [propext, Classical.choice, Quot.sound] (or none).
 
 --- Line Counts ---
-      18  Erdos404.lean
+      19  Erdos404.lean
      737  Erdos404/AllWindows.lean
      741  Erdos404/BlockTransfer.lean
     1786  Erdos404/CriticalPrimeTwo.lean
@@ -27,10 +27,11 @@ Kernel Axiom Check: ALL 173/173 theorems use strictly standard axioms [propext, 
     1743  Erdos404/PowerSavingPrimeTwoEngine.lean
     1225  Erdos404/Q3TransferAndL2.lean
     1713  Erdos404/QuantitativeCriticalPrimeTwo.lean
+    2206  Erdos404/SharpFractalPrimeTwo.lean
      369  Erdos404/SparseTail.lean
      962  Erdos404/SuperpolyFixedStart.lean
      572  Erdos404/UnboundedMultiRow.lean
-   25373  TOTAL
+   27580  TOTAL
 
 --- Kernel #print axioms Output ---
 'Erdos404.CriticalPrimeTwo.unified_simple_branch_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -206,3 +207,15 @@ Kernel Axiom Check: ALL 173/173 theorems use strictly standard axioms [propext, 
 'Erdos404.AllWindows.nonspike_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos404.AllWindows.earlier_cut_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos404.AllWindows.large_prime_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.SharpFractalPrimeTwo.eightTerm_alphabet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.SharpFractalPrimeTwo.K2Mod_card_sharp_exp_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.SharpFractalPrimeTwo.K2Mod_card_sharp_exp_lower_bound_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.SharpFractalPrimeTwo.K2_lower_minkowski_dim_ge_log10920_16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.SharpFractalPrimeTwo.K2_lower_minkowski_dim_gt_three_quarters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.SharpFractalPrimeTwo.K2_lower_minkowski_dim_ge_four_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.SharpFractalPrimeTwo.sharpEmbed_mem_InK2Cantor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.SharpFractalPrimeTwo.sharpEmbed_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.SharpFractalPrimeTwo.sharpFrostman_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.SharpFractalPrimeTwo.sharpFrostman_ball_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.SharpFractalPrimeTwo.K2_hausdorff_cover_bound_finset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.SharpFractalPrimeTwo.K2_hausdorff_dim_ge_four_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
