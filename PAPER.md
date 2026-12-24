@@ -391,3 +391,10 @@ for every cylinder depth $m \le K$ and residue $a$. By compactness of $\mathbb{N
 
 - **Updated Verification Metrics:** **20 Lean 4 files / 19 modules, 27,580 lines, 185 public theorems** audited (`lake build`: 3,166 jobs, 0 errors, 0 warnings; zero forbidden tokens; strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
 - **Remaining Open Targets:** Step 3 ($\dim_B(K_2) = 1$), Step 4 (polynomial lower bound $M^{-C}$), Step 5A ($K_2 \cap \mathbb{Z}_{>0} = \emptyset$), and Question 3 ($f(1, p) = \infty$).
+
+## 11. Parts X-XII: conditional reductions of Question 3
+
+Part X (SuffixControl, 929 lines): sandwich R_l <= restricted <= R_l + 2/l^2; per-class sparsity p^{-(H-2)i}; Q3 follows from R_l <= P/(128 l).
+Part XI (WeightedRemainder, 692 lines): weighted Cauchy-Schwarz, heavy-lift count, weighted sandwich; Q3 follows from exceptional(A,B,l) <= P/(256 l).
+Part XII (FixedCollision, ArithmeticTensorCollision, MultiPrimeEstimate, DeficitSupport, CollisionTails, PrecisionDensity, PrecisionCorrelation): improved multi-prime deficit condition, exceptional-level count <= floor((K-1)/p^{2H}), fourth-moment tail E_U(r,j) <= 86 Omega_U(r)/16^j; Q3 follows if 2(Omega_A+Omega_B) <= 9 p^K at every scale.
+All are verified (full build 3,175 jobs, 0 errors, 0 warnings, standard axioms only). None of them proves Question 3: the remaining inequality in each reduction is open.
