@@ -364,3 +364,6 @@ See `VERIFICATION_AUDIT.txt` for the complete comment-stripped forbidden-token s
 
 ## Part X: SuffixControl (Q3 reduction, still conditional)
 `Erdos404/SuffixControl.lean` (929 lines): `sandwich` (R_l <= restricted <= R_l + 2/l^2), `conditional_count` (surviving frequencies <= p^{-(H-2)i} per low-digit class), `remainder_implies_Q3` (Q3 follows from R_l <= P/(128 l)). Question 3 remains open: weighted Fourier concentration is not bounded.
+
+## Part XI: WeightedRemainder (Q3 reduction, still conditional)
+`Erdos404/WeightedRemainder.lean` (692 lines, 38 theorems): `class_sq` (weighted Cauchy-Schwarz), `heavy_count`, `moment_peak`, `peak_energy`, `weighted_sandwich`, `few_bad_shifts`, `exceptional_implies_Q3` (Q3 follows from exceptional(A,B,l) <= P/(256 l) for all l >= P/2). Question 3 remains open.

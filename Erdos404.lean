@@ -18,3 +18,4 @@ import Erdos404.BlockTransfer
 import Erdos404.AllWindows
 import Erdos404.SharpFractalPrimeTwo
 import Erdos404.SuffixControl
+import Erdos404.WeightedRemainder
