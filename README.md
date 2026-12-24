@@ -367,3 +367,6 @@ See `VERIFICATION_AUDIT.txt` for the complete comment-stripped forbidden-token s
 
 ## Part XI: WeightedRemainder (Q3 reduction, still conditional)
 `Erdos404/WeightedRemainder.lean` (692 lines, 38 theorems): `class_sq` (weighted Cauchy-Schwarz), `heavy_count`, `moment_peak`, `peak_energy`, `weighted_sandwich`, `few_bad_shifts`, `exceptional_implies_Q3` (Q3 follows from exceptional(A,B,l) <= P/(256 l) for all l >= P/2). Question 3 remains open.
+
+## Part XII: Multi-prime estimate chain (Q3 reductions, still conditional)
+Modules `FixedCollision`, `ArithmeticTensorCollision`, `MultiPrimeEstimate`, `DeficitSupport`, `CollisionTails`, `PrecisionDensity`, `PrecisionCorrelation`. Results: improved deficit condition 4^{r+1} p^l (d_A+d_B) <= 3Ns; exceptional-class reduction; #exceptional levels <= floor((K-1)/p^{2H}); fourth-moment tail E_U(r,j) <= 86 Omega_U(r)/16^j; Q3 follows if 2(Omega_A+Omega_B) <= 9 p^K at every scale. Question 3 remains open (overlap bound not proved). Full build: 3,175 jobs, 0 errors, 0 warnings.
