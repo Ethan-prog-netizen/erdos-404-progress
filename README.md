@@ -361,3 +361,6 @@ See `VERIFICATION_AUDIT.txt` for the complete comment-stripped forbidden-token s
   - **Step 1 (`K2_lower_minkowski_dim_ge_log10920_16`, `K2_lower_minkowski_dim_ge_four_fifths`, `K2_lower_minkowski_dim_gt_three_quarters`):** Unconditional $\underline{\dim}_B(K_2) \ge \frac{\log_2(10920)}{16} \approx 0.83842$ (beating Part VII's $\frac{\log_2 6}{4} \approx 0.64624$).
   - **Step 2 (`sharpEmbed_mem_InK2Cantor`, `sharpEmbed_continuous`, `sharpFrostman_card_le`, `sharpFrostman_ball_bound`, `K2_hausdorff_cover_bound_finset`, `K2_hausdorff_dim_ge_four_fifths`):** Elementary zero-`MeasureTheory` Frostman ball bound $\nu_K(\mathrm{cyl}\, m\, a) \le 2^{457/5} \cdot 2^{-4m/5}$ and countable cylinder-cover Hausdorff dimension lower bound $\dim_H(K_2) \ge 4/5$.
   - *Scope:* Step 3 ($\dim_B(K_2) = 1$), Step 4 (polynomial lower bound $M^{-C}$), Step 5A ($K_2 \cap \mathbb{Z}_{>0} = \emptyset$), and Question 3 ($f(1,p)=\infty$) remain open.
+
+## Part X: SuffixControl (Q3 reduction, still conditional)
+`Erdos404/SuffixControl.lean` (929 lines): `sandwich` (R_l <= restricted <= R_l + 2/l^2), `conditional_count` (surviving frequencies <= p^{-(H-2)i} per low-digit class), `remainder_implies_Q3` (Q3 follows from R_l <= P/(128 l)). Question 3 remains open: weighted Fourier concentration is not bounded.
