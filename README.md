@@ -435,6 +435,22 @@ Full build (Parts I–XVIII): **51 Lean files / 50 modules, 64,122 lines, 869 ke
 
 Full build (Parts I–XIX): **52 Lean files / 51 modules, 64,495 lines, 870 kernel axiom checks** (every one strictly within `[propext, Classical.choice, Quot.sound]`), **3,206 build jobs, 0 errors, 0 warnings, 0 forbidden tokens, 0 transitive `MeasureTheory` or `Chebyshev` imports**.
 
+## Part XX: FourFamilies (Four-Family Product-Cost Fourier Engine, Unconditional Seed $F_M < 1/16384$, Stabilization & Sufficient Q3 Criteria)
+`Erdos404/FourFamilies.lean` (**778 lines, 10 kernel-checked theorems**, zero `MeasureTheory`, zero `native_decide`, zero `sorry`, zero `maxHeartbeats` overrides) builds on `Erdos404/FullDepth.lean` to introduce a four-family convolution engine that converts cumulative error control into pairwise-product error control:
+
+- **Product-Cost Inequality (`product_cost`, `recursive_step`):** Using four mutually disjoint uniform word families $(A, B, C, D)$ and the pointwise bound $4|abcd| \le (|a|^2 + |b|^2)(|c|^2 + |d|^2)$, proves unconditionally for every $H \ge 1$ and every block $n \ge 1$:
+  $$4(F_n - F_{n-1}) \le x_n y_n,$$
+  where $x_n = \mathrm{excess}(A, B, n)$, $y_n = \mathrm{excess}(C, D, n)$, and $F_N$ is the nonconstant Fourier $L^1$ mass of the fourfold convolution at precision $\mathrm{cutoff}(p, H, N+1)$. Even individually nonsummable errors (such as $x_n = y_n = 1/n$) now yield summable products $x_n y_n$.
+- **Unconditional Four-Family Seed (`four_seed`, `initial`):** Under $\log p \ge 10^{20}$, $R = \lceil \log p / (310 \log\log p) \rceil$, $R + 3 \le H \le 2R + 5$, and $M = p^{2R+1}$, fits eight short-product intervals (`eight_fit`, `capacity8`) to construct four mutually disjoint uniform word families $(A, B, C, D)$ with both initial pair excesses $< 1/64$ and initial fourfold Fourier cost $F_M < 1/16384$.
+- **Finite-Choice Stabilization & Three Sufficient Q3 Criteria (`extend`, `product_Q3`, `harmonic_Q3`, `stabilize`, `retune_fixed`, `retune_Q3`):**
+  1. `product_Q3` / `harmonic_Q3`: $\sum_{n=M+1}^N x_n y_n \le 3$ for all $N > M$ (e.g., $x_n y_n \le 3M/n^2$) implies `UnboundedVal p 1 ∧ HasInfSeqValDiverges p 1` (Question 3).
+  2. `stabilize`: For fixed $p, H$, existence of a qualifying seed at every finite horizon $N \ge M$ automatically implies existence of a **single** fixed quartet $(A, B, C, D)$ working at all horizons.
+  3. `retune_fixed` / `retune_Q3`: Allows replacing all four families at each step $n \to n+1$ with recomputed loss increment $\le 3M/(n+1)^2$, reducing Question 3 to a single-step retuning condition.
+
+**Scope Notice:** **Question 3 ($f(1, p) = \infty$) and $K_2 \cap \mathbb{Z}_{>0} = \emptyset$ remain OPEN.** The four-family product-cost bound, seed $F_M < 1/16384$, and stabilization theorem are unconditional, but none of the three infinite-tail / retuning hypotheses has been proved yet.
+
+Full build (Parts I–XX): **53 Lean files / 52 modules, 65,274 lines, 880 kernel axiom checks** (every one strictly within `[propext, Classical.choice, Quot.sound]`), **3,207 build jobs, 0 errors, 0 warnings, 0 forbidden tokens, 0 transitive `MeasureTheory` or `Chebyshev` imports**.
+
 ## Prior Work & Attribution
 
 Earlier parts of this formalization overlap substantially with independent public work on Erdős #404, which we credit explicitly:
@@ -445,4 +461,4 @@ Earlier parts of this formalization overlap substantially with independent publi
 - **Kenta Kitamura** (`KitaKen1/erdos-404-odd-prime-landscape`): exact values, computational certificates, and finite search.
 - **Open Math Agents** (`lefttosolve2/open-math-agents`, PR #251685): compactness, ordinary valuation layers, and covering reductions.
 
-The more recent multi-level selection modules (`RowSelection`, `BatchSelection`, `SharedSelection`, `DeepSelection`, `PeriodicSelection`, `FullDepth`) and the Question 2 structural program (`FunctionBehavior` plus the 15 Part XVII modules) appear differentiated from public repositories checked as of December 2026, though unpublished parallel work cannot be excluded.
+The more recent multi-level selection modules (`RowSelection`, `BatchSelection`, `SharedSelection`, `DeepSelection`, `PeriodicSelection`, `FullDepth`, `FourFamilies`) and the Question 2 structural program (`FunctionBehavior` plus the 15 Part XVII modules) appear differentiated from public repositories checked as of December 2026, though unpublished parallel work cannot be excluded.
