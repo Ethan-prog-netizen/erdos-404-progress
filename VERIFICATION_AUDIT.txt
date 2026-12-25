@@ -1,20 +1,21 @@
-Erdos Problem #404 — Complete Lean 4 Kernel Verification Audit (Parts I-XII)
+Erdos Problem #404 — Complete Lean 4 Kernel Verification Audit (Parts I-XIV)
 ===============================================================================
 
 Toolchain: Lean 4 v4.33.1 + Mathlib (v4.33.1)
-Files: 29 Lean files (28 modules + root)
-Total Lines: 32879
-Kernel axiom checks (#print axioms lines): 283
-Build Status: lake build succeeded (3,175 jobs, 0 errors, 0 warnings)
+Files: 33 Lean files (32 modules + root)
+Total Lines: 35140
+Kernel axiom checks (#print axioms lines): 375
+Build Status: lake build succeeded (3,179 jobs, 0 errors, 0 warnings)
 Forbidden Tokens (comment-stripped sorry/admit/axiom/native_decide/unsafe/implemented_by/partial/opaque/ofReduceBool): 0
 MeasureTheory / maxHeartbeats (comment-stripped): 0
 Kernel Axiom Check: every checked theorem uses a subset of [propext, Classical.choice, Quot.sound].
-Question 3 (f(1,p)=infinity) remains OPEN; Parts X-XII are conditional reductions.
+Question 3 (f(1,p)=infinity) remains OPEN; Parts X-XIV are conditional reductions.
 
 --- Line Counts ---
-     28 Erdos404.lean
+     32 Erdos404.lean
     737 Erdos404/AllWindows.lean
     839 Erdos404/ArithmeticTensorCollision.lean
+    521 Erdos404/BatchSelection.lean
     741 Erdos404/BlockTransfer.lean
     253 Erdos404/CollisionTails.lean
    1173 Erdos404/CriticalPrimeTwoBase.lean
@@ -24,21 +25,24 @@ Question 3 (f(1,p)=infinity) remains OPEN; Parts X-XII are conditional reduction
     621 Erdos404/FixedCollision.lean
    1105 Erdos404/Foundations.lean
    2096 Erdos404/FractalDimensionPrimeTwo.lean
-   1912 Erdos404/HankelShortProducts.lean
+   1923 Erdos404/HankelShortProducts.lean
     705 Erdos404/MultiPrimeEstimate.lean
    1240 Erdos404/MultiRowLifting.lean
    2551 Erdos404/OddPrimePositiveMeasure.lean
    2827 Erdos404/OddPrimeTailEngine.lean
+    466 Erdos404/OverlapBudget.lean
    1743 Erdos404/PowerSavingPrimeTwoEngine.lean
    1475 Erdos404/PowerSavingPrimeTwo.lean
     484 Erdos404/PrecisionCorrelation.lean
     415 Erdos404/PrecisionDensity.lean
    1225 Erdos404/Q3TransferAndL2.lean
    1713 Erdos404/QuantitativeCriticalPrimeTwo.lean
+    726 Erdos404/RowSelection.lean
+    533 Erdos404/SharedSelection.lean
    2206 Erdos404/SharpFractalPrimeTwo.lean
     369 Erdos404/SparseTail.lean
     929 Erdos404/SuffixControl.lean
     962 Erdos404/SuperpolyFixedStart.lean
     572 Erdos404/UnboundedMultiRow.lean
     692 Erdos404/WeightedRemainder.lean
-  32879 total
+  35140 total

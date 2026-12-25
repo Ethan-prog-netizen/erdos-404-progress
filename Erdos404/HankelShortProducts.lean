@@ -1622,21 +1622,14 @@ noncomputable def shortProdLen (q d : ℕ) : ℕ :=
     (4 * (d : ℝ) * ((2 * d).factorial : ℝ) * (q : ℝ) ^ ((1 : ℝ) / (d : ℝ))) ^ 2)
   (B + 1) * (W + 1)
 
-/-- **Theorem 4.1 (`short_rising_prod_covers_mod` — Short Consecutive Rising-Product Coverage):**
-For any modulus `q ≥ 3`, any Hankel parameter `d ≥ 2`, and any list `L : List ℕ` of length
-`N ≥ shortProdLen q d` whose entries are units modulo `q` satisfying the consecutive rising
-recurrence `L[j + 1] ≡ (b + j) * L[j] (mod q)` for all `j + 1 < N`, the subset sums of `L`
-cover **every** residue class modulo `q` (`CoversMod L q`). -/
-theorem short_rising_prod_covers_mod {q d : ℕ} (hq : 3 ≤ q) (hd : 2 ≤ d)
+/-- Pointwise Fourier bound for a uniformly chosen subset, before summing frequencies. -/
+theorem short_rising_prod_decay {q d : ℕ} (hq : 3 ≤ q) (hd : 2 ≤ d)
     (b : ℤ) (L : List ℕ)
     (hlen : shortProdLen q d ≤ L.length)
     (hcop : ∀ i : Fin L.length, Nat.Coprime L[i] q)
     (hrec : ∀ (j : ℕ) (hj : j + 1 < L.length),
       (q : ℤ) ∣ (L[j + 1] : ℤ) - (b + (j : ℤ)) * (L[j] : ℤ)) :
-    CoversMod L q := by
-  apply fourier_L1_implies_full_cover (by omega : 2 ≤ q) L
-  -- Show each frequency `ξ ∈ Ioo 0 q` has product `< 1 / q`, so sum over `q - 1` terms is `< 1`!
-  have hper_ξ : ∀ ξ ∈ Finset.Ioo 0 q,
+    ∀ ξ ∈ Finset.Ioo 0 q,
       (∏ i : Fin L.length, |Real.cos (Real.pi * (ξ : ℝ) * (L[i] : ℝ) / (q : ℝ))|) <
         (1 : ℝ) / (q : ℝ) := by
     intro ξ hξ
@@ -1897,6 +1890,22 @@ theorem short_rising_prod_covers_mod {q d : ℕ} (hq : 3 ≤ q) (hd : 2 ≤ d)
       _ < Real.exp (-Real.log (q : ℝ)) := Real.exp_lt_exp.mpr (by linarith)
       _ = (1 : ℝ) / (q : ℝ) := by
           rw [Real.exp_neg, Real.exp_log (by exact_mod_cast (by omega : 0 < q)), one_div]
+
+/-- **Theorem 4.1 (`short_rising_prod_covers_mod` — Short Consecutive Rising-Product Coverage):**
+For any modulus `q ≥ 3`, any Hankel parameter `d ≥ 2`, and any list `L : List ℕ` of length
+`N ≥ shortProdLen q d` whose entries are units modulo `q` satisfying the consecutive rising
+recurrence `L[j + 1] ≡ (b + j) * L[j] (mod q)` for all `j + 1 < N`, the subset sums of `L`
+cover **every** residue class modulo `q` (`CoversMod L q`). -/
+theorem short_rising_prod_covers_mod {q d : ℕ} (hq : 3 ≤ q) (hd : 2 ≤ d)
+    (b : ℤ) (L : List ℕ)
+    (hlen : shortProdLen q d ≤ L.length)
+    (hcop : ∀ i : Fin L.length, Nat.Coprime L[i] q)
+    (hrec : ∀ (j : ℕ) (hj : j + 1 < L.length),
+      (q : ℤ) ∣ (L[j + 1] : ℤ) - (b + (j : ℤ)) * (L[j] : ℤ)) :
+    CoversMod L q := by
+  apply fourier_L1_implies_full_cover (by omega : 2 ≤ q) L
+  -- Show each frequency `ξ ∈ Ioo 0 q` has product `< 1 / q`, so sum over `q - 1` terms is `< 1`!
+  have hper_ξ := short_rising_prod_decay hq hd b L hlen hcop hrec
   -- Sum the `< 1 / q` bound over all `q - 1` frequencies `ξ ∈ Ioo 0 q`
   have hne_Ioo : (Finset.Ioo 0 q).Nonempty := ⟨1, Finset.mem_Ioo.mpr ⟨by omega, by omega⟩⟩
   calc ∑ ξ ∈ Finset.Ioo 0 q,
@@ -1910,3 +1919,5 @@ theorem short_rising_prod_covers_mod {q d : ℕ} (hq : 3 ≤ q) (hd : 2 ≤ d)
         exact_mod_cast (by omega : q - 1 < q)
 
 end Erdos404.HankelShortProducts
+
+#print axioms Erdos404.HankelShortProducts.short_rising_prod_decay
