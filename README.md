@@ -381,10 +381,10 @@ Adds `BatchSelection` and `SharedSelection` (building on RowSelection) and a ref
 
 Earlier parts of this formalization overlap substantially with independent public work on Erdős #404, which we credit explicitly:
 
-- **Cinna Davis / Codex** (, Issue #1143 & PR #1622, merged 13 December 2026): already established and Lean-formalized the Hankel-determinant superpolynomial fixed-start bound and recursive Fourier estimates. We do **not** claim independent priority for the  /  mathematical result.
-- **Nathan Durfee** (): Fourier analysis, carry cocycles, fractal dimension, Q3 reductions, and computational lower bounds (deep-shell inequality remains conjectural).
-- **Jacob Branch** (): positive measure for odd primes, collision estimates, and fixed-start certificates (substantial overlap with ).
-- **Kenta Kitamura** (): exact values, computational certificates, and finite search.
-- **Open Math Agents** (, PR #251685): compactness, ordinary valuation layers, and covering reductions.
+- **Cinna Davis / Codex** (`1337isnot1337/solved-conjectures`, Issue #1143 & PR #1622, merged 13 December 2026): already established and Lean-formalized the Hankel-determinant superpolynomial fixed-start bound and recursive Fourier estimates. We do **not** claim independent priority for the `HankelShortProducts` / `SuperpolyFixedStart` mathematical result.
+- **Nathan Durfee** (`AstroCat93/erdos-404-research`): Fourier analysis, carry cocycles, fractal dimension, Q3 reductions, and computational lower bounds (deep-shell inequality remains conjectural).
+- **Jacob Branch** (`oakplank/mathematics/tree/main/erdos/404`): positive measure for odd primes, collision estimates, and fixed-start certificates (substantial overlap with `OddPrimePositiveMeasure`).
+- **Kenta Kitamura** (`KitaKen1/erdos-404-odd-prime-landscape`): exact values, computational certificates, and finite search.
+- **Open Math Agents** (`lefttosolve2/open-math-agents`, PR #251685): compactness, ordinary valuation layers, and covering reductions.
 
-The more recent multi-level selection modules (, , , ) appear differentiated from public repositories checked as of December 2026, though unpublished parallel work cannot be excluded.
+The more recent multi-level selection modules (`RowSelection`, `BatchSelection`, `SharedSelection`, `DeepSelection`) appear differentiated from public repositories checked as of December 2026, though unpublished parallel work cannot be excluded.
