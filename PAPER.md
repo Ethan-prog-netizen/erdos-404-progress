@@ -398,3 +398,11 @@ Part X (SuffixControl, 929 lines): sandwich R_l <= restricted <= R_l + 2/l^2; pe
 Part XI (WeightedRemainder, 692 lines): weighted Cauchy-Schwarz, heavy-lift count, weighted sandwich; Q3 follows from exceptional(A,B,l) <= P/(256 l).
 Part XII (FixedCollision, ArithmeticTensorCollision, MultiPrimeEstimate, DeficitSupport, CollisionTails, PrecisionDensity, PrecisionCorrelation): improved multi-prime deficit condition, exceptional-level count <= floor((K-1)/p^{2H}), fourth-moment tail E_U(r,j) <= 86 Omega_U(r)/16^j; Q3 follows if 2(Omega_A+Omega_B) <= 9 p^K at every scale.
 All are verified (full build 3,175 jobs, 0 errors, 0 warnings, standard axioms only). None of them proves Question 3: the remaining inequality in each reduction is open.
+
+## 12. Parts XIII–XV: OverlapBudget, RowSelection, BatchSelection, SharedSelection, and DeepSelection
+
+- **Part XIII (`OverlapBudget.lean`, 466 lines; `RowSelection.lean`, 726 lines):** Finite-scale overlap budget and disjoint row-word selection (`RowSelection.large_prime`) for primes with `log p >= 10^20`.
+- **Part XIV (`BatchSelection.lean`, 521 lines; `SharedSelection.lean`, 650 lines; plus `HankelShortProducts.short_rising_prod_decay` refactor):** Simultaneous batch and shared row-word selection across `p - 1` blocks.
+- **Part XV (`DeepSelection.lean`, 403 lines, 6 theorems):** Unconditional multi-level finite-horizon estimate (`DeepSelection.large_prime_interval`): under `log p >= 10^20`, sets `D = ceil(log p / (400 log log p)) >= 2500`, `H = D + 3`, `N = p^D - 1`, and constructs a fixed disjoint pair `(U, V)` controlling `p^D - 1` blocks across up to `D` precision levels with aggregate excess `<= 464 D N p^2 / p^(2H)` and `HasFactSumDiv p 1 (padicValNat p p.factorial + cutoff p H (p^D))`.
+
+All 33 modules (34 Lean files, 35,544 lines) pass `lake build` (3,180 jobs, 0 errors, 0 warnings) with 389 kernel axiom checks strictly within `[propext, Classical.choice, Quot.sound]`. Question 3 (`f(1,p) = infinity`) and Steps 3–5 of the `K_2` ladder remain open.
