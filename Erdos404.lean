@@ -19,6 +19,8 @@ import Erdos404.AllWindows
 import Erdos404.SharpFractalPrimeTwo
 import Erdos404.SuffixControl
 import Erdos404.WeightedRemainder
+import Erdos404.OverlapBudget
+import Erdos404.RowSelection
 import Erdos404.PrecisionCorrelation
 import Erdos404.PrecisionDensity
 import Erdos404.CollisionTails
