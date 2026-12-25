@@ -1,26 +1,26 @@
-Erdos Problem #404 — Complete Lean 4 Kernel Verification Audit (Parts I-XVII)
+Erdos Problem #404 — Complete Lean 4 Kernel Verification Audit (Parts I-XVIII)
 ================================================================================
 
 Toolchain: Lean 4 v4.33.1 + Mathlib (v4.33.1)
-Files: 50 Lean files (49 modules + root)
-Total Lines: 63670
-Kernel axiom checks (#print axioms lines): 851
-Build Status: lake build succeeded (3,204 jobs, 0 errors, 0 warnings)
+Files: 51 Lean files (50 modules + root)
+Total Lines: 64122
+Kernel axiom checks (#print axioms lines): 869
+Build Status: lake build succeeded (3,205 jobs, 0 errors, 0 warnings)
 Forbidden Tokens (comment-stripped sorry/admit/axiom/native_decide/unsafe/implemented_by/partial/opaque/ofReduceBool): 0
 MeasureTheory / maxHeartbeats (comment-stripped): 0
-Transitive MeasureTheory / Chebyshev Imports: 0 (across 4,720 transitive modules)
+Transitive MeasureTheory / Chebyshev Imports: 0
 Kernel Axiom Check: every checked theorem uses a subset of [propext, Classical.choice, Quot.sound].
-Question 3 (f(1,p)=infinity) and K_2 \cap Z_{>0} = empty remain OPEN; Parts X-XV are conditional/finite-horizon Q3 reductions; Parts XVI-XVII establish unconditional Question 2 structural, analytic, spectral, algebraic, and topological theorems on f(a, p).
+Question 3 (f(1,p)=infinity) and K_2 \cap Z_{>0} = empty remain OPEN; Parts X-XV and XVIII are conditional/finite-horizon/recurring Q3 reductions (Part XVIII proves recurring window control of the first D offsets, leaving the sparse multiples of p^D open); Parts XVI-XVII establish unconditional Question 2 structural, analytic, spectral, algebraic, and topological theorems on f(a, p).
 
 --- Line Counts ---
-     49 Erdos404.lean
+     50 Erdos404.lean
     737 Erdos404/AllWindows.lean
     839 Erdos404/ArithmeticTensorCollision.lean
     521 Erdos404/BatchSelection.lean
     741 Erdos404/BlockTransfer.lean
     253 Erdos404/CollisionTails.lean
-   1786 Erdos404/CriticalPrimeTwo.lean
    1173 Erdos404/CriticalPrimeTwoBase.lean
+   1786 Erdos404/CriticalPrimeTwo.lean
    1128 Erdos404/CriticalPrimeTwoPoly.lean
     403 Erdos404/DeepSelection.lean
     352 Erdos404/DeficitSupport.lean
@@ -39,10 +39,11 @@ Question 3 (f(1,p)=infinity) and K_2 \cap Z_{>0} = empty remain OPEN; Parts X-XV
    2827 Erdos404/OddPrimeTailEngine.lean
     466 Erdos404/OverlapBudget.lean
    1211 Erdos404/PadicContinuity.lean
+    451 Erdos404/PeriodicSelection.lean
    2130 Erdos404/PolylogFrozenUpper.lean
    1674 Erdos404/PolynomialShadowObstructions.lean
-   1475 Erdos404/PowerSavingPrimeTwo.lean
    1743 Erdos404/PowerSavingPrimeTwoEngine.lean
+   1475 Erdos404/PowerSavingPrimeTwo.lean
     484 Erdos404/PrecisionCorrelation.lean
     415 Erdos404/PrecisionDensity.lean
    2362 Erdos404/PrimeTwoSpectrum.lean
@@ -63,4 +64,4 @@ Question 3 (f(1,p)=infinity) and K_2 \cap Z_{>0} = empty remain OPEN; Parts X-XV
    1215 Erdos404/ValueDistributionMoments.lean
     692 Erdos404/WeightedRemainder.lean
    1268 Erdos404/WitnessSpanAndShadows.lean
-  63670 total
+  64122 total
