@@ -1,18 +1,18 @@
-Erdos Problem #404 — Complete Lean 4 Kernel Verification Audit (Parts I-XV)
-===============================================================================
+Erdos Problem #404 — Complete Lean 4 Kernel Verification Audit (Parts I-XVI)
+================================================================================
 
 Toolchain: Lean 4 v4.33.1 + Mathlib (v4.33.1)
-Files: 34 Lean files (33 modules + root)
-Total Lines: 35544
-Kernel axiom checks (#print axioms lines): 389
-Build Status: lake build succeeded (3,180 jobs, 0 errors, 0 warnings)
+Files: 35 Lean files (34 modules + root)
+Total Lines: 38258
+Kernel axiom checks (#print axioms lines): 413
+Build Status: lake build succeeded (3,181 jobs, 0 errors, 0 warnings)
 Forbidden Tokens (comment-stripped sorry/admit/axiom/native_decide/unsafe/implemented_by/partial/opaque/ofReduceBool): 0
 MeasureTheory / maxHeartbeats (comment-stripped): 0
 Kernel Axiom Check: every checked theorem uses a subset of [propext, Classical.choice, Quot.sound].
-Question 3 (f(1,p)=infinity) remains OPEN; Parts X-XV are conditional reductions.
+Question 3 (f(1,p)=infinity) and K_2 \cap Z_{>0} = empty remain OPEN; Parts X-XV are conditional/finite-horizon Q3 reductions; Part XVI establishes unconditional Question 2 function-behavior theorems.
 
 --- Line Counts ---
-     33 Erdos404.lean
+     34 Erdos404.lean
     737 Erdos404/AllWindows.lean
     839 Erdos404/ArithmeticTensorCollision.lean
     521 Erdos404/BatchSelection.lean
@@ -26,6 +26,7 @@ Question 3 (f(1,p)=infinity) remains OPEN; Parts X-XV are conditional reductions
     621 Erdos404/FixedCollision.lean
    1105 Erdos404/Foundations.lean
    2096 Erdos404/FractalDimensionPrimeTwo.lean
+   2713 Erdos404/FunctionBehavior.lean
    1923 Erdos404/HankelShortProducts.lean
     705 Erdos404/MultiPrimeEstimate.lean
    1240 Erdos404/MultiRowLifting.lean
@@ -46,4 +47,4 @@ Question 3 (f(1,p)=infinity) remains OPEN; Parts X-XV are conditional reductions
     962 Erdos404/SuperpolyFixedStart.lean
     572 Erdos404/UnboundedMultiRow.lean
     692 Erdos404/WeightedRemainder.lean
-  35544 total
+  38258 total

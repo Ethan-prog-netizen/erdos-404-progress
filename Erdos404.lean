@@ -31,3 +31,4 @@ import Erdos404.DeficitSupport
 import Erdos404.MultiPrimeEstimate
 import Erdos404.ArithmeticTensorCollision
 import Erdos404.FixedCollision
+import Erdos404.FunctionBehavior
