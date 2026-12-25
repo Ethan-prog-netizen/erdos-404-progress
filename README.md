@@ -422,6 +422,19 @@ Full build (Parts I–XVII): **50 Lean files / 49 modules, 63,670 lines, 851 ker
 
 Full build (Parts I–XVIII): **51 Lean files / 50 modules, 64,122 lines, 869 kernel axiom checks** (every one strictly within `[propext, Classical.choice, Quot.sound]`), **3,205 build jobs, 0 errors, 0 warnings, 0 forbidden tokens, 0 transitive `MeasureTheory` or `Chebyshev` imports**.
 
+## Part XIX: FullDepth (Unconditional Closure of the Finite Deep-Offset Extension Through $M = p^{2R+1}$)
+`Erdos404/FullDepth.lean` (**372 lines, 1 master kernel-checked theorem `Erdos404.FullDepth.extended`**, zero `MeasureTheory`, zero `native_decide`, zero `sorry`, zero `maxHeartbeats` overrides) builds on `Erdos404/PeriodicSelection.lean` to unconditionally close the finite sparse-extension deep-offset target through $M = p^{2R+1} = p^{R+2} T$:
+
+- **Strengthened Hankel Capacity (`four_fit`, `capacity`):** Absorbs the polynomial factor $600\,(\log p)^8$ directly on the logarithmic scale into $\exp((\log p)/10)$, fitting four intervals within $p$ uniformly for precision exponents $q \le 7R$ with Hankel dimension $d = 4q$.
+- **Main Theorem (`Erdos404.FullDepth.extended`):** For every prime $p$ with $\log p \ge 10^{20}$, setting $R = \lceil \log p / (310 \log\log p) \rceil \ge 3200$, $D = R - 1$, $M = p^{2R+1}$, and any $R + 3 \le H \le 2R + 5$, selects a fresh disjoint pair of uniform word families $(U, V)$ whose total excess over $1 \dots M$ satisfies $\sum_{n=1}^M \mathrm{excess}(U, V, n) \le b = 464\,(2R+2)\,M\,p^2 / p^{2H} < 1/64$, simultaneously establishing:
+  1. Shallow contribution $\sum_{n=1}^M \mathrm{lowRatio}(U, V, D, n) < 1/64$, deep contribution $\sum_{n \in [1, M],\, p^D \mid n} \mathrm{highRatio}(U, V, D, n) < 1/64$, and even their **combined sum $< 1/64$** (strictly surpassing the $\le 31/64$ deep-offset requirement of `PeriodicSelection.sparse_extension`).
+  2. Unconditional finite factorial-sum divisibility `HasFactSumDiv p 1 (v_p(p!) + cutoff p H (M+1))` and `Wk U V (cutoff p H (M+1)) p < 1`.
+  3. Recurring window control at depth $2R+1$ over every consecutive window $(a, a+M]$ of length $M$: $\sum_{n=a+1}^{a+M} \mathrm{lowRatio}(U, V, 2R+1, n) \le b/2$ and $\sum_{n \in (a, a+M],\, M \nmid n} \mathrm{ratio}(U, V, n) \le b/2$, plus `localTest U V r` for all $2 \cdot 4^r \le M$ when $H \ge 2R + 5$.
+
+**Scope Notice:** **Question 3 ($f(1, p) = \infty$) and $K_2 \cap \mathbb{Z}_{>0} = \emptyset$ remain OPEN.** For fixed $p$, the Hankel capacity range is finite and summing sliding window bounds over arbitrarily many windows can still accumulate unbounded error.
+
+Full build (Parts I–XIX): **52 Lean files / 51 modules, 64,495 lines, 870 kernel axiom checks** (every one strictly within `[propext, Classical.choice, Quot.sound]`), **3,206 build jobs, 0 errors, 0 warnings, 0 forbidden tokens, 0 transitive `MeasureTheory` or `Chebyshev` imports**.
+
 ## Prior Work & Attribution
 
 Earlier parts of this formalization overlap substantially with independent public work on Erdős #404, which we credit explicitly:
@@ -432,4 +445,4 @@ Earlier parts of this formalization overlap substantially with independent publi
 - **Kenta Kitamura** (`KitaKen1/erdos-404-odd-prime-landscape`): exact values, computational certificates, and finite search.
 - **Open Math Agents** (`lefttosolve2/open-math-agents`, PR #251685): compactness, ordinary valuation layers, and covering reductions.
 
-The more recent multi-level selection modules (`RowSelection`, `BatchSelection`, `SharedSelection`, `DeepSelection`, `PeriodicSelection`) and the Question 2 structural program (`FunctionBehavior` plus the 15 Part XVII modules) appear differentiated from public repositories checked as of December 2026, though unpublished parallel work cannot be excluded.
+The more recent multi-level selection modules (`RowSelection`, `BatchSelection`, `SharedSelection`, `DeepSelection`, `PeriodicSelection`, `FullDepth`) and the Question 2 structural program (`FunctionBehavior` plus the 15 Part XVII modules) appear differentiated from public repositories checked as of December 2026, though unpublished parallel work cannot be excluded.

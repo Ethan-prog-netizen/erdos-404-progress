@@ -1,19 +1,19 @@
-Erdos Problem #404 — Complete Lean 4 Kernel Verification Audit (Parts I-XVIII)
+Erdos Problem #404 — Complete Lean 4 Kernel Verification Audit (Parts I-XIX)
 ================================================================================
 
 Toolchain: Lean 4 v4.33.1 + Mathlib (v4.33.1)
-Files: 51 Lean files (50 modules + root)
-Total Lines: 64122
-Kernel axiom checks (#print axioms lines): 869
-Build Status: lake build succeeded (3,205 jobs, 0 errors, 0 warnings)
+Files: 52 Lean files (51 modules + root)
+Total Lines: 64495
+Kernel axiom checks (#print axioms lines): 870
+Build Status: lake build succeeded (3,206 jobs, 0 errors, 0 warnings)
 Forbidden Tokens (comment-stripped sorry/admit/axiom/native_decide/unsafe/implemented_by/partial/opaque/ofReduceBool): 0
 MeasureTheory / maxHeartbeats (comment-stripped): 0
 Transitive MeasureTheory / Chebyshev Imports: 0
 Kernel Axiom Check: every checked theorem uses a subset of [propext, Classical.choice, Quot.sound].
-Question 3 (f(1,p)=infinity) and K_2 \cap Z_{>0} = empty remain OPEN; Parts X-XV and XVIII are conditional/finite-horizon/recurring Q3 reductions (Part XVIII proves recurring window control of the first D offsets, leaving the sparse multiples of p^D open); Parts XVI-XVII establish unconditional Question 2 structural, analytic, spectral, algebraic, and topological theorems on f(a, p).
+Question 3 (f(1,p)=infinity) and K_2 \cap Z_{>0} = empty remain OPEN; Parts X-XV and XVIII-XIX are conditional/finite-horizon/recurring Q3 reductions (Part XIX closes the finite deep-offset sparse extension through M = p^(2R+1), leaving unbounded multi-window control for fixed p open); Parts XVI-XVII establish unconditional Question 2 structural, analytic, spectral, algebraic, and topological theorems on f(a, p).
 
 --- Line Counts ---
-     50 Erdos404.lean
+     51 Erdos404.lean
     737 Erdos404/AllWindows.lean
     839 Erdos404/ArithmeticTensorCollision.lean
     521 Erdos404/BatchSelection.lean
@@ -29,6 +29,7 @@ Question 3 (f(1,p)=infinity) and K_2 \cap Z_{>0} = empty remain OPEN; Parts X-XV
    1105 Erdos404/Foundations.lean
    2096 Erdos404/FractalDimensionPrimeTwo.lean
    1437 Erdos404/FrozenClassAsymptotics.lean
+    372 Erdos404/FullDepth.lean
    2713 Erdos404/FunctionBehavior.lean
    1923 Erdos404/HankelShortProducts.lean
     705 Erdos404/MultiPrimeEstimate.lean
@@ -64,4 +65,4 @@ Question 3 (f(1,p)=infinity) and K_2 \cap Z_{>0} = empty remain OPEN; Parts X-XV
    1215 Erdos404/ValueDistributionMoments.lean
     692 Erdos404/WeightedRemainder.lean
    1268 Erdos404/WitnessSpanAndShadows.lean
-  64122 total
+  64495 total
