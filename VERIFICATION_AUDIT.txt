@@ -1,50 +1,66 @@
-Erdos Problem #404 — Complete Lean 4 Kernel Verification Audit (Parts I-XVI)
+Erdos Problem #404 — Complete Lean 4 Kernel Verification Audit (Parts I-XVII)
 ================================================================================
 
 Toolchain: Lean 4 v4.33.1 + Mathlib (v4.33.1)
-Files: 35 Lean files (34 modules + root)
-Total Lines: 38258
-Kernel axiom checks (#print axioms lines): 413
-Build Status: lake build succeeded (3,181 jobs, 0 errors, 0 warnings)
+Files: 50 Lean files (49 modules + root)
+Total Lines: 63670
+Kernel axiom checks (#print axioms lines): 851
+Build Status: lake build succeeded (3,204 jobs, 0 errors, 0 warnings)
 Forbidden Tokens (comment-stripped sorry/admit/axiom/native_decide/unsafe/implemented_by/partial/opaque/ofReduceBool): 0
 MeasureTheory / maxHeartbeats (comment-stripped): 0
+Transitive MeasureTheory / Chebyshev Imports: 0 (across 4,720 transitive modules)
 Kernel Axiom Check: every checked theorem uses a subset of [propext, Classical.choice, Quot.sound].
-Question 3 (f(1,p)=infinity) and K_2 \cap Z_{>0} = empty remain OPEN; Parts X-XV are conditional/finite-horizon Q3 reductions; Part XVI establishes unconditional Question 2 function-behavior theorems.
+Question 3 (f(1,p)=infinity) and K_2 \cap Z_{>0} = empty remain OPEN; Parts X-XV are conditional/finite-horizon Q3 reductions; Parts XVI-XVII establish unconditional Question 2 structural, analytic, spectral, algebraic, and topological theorems on f(a, p).
 
 --- Line Counts ---
-     34 Erdos404.lean
+     49 Erdos404.lean
     737 Erdos404/AllWindows.lean
     839 Erdos404/ArithmeticTensorCollision.lean
     521 Erdos404/BatchSelection.lean
     741 Erdos404/BlockTransfer.lean
     253 Erdos404/CollisionTails.lean
-   1173 Erdos404/CriticalPrimeTwoBase.lean
    1786 Erdos404/CriticalPrimeTwo.lean
+   1173 Erdos404/CriticalPrimeTwoBase.lean
    1128 Erdos404/CriticalPrimeTwoPoly.lean
     403 Erdos404/DeepSelection.lean
     352 Erdos404/DeficitSupport.lean
     621 Erdos404/FixedCollision.lean
+    831 Erdos404/FixedStartVaryingPrime.lean
    1105 Erdos404/Foundations.lean
    2096 Erdos404/FractalDimensionPrimeTwo.lean
+   1437 Erdos404/FrozenClassAsymptotics.lean
    2713 Erdos404/FunctionBehavior.lean
    1923 Erdos404/HankelShortProducts.lean
     705 Erdos404/MultiPrimeEstimate.lean
+   1093 Erdos404/MultiPrimeJointSpectrum.lean
    1240 Erdos404/MultiRowLifting.lean
    2551 Erdos404/OddPrimePositiveMeasure.lean
+   3225 Erdos404/OddPrimeSpectralGaps.lean
    2827 Erdos404/OddPrimeTailEngine.lean
     466 Erdos404/OverlapBudget.lean
-   1743 Erdos404/PowerSavingPrimeTwoEngine.lean
+   1211 Erdos404/PadicContinuity.lean
+   2130 Erdos404/PolylogFrozenUpper.lean
+   1674 Erdos404/PolynomialShadowObstructions.lean
    1475 Erdos404/PowerSavingPrimeTwo.lean
+   1743 Erdos404/PowerSavingPrimeTwoEngine.lean
     484 Erdos404/PrecisionCorrelation.lean
     415 Erdos404/PrecisionDensity.lean
+   2362 Erdos404/PrimeTwoSpectrum.lean
    1225 Erdos404/Q3TransferAndL2.lean
    1713 Erdos404/QuantitativeCriticalPrimeTwo.lean
+   1664 Erdos404/Question2Synthesis.lean
+   2192 Erdos404/RecordGrowthFamilies.lean
     726 Erdos404/RowSelection.lean
     533 Erdos404/SharedSelection.lean
    2206 Erdos404/SharpFractalPrimeTwo.lean
+   1666 Erdos404/SharpHankelGram.lean
+   1457 Erdos404/SharpSuperpolyRegime.lean
     369 Erdos404/SparseTail.lean
+   1972 Erdos404/SpectralDesert.lean
     929 Erdos404/SuffixControl.lean
     962 Erdos404/SuperpolyFixedStart.lean
     572 Erdos404/UnboundedMultiRow.lean
+   1215 Erdos404/ValueDistributionMoments.lean
     692 Erdos404/WeightedRemainder.lean
-  38258 total
+   1268 Erdos404/WitnessSpanAndShadows.lean
+  63670 total
