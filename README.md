@@ -376,3 +376,15 @@ Adds `BatchSelection` and `SharedSelection` (building on RowSelection) and a ref
 
 ## Part XV: DeepSelection (multi-level finite-horizon Q3 estimate)
 `Erdos404/DeepSelection.lean` (403 lines, 6 theorems, importing `SharedSelection`): under `log p >= 10^20`, sets `D = ceil(log p / (400 log log p)) >= 2500`, `H = D + 3`, `N = p^D - 1`, and proves `large_prime_interval` controlling `p^D - 1` blocks across up to `D` precision levels for a fixed disjoint pair `(A, B)`, with aggregate excess `<= 464 D N p^2 / p^(2H)`. Question 3 remains open (horizon is finite for each fixed prime). Full build 3,180 jobs, 0 errors, 0 warnings.
+
+## Prior Work & Attribution
+
+Earlier parts of this formalization overlap substantially with independent public work on Erdős #404, which we credit explicitly:
+
+- **Cinna Davis / Codex** (, Issue #1143 & PR #1622, merged 13 December 2026): already established and Lean-formalized the Hankel-determinant superpolynomial fixed-start bound and recursive Fourier estimates. We do **not** claim independent priority for the  /  mathematical result.
+- **Nathan Durfee** (): Fourier analysis, carry cocycles, fractal dimension, Q3 reductions, and computational lower bounds (deep-shell inequality remains conjectural).
+- **Jacob Branch** (): positive measure for odd primes, collision estimates, and fixed-start certificates (substantial overlap with ).
+- **Kenta Kitamura** (): exact values, computational certificates, and finite search.
+- **Open Math Agents** (, PR #251685): compactness, ordinary valuation layers, and covering reductions.
+
+The more recent multi-level selection modules (, , , ) appear differentiated from public repositories checked as of December 2026, though unpublished parallel work cannot be excluded.

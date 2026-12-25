@@ -406,3 +406,15 @@ All are verified (full build 3,175 jobs, 0 errors, 0 warnings, standard axioms o
 - **Part XV (`DeepSelection.lean`, 403 lines, 6 theorems):** Unconditional multi-level finite-horizon estimate (`DeepSelection.large_prime_interval`): under `log p >= 10^20`, sets `D = ceil(log p / (400 log log p)) >= 2500`, `H = D + 3`, `N = p^D - 1`, and constructs a fixed disjoint pair `(U, V)` controlling `p^D - 1` blocks across up to `D` precision levels with aggregate excess `<= 464 D N p^2 / p^(2H)` and `HasFactSumDiv p 1 (padicValNat p p.factorial + cutoff p H (p^D))`.
 
 All 33 modules (34 Lean files, 35,544 lines) pass `lake build` (3,180 jobs, 0 errors, 0 warnings) with 389 kernel axiom checks strictly within `[propext, Classical.choice, Quot.sound]`. Question 3 (`f(1,p) = infinity`) and Steps 3–5 of the `K_2` ladder remain open.
+
+## Prior Work & Attribution
+
+Earlier parts of this formalization overlap substantially with independent public work on Erdős #404, which we credit explicitly:
+
+- **Cinna Davis / Codex** (, Issue #1143 & PR #1622, merged 13 December 2026): already established and Lean-formalized the Hankel-determinant superpolynomial fixed-start bound and recursive Fourier estimates. We do **not** claim independent priority for the  /  mathematical result.
+- **Nathan Durfee** (): Fourier analysis, carry cocycles, fractal dimension, Q3 reductions, and computational lower bounds (deep-shell inequality remains conjectural).
+- **Jacob Branch** (): positive measure for odd primes, collision estimates, and fixed-start certificates (substantial overlap with ).
+- **Kenta Kitamura** (): exact values, computational certificates, and finite search.
+- **Open Math Agents** (, PR #251685): compactness, ordinary valuation layers, and covering reductions.
+
+The more recent multi-level selection modules (, , , ) appear differentiated from public repositories checked as of December 2026, though unpublished parallel work cannot be excluded.
