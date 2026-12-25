@@ -373,3 +373,6 @@ Modules `FixedCollision`, `ArithmeticTensorCollision`, `MultiPrimeEstimate`, `De
 
 ## Part XIV: BatchSelection, SharedSelection (conditional Q3 reductions)
 Adds `BatchSelection` and `SharedSelection` (building on RowSelection) and a refactor of `HankelShortProducts` (adds `short_rising_prod_decay`; `short_rising_prod_covers_mod` unchanged in statement). Question 3 remains open. Full build 3,179 jobs, 0 errors, 0 warnings.
+
+## Part XV: DeepSelection (multi-level finite-horizon Q3 estimate)
+`Erdos404/DeepSelection.lean` (403 lines, 6 theorems, importing `SharedSelection`): under `log p >= 10^20`, sets `D = ceil(log p / (400 log log p)) >= 2500`, `H = D + 3`, `N = p^D - 1`, and proves `large_prime_interval` controlling `p^D - 1` blocks across up to `D` precision levels for a fixed disjoint pair `(A, B)`, with aggregate excess `<= 464 D N p^2 / p^(2H)`. Question 3 remains open (horizon is finite for each fixed prime). Full build 3,180 jobs, 0 errors, 0 warnings.

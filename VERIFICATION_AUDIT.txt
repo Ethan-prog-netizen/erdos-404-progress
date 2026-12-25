@@ -1,18 +1,18 @@
-Erdos Problem #404 — Complete Lean 4 Kernel Verification Audit (Parts I-XIV)
+Erdos Problem #404 — Complete Lean 4 Kernel Verification Audit (Parts I-XV)
 ===============================================================================
 
 Toolchain: Lean 4 v4.33.1 + Mathlib (v4.33.1)
-Files: 33 Lean files (32 modules + root)
-Total Lines: 35140
-Kernel axiom checks (#print axioms lines): 375
-Build Status: lake build succeeded (3,179 jobs, 0 errors, 0 warnings)
+Files: 34 Lean files (33 modules + root)
+Total Lines: 35544
+Kernel axiom checks (#print axioms lines): 389
+Build Status: lake build succeeded (3,180 jobs, 0 errors, 0 warnings)
 Forbidden Tokens (comment-stripped sorry/admit/axiom/native_decide/unsafe/implemented_by/partial/opaque/ofReduceBool): 0
 MeasureTheory / maxHeartbeats (comment-stripped): 0
 Kernel Axiom Check: every checked theorem uses a subset of [propext, Classical.choice, Quot.sound].
-Question 3 (f(1,p)=infinity) remains OPEN; Parts X-XIV are conditional reductions.
+Question 3 (f(1,p)=infinity) remains OPEN; Parts X-XV are conditional reductions.
 
 --- Line Counts ---
-     32 Erdos404.lean
+     33 Erdos404.lean
     737 Erdos404/AllWindows.lean
     839 Erdos404/ArithmeticTensorCollision.lean
     521 Erdos404/BatchSelection.lean
@@ -21,6 +21,7 @@ Question 3 (f(1,p)=infinity) remains OPEN; Parts X-XIV are conditional reduction
    1173 Erdos404/CriticalPrimeTwoBase.lean
    1786 Erdos404/CriticalPrimeTwo.lean
    1128 Erdos404/CriticalPrimeTwoPoly.lean
+    403 Erdos404/DeepSelection.lean
     352 Erdos404/DeficitSupport.lean
     621 Erdos404/FixedCollision.lean
    1105 Erdos404/Foundations.lean
@@ -45,4 +46,4 @@ Question 3 (f(1,p)=infinity) remains OPEN; Parts X-XIV are conditional reduction
     962 Erdos404/SuperpolyFixedStart.lean
     572 Erdos404/UnboundedMultiRow.lean
     692 Erdos404/WeightedRemainder.lean
-  35140 total
+  35544 total
