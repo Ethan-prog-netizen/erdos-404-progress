@@ -1,19 +1,20 @@
-Erdos Problem #404 — Complete Lean 4 Kernel Verification Audit (Parts I-XX)
+Erdos Problem #404 — Complete Lean 4 Kernel Verification Audit (Parts I-XXI)
 ================================================================================
 
 Toolchain: Lean 4 v4.33.1 + Mathlib (v4.33.1)
-Files: 53 Lean files (52 modules + root)
-Total Lines: 65274
-Kernel axiom checks (#print axioms lines): 880
-Build Status: lake build succeeded (3,207 jobs, 0 errors, 0 warnings)
+Files: 57 Lean files (56 modules + root)
+Total Lines: 66941
+Kernel axiom checks (#print axioms lines): 921
+Build Status: lake build succeeded (3,211 jobs, 0 errors, 0 warnings)
 Forbidden Tokens (comment-stripped sorry/admit/axiom/native_decide/unsafe/implemented_by/partial/opaque/ofReduceBool): 0
 MeasureTheory / maxHeartbeats (comment-stripped): 0
 Transitive MeasureTheory / Chebyshev Imports: 0
 Kernel Axiom Check: every checked theorem uses a subset of [propext, Classical.choice, Quot.sound].
-Question 3 (f(1,p)=infinity) and K_2 \cap Z_{>0} = empty remain OPEN; Parts X-XV and XVIII-XX are conditional/finite-horizon/recurring/four-family Q3 reductions (Part XX proves the four-family product cost 4(F_n - F_{n-1}) <= x_n y_n, unconditional seed F_M < 1/16384, finite-choice stabilization, and three sufficient infinite-tail Q3 criteria — none of the infinite conditions is proved yet); Parts XVI-XVII establish unconditional Question 2 structural, analytic, spectral, algebraic, and topological theorems on f(a, p).
+Question 3 (f(1,p)=infinity) and K_2 \cap Z_{>0} = empty remain OPEN; Parts X-XV and XVIII-XXI are conditional/finite-horizon/recurring/four-family/spectral-obstruction Q3 reductions (Part XXI adds JointPeaks, WeightedPeaks, RowCancellation, and AdjacentRows: subexponential retained peak lists, deterministic row-loss bounds, unique-lift exclusion, and sparse base-p digit reconstruction of any surviving Q3 obstruction); Parts XVI-XVII establish unconditional Question 2 structural, analytic, spectral, algebraic, and topological theorems on f(a, p).
 
 --- Line Counts ---
-     52 Erdos404.lean
+     56 Erdos404.lean
+    407 Erdos404/AdjacentRows.lean
     737 Erdos404/AllWindows.lean
     839 Erdos404/ArithmeticTensorCollision.lean
     521 Erdos404/BatchSelection.lean
@@ -33,6 +34,7 @@ Question 3 (f(1,p)=infinity) and K_2 \cap Z_{>0} = empty remain OPEN; Parts X-XV
     372 Erdos404/FullDepth.lean
    2713 Erdos404/FunctionBehavior.lean
    1923 Erdos404/HankelShortProducts.lean
+    390 Erdos404/JointPeaks.lean
     705 Erdos404/MultiPrimeEstimate.lean
    1093 Erdos404/MultiPrimeJointSpectrum.lean
    1240 Erdos404/MultiRowLifting.lean
@@ -53,6 +55,7 @@ Question 3 (f(1,p)=infinity) and K_2 \cap Z_{>0} = empty remain OPEN; Parts X-XV
    1713 Erdos404/QuantitativeCriticalPrimeTwo.lean
    1664 Erdos404/Question2Synthesis.lean
    2192 Erdos404/RecordGrowthFamilies.lean
+    502 Erdos404/RowCancellation.lean
     726 Erdos404/RowSelection.lean
     533 Erdos404/SharedSelection.lean
    2206 Erdos404/SharpFractalPrimeTwo.lean
@@ -64,6 +67,7 @@ Question 3 (f(1,p)=infinity) and K_2 \cap Z_{>0} = empty remain OPEN; Parts X-XV
     962 Erdos404/SuperpolyFixedStart.lean
     572 Erdos404/UnboundedMultiRow.lean
    1215 Erdos404/ValueDistributionMoments.lean
+    364 Erdos404/WeightedPeaks.lean
     692 Erdos404/WeightedRemainder.lean
    1268 Erdos404/WitnessSpanAndShadows.lean
-  65274 total
+  66941 total

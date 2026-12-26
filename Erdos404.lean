@@ -27,6 +27,10 @@ import Erdos404.DeepSelection
 import Erdos404.PeriodicSelection
 import Erdos404.FullDepth
 import Erdos404.FourFamilies
+import Erdos404.JointPeaks
+import Erdos404.WeightedPeaks
+import Erdos404.RowCancellation
+import Erdos404.AdjacentRows
 import Erdos404.PrecisionCorrelation
 import Erdos404.PrecisionDensity
 import Erdos404.CollisionTails
