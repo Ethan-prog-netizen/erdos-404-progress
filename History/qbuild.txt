@@ -1,0 +1,2 @@
+source ./env
+lake build Erdos404.ExplicitWords Erdos404.ExplicitTail > ../qb2 2>&1

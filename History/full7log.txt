@@ -1,0 +1,190 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+ℹ [3147/3185] Replayed Erdos404.HankelShortProducts
+info: Erdos404/HankelShortProducts.lean:1923:0: 'Erdos404.HankelShortProducts.short_rising_prod_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3158/3185] Replayed Erdos404.ExplicitWords
+info: Erdos404/ExplicitWords.lean:114:0: 'Erdos404.ExplicitWords.segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/ExplicitWords.lean:115:0: 'Erdos404.ExplicitWords.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/ExplicitWords.lean:116:0: 'Erdos404.ExplicitWords.pair29' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/ExplicitWords.lean:117:0: 'Erdos404.ExplicitWords.pair31' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/ExplicitWords.lean:118:0: 'Erdos404.ExplicitWords.pair37' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/ExplicitWords.lean:119:0: 'Erdos404.ExplicitWords.pair41' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/ExplicitWords.lean:120:0: 'Erdos404.ExplicitWords.pair43' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/ExplicitWords.lean:121:0: 'Erdos404.ExplicitWords.pair47' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/ExplicitWords.lean:122:0: 'Erdos404.ExplicitWords.pair53' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/ExplicitWords.lean:123:0: 'Erdos404.ExplicitWords.pair59' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/ExplicitWords.lean:124:0: 'Erdos404.ExplicitWords.pair61' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/ExplicitWords.lean:125:0: 'Erdos404.ExplicitWords.pair67' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/ExplicitWords.lean:126:0: 'Erdos404.ExplicitWords.pair71' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/ExplicitWords.lean:127:0: 'Erdos404.ExplicitWords.pair73' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/ExplicitWords.lean:128:0: 'Erdos404.ExplicitWords.pair79' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/ExplicitWords.lean:129:0: 'Erdos404.ExplicitWords.pair83' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/ExplicitWords.lean:130:0: 'Erdos404.ExplicitWords.pair89' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/ExplicitWords.lean:131:0: 'Erdos404.ExplicitWords.pair97' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/ExplicitWords.lean:132:0: 'Erdos404.ExplicitWords.pair101' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/ExplicitWords.lean:133:0: 'Erdos404.ExplicitWords.pair103' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/ExplicitWords.lean:134:0: 'Erdos404.ExplicitWords.pair107' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/ExplicitWords.lean:135:0: 'Erdos404.ExplicitWords.pair109' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/ExplicitWords.lean:136:0: 'Erdos404.ExplicitWords.pair113' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/ExplicitWords.lean:137:0: 'Erdos404.ExplicitWords.pair127' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3159/3185] Replayed Erdos404.Asymmetric
+info: Erdos404/Asymmetric.lean:175:0: 'Erdos404.Asymmetric.split17' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/Asymmetric.lean:176:0: 'Erdos404.Asymmetric.split19' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/Asymmetric.lean:177:0: 'Erdos404.Asymmetric.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/Asymmetric.lean:178:0: 'Erdos404.Asymmetric.long' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/Asymmetric.lean:179:0: 'Erdos404.Asymmetric.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3160/3185] Replayed Erdos404.MixedTail
+info: Erdos404/MixedTail.lean:82:0: 'Erdos404.MixedTail.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/MixedTail.lean:83:0: 'Erdos404.MixedTail.prefix17' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/MixedTail.lean:84:0: 'Erdos404.MixedTail.prefix19' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3161/3185] Replayed Erdos404.DenseEnergy
+info: Erdos404/DenseEnergy.lean:121:0: 'Erdos404.DenseEnergy.fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/DenseEnergy.lean:122:0: 'Erdos404.DenseEnergy.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/DenseEnergy.lean:123:0: 'Erdos404.DenseEnergy.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/DenseEnergy.lean:124:0: 'Erdos404.DenseEnergy.excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/DenseEnergy.lean:150:0: 'Erdos404.DenseEnergy.from_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3162/3185] Replayed Erdos404.SparsePartner
+info: Erdos404/SparsePartner.lean:46:0: 'Erdos404.SparsePartner.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/SparsePartner.lean:47:0: 'Erdos404.SparsePartner.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/SparsePartner.lean:48:0: 'Erdos404.SparsePartner.decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/SparsePartner.lean:49:0: 'Erdos404.SparsePartner.constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3163/3185] Replayed Erdos404.P13Tight
+info: Erdos404/P13Tight.lean:130:0: 'Erdos404.Thirteen.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3164/3185] Replayed Erdos404.P13Translation
+info: Erdos404/P13Translation.lean:547:0: 'Erdos404.Thirteen.nat_mod_eq_of_add_mod_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/P13Translation.lean:548:0: 'Erdos404.Thirteen.J_tail_per_w_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3165/3185] Replayed Erdos404.P11Fibre
+info: Erdos404/P11Fibre.lean:84:0: 'Erdos404.Eleven.fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3166/3185] Replayed Erdos404.P11Digit
+info: Erdos404/P11Digit.lean:98:0: 'Erdos404.Eleven.split11' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/P11Digit.lean:99:0: 'Erdos404.Eleven.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/P11Digit.lean:100:0: 'Erdos404.Eleven.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3167/3185] Replayed Erdos404.P11Energy
+info: Erdos404/P11Energy.lean:108:0: 'Erdos404.Eleven.parse' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/P11Energy.lean:109:0: 'Erdos404.Eleven.partner_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3168/3185] Replayed Erdos404.P11Mixed
+info: Erdos404/P11Mixed.lean:60:0: 'Erdos404.Eleven.fixed_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/P11Mixed.lean:61:0: 'Erdos404.Eleven.mixed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/P11Mixed.lean:62:0: 'Erdos404.Eleven.long_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3169/3185] Replayed Erdos404.P11Local
+info: Erdos404/P11Local.lean:532:0: 'Erdos404.Eleven.local_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/P11Local.lean:533:0: 'Erdos404.Eleven.local_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3170/3185] Replayed Erdos404.P11Translation
+info: Erdos404/P11Translation.lean:547:0: 'Erdos404.Eleven.nat_mod_eq_of_add_mod_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/P11Translation.lean:548:0: 'Erdos404.Eleven.prefix_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3171/3185] Replayed Erdos404.P11Invert
+info: Erdos404/P11Invert.lean:132:0: 'Erdos404.Eleven.invert' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/P11Invert.lean:133:0: 'Erdos404.Eleven.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3172/3185] Replayed Erdos404.P11Low
+info: Erdos404/P11Low.lean:114:0: 'Erdos404.Eleven.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3173/3185] Replayed Erdos404.P11Cell
+info: Erdos404/P11Cell.lean:137:0: 'Erdos404.Eleven.trivialJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/P11Cell.lean:138:0: 'Erdos404.Eleven.perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/P11Cell.lean:139:0: 'Erdos404.Eleven.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/P11Cell.lean:140:0: 'Erdos404.Eleven.stepJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3174/3185] Replayed Erdos404.P11Tight
+info: Erdos404/P11Tight.lean:130:0: 'Erdos404.Eleven.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3175/3185] Built Erdos404.P7Words (3.1s)
+info: Erdos404/P7Words.lean:47:0: 'Erdos404.Seven.cardA' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/P7Words.lean:48:0: 'Erdos404.Seven.cardB' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/P7Words.lean:49:0: 'Erdos404.Seven.representatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/P7Words.lean:50:0: 'Erdos404.Seven.split7' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3176/3185] Replayed Erdos404.P11Iter
+info: Erdos404/P11Iter.lean:110:0: 'Erdos404.Eleven.addJump' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/P11Iter.lean:111:0: 'Erdos404.Eleven.sameJump' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/P11Iter.lean:112:0: 'Erdos404.Eleven.sameV' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/P11Iter.lean:113:0: 'Erdos404.Eleven.jumpStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/P11Iter.lean:114:0: 'Erdos404.Eleven.iterateJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3177/3185] Built Erdos404.P7Tight (3.9s)
+info: Erdos404/P7Tight.lean:130:0: 'Erdos404.Seven.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3178/3185] Built Erdos404.P7Root (2.4s)
+info: Erdos404/P7Root.lean:80:0: 'Erdos404.Seven.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/P7Root.lean:81:0: 'Erdos404.Seven.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/P7Root.lean:82:0: 'Erdos404.Seven.congrUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/P7Root.lean:83:0: 'Erdos404.Seven.unit_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/P7Root.lean:84:0: 'Erdos404.Seven.isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/P7Root.lean:85:0: 'Erdos404.Seven.root_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/P7Root.lean:86:0: 'Erdos404.Seven.root_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3179/3185] Built Erdos404.P7Digit (2.3s)
+info: Erdos404/P7Digit.lean:84:0: 'Erdos404.Seven.pair7' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/P7Digit.lean:85:0: 'Erdos404.Seven.rowFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/P7Digit.lean:86:0: 'Erdos404.Seven.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3180/3185] Built Erdos404.P7Energy (3.1s)
+info: Erdos404/P7Energy.lean:108:0: 'Erdos404.Seven.parse' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/P7Energy.lean:109:0: 'Erdos404.Seven.partner_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3181/3185] Built Erdos404.P7Collision (4.5s)
+info: Erdos404/P7Collision.lean:198:0: 'Erdos404.Seven.force' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/P7Collision.lean:199:0: 'Erdos404.Seven.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3182/3185] Built Erdos404.P7Fourier (6.5s)
+info: Erdos404/P7Fourier.lean:570:0: 'Erdos404.Seven.charA_eq_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/P7Fourier.lean:571:0: 'Erdos404.Seven.eval_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/P7Fourier.lean:572:0: 'Erdos404.Seven.prefix_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3183/3185] Built Erdos404.P7Step (18s)
+info: Erdos404/P7Step.lean:111:0: 'Erdos404.Seven.energyA_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/P7Step.lean:112:0: 'Erdos404.Seven.baseBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/P7Step.lean:113:0: 'Erdos404.Seven.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/P7Step.lean:114:0: 'Erdos404.Seven.stepJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3184/3185] Built Erdos404.P7Iter (3.8s)
+info: Erdos404/P7Iter.lean:83:0: 'Erdos404.Seven.jumpStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/P7Iter.lean:84:0: 'Erdos404.Seven.iterateJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3185/3185] Built Erdos404.P7Decay (3.2s)
+info: Erdos404/P7Decay.lean:108:0: 'Erdos404.Seven.prime7' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/P7Decay.lean:109:0: 'Erdos404.Seven.overhead' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/P7Decay.lean:110:0: 'Erdos404.Seven.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/P7Decay.lean:111:0: 'Erdos404.Seven.valUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/P7Decay.lean:112:0: 'Erdos404.Seven.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/P7Decay.lean:113:0: 'Erdos404.Seven.decay7' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3185 jobs).
+4702 modules, flagged 0 []
+Erdos404.Seven.split7 :
+  ∃ U g,
+    (∀ (i : Fin 29) (j : Fin 4), Disjoint (U.word i) (g j)) ∧
+      (∀ (i : Fin 4), g i ⊆ Finset.range 7) ∧
+        ∀ (i j : Fin 4),
+          7 ∣ ∑ u ∈ g i, Erdos404.Foundations.risingProd (-7) u - ∑ u ∈ g j, Erdos404.Foundations.risingProd (-7) u →
+            i = j
+Erdos404.Seven.pair7 : ∃ U D, ∀ (i : Fin 29) (j : Fin 4), Disjoint (U.word i) (D.word j)
+Erdos404.Seven.root_unique (S : Finset ℕ) (m : ℕ) : ∃! u, 7 ^ m ∣ Erdos404.Seven.equation S ↑↑u
+Erdos404.Seven.isometry (S : Finset ℕ) (u v : ℤ) (m : ℕ) :
+  7 ^ m ∣ Erdos404.Seven.equation S v - Erdos404.Seven.equation S u ↔ 7 ^ m ∣ v - u
+Erdos404.Seven.unit_mod (u : ℤ) (hu : u ≡ 4 [ZMOD 7]) : ¬7 ∣ Erdos404.Seven.unitFactor u
+Erdos404.Seven.normalize (S : Finset ℕ) (u : ℤ) :
+  1 + Erdos404.Foundations.risingProd (7 * u - 11) 2 +
+      Erdos404.Foundations.risingProd (7 * u - 11) 11 * ∑ i ∈ S, Erdos404.Foundations.risingProd (7 * u) i =
+    7 * Erdos404.Seven.equation S u
+Erdos404.Seven.collision {p Q : ℕ} [Fact (Nat.Prime p)] (U : Erdos404.Seven.Words p Q) {B w j L r : ℕ}
+  (hw : ∀ i ∈ Finset.Icc 1 j, Erdos404.OddPrimeTailEngine.rowJump p w i ≤ B)
+  (hL : Erdos404.OddPrimeTailEngine.rowVal p w j = L) (hr : r + B = L) (hb : 1 ≤ B) :
+  {ab |
+        ↑p ^ L ∣ Polynomial.eval (↑(p * w)) (Erdos404.Seven.diff U j ab.1 ab.2) ∧
+          ↑p ^ r ∣ Polynomial.eval (↑(p * w)) (Polynomial.derivative (Erdos404.Seven.diff U j ab.1 ab.2))}.card ≤
+    Q ^ j * Q ^ (j - (j - B))
+Erdos404.Seven.prefix_step {p q : ℕ} [hp : Fact (Nat.Prime p)] (U : Erdos404.Seven.Words p q) (hq : 0 < q)
+  {k B w j L r m : ℕ} (hwG : ∀ i ∈ Finset.Icc 1 j, Erdos404.OddPrimeTailEngine.rowJump p w i ≤ B)
+  (hVw : Erdos404.OddPrimeTailEngine.rowVal p w j = L) (_hj_le_k : j ≤ k) (hm1 : 1 ≤ m) (hjm_le_k : j + m ≤ k)
+  (hLm_eq : L + m = k) (hb : 1 ≤ B) (hL_ge_rB : r + B = L) (hr_le_k : r ≤ k) (h2kr : k ≤ 2 * (k - r))
+  (hm_le_kr : m ≤ k - r) :
+  1 / ↑p ^ r * ∑ u ∈ Finset.range (p ^ r), Erdos404.Seven.energyA U k (↑(p * w) + ↑(p ^ (k - r)) * ↑u) ≤
+    ↑p ^ L / ↑q ^ (j - B) * Erdos404.Seven.energyA U m ↑(p * (w + j))
+Erdos404.Seven.iterateJ {p : ℕ} [hp : Fact (Nat.Prime p)] (U : Erdos404.Seven.Words p 29) {T b z K H : ℕ}
+  (ht : K ≤ T + 1) (hz : Erdos404.Eleven.Caps p z K b) (hb : 1 ≤ b) (hB : 2 * b + 1 ≤ H) (d : ℕ) {s k : ℕ}
+  (h0 : Erdos404.OddPrimeTailEngine.rowVal p z s + k = K) (hk : k ≤ H * 2 ^ d) (hp' : 1 ≤ k) :
+  ∃ t,
+    s ≤ t ∧
+      Erdos404.OddPrimeTailEngine.rowVal p z t < K ∧
+        K - Erdos404.OddPrimeTailEngine.rowVal p z t ≤ H ∧
+          Erdos404.Seven.meanSum U (Erdos404.Eleven.cell p T b (z % p ^ b)) s k ≤
+            ↑(Erdos404.Eleven.cell p T b (z % p ^ b)).card * ↑p ^ k / 29 ^ (t - s - b * d)
+Erdos404.Seven.partner_bound {p : ℕ} [hp : Fact (Nat.Prime p)] (D : Erdos404.Seven.Dig p) {M k w r : ℕ} (hm : r ≤ M)
+  (hr : ∀ i < r, Erdos404.OddPrimeTailEngine.rowVal p w i < k) :
+  ∑ t ∈ Erdos404.MixedTail.shell p k, ‖Erdos404.Seven.partner D M k w t‖ ^ 2 ≤ ↑p ^ k / 4 ^ r
+Erdos404.Seven.decay7 (U : Erdos404.Seven.Words 7 29) (D : Erdos404.Seven.Dig 7) {T M k z n : ℕ} (ht : k ≤ T + 1)
+  (hm : k ≤ M) (hn : 17 ≤ n) (lo : 2 ^ (n - 1) < k) (hi : k ≤ 2 ^ n) (hz : Erdos404.Eleven.Caps 7 z k (2 * n + 5)) :
+  have E := Erdos404.Eleven.cell 7 T (2 * n + 5) (z % 7 ^ (2 * n + 5));
+  ∑ w ∈ E, Erdos404.Seven.mixed U D M k w ≤ ↑E.card * (99 / 100) ^ k
+def Erdos404.Seven.mixed : Erdos404.Seven.Words 7 29 → Erdos404.Seven.Dig 7 → ℕ → ℕ → ℕ → ℝ :=
+fun U D M k w =>
+  ∑ t ∈ Erdos404.MixedTail.shell 7 k, ‖Erdos404.Seven.charA U k (↑(7 * w)) t‖ * ‖Erdos404.Seven.partner D M k w t‖
+def Erdos404.Seven.equation : Finset ℕ → ℤ → ℤ :=
+fun S u => 13 - 19 * u + 7 * (u ^ 2 + Erdos404.Seven.unitFactor u * ∑ i ∈ S, Erdos404.Foundations.risingProd (7 * u) i)
+def Erdos404.Eleven.Caps : ℕ → ℕ → ℕ → ℕ → Prop :=
+fun p z K b => ∀ i ∈ Finset.Icc 1 K, Erdos404.OddPrimeTailEngine.rowJump p z i ≤ b

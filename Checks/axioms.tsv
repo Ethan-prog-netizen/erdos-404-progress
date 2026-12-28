@@ -1,0 +1,386 @@
+declaration	axioms
+Erdos404.Asymmetric.long	propext, Classical.choice, Quot.sound
+Erdos404.Asymmetric.short	propext, Classical.choice, Quot.sound
+Erdos404.Asymmetric.split17	propext, Classical.choice, Quot.sound
+Erdos404.Asymmetric.split19	propext, Classical.choice, Quot.sound
+Erdos404.Asymmetric.weighted	propext, Classical.choice, Quot.sound
+Erdos404.Band.all_blocks	propext, Classical.choice, Quot.sound
+Erdos404.Band.cancel	propext, Classical.choice, Quot.sound
+Erdos404.Band.table17	propext
+Erdos404.Band.table19	propext
+Erdos404.BlockCover.checked	propext, Classical.choice, Quot.sound
+Erdos404.BlockCover.recover	propext, Classical.choice, Quot.sound
+Erdos404.BlockEnergy.excess	propext, Classical.choice, Quot.sound
+Erdos404.BlockEnergy.fibre	propext, Classical.choice, Quot.sound
+Erdos404.BlockEnergy.step	propext, Classical.choice, Quot.sound
+Erdos404.BlockEnergy.total	propext, Classical.choice, Quot.sound
+Erdos404.ConcreteSurvival.integer_density	propext, Classical.choice, Quot.sound
+Erdos404.ConcreteSurvival.levels	propext, Classical.choice, Quot.sound
+Erdos404.ConcreteSurvival.positive	propext, Classical.choice, Quot.sound
+Erdos404.ConcreteSurvival.setup	propext, Classical.choice, Quot.sound
+Erdos404.DenseEnergy.excess	propext, Classical.choice, Quot.sound
+Erdos404.DenseEnergy.fibre	propext, Classical.choice, Quot.sound
+Erdos404.DenseEnergy.from_support	propext, Classical.choice, Quot.sound
+Erdos404.DenseEnergy.step	propext, Classical.choice, Quot.sound
+Erdos404.DenseEnergy.total	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.addJump	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.average	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.avoid_closed	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.back	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.bad_size	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.base_size	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.base_upper	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.binary	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.cancel	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.classSum	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.closed	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.count	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.cover	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.cover11	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.crossing	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.decay11	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.distinct	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.early	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.enough	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.escape	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.factor	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.fibre	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.first0	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.first1	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.first11	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.first2	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.firstJ	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.fixed_class	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.formula	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.glue	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.inside	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.integer11	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.invert	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.iterateJ	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.jump11	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.jumpStep	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.lateJ	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.later	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.level11	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.level_budget	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.local_deriv	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.local_prob	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.longCell	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.long_margin	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.lower11	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.lower_all	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.mixedJ	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.mixed_bound	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.nat_mod_eq_of_add_mod_eq	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.nested	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.nonneg	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.outer_eq	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.overhead11	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.parse	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.partner_bound	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.passed	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.periods	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.perm	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.positive11	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.prefix_step	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.price_pos	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.price_sum	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.prime11	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.push	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.ratio	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.realize	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.runJ	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.sameJump	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.sameV	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.shift	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.shortCell	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.simultaneous	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.split11	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.stepJ	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.tight	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.trivialJ	propext, Classical.choice, Quot.sound
+Erdos404.Eleven.valUpper	propext, Classical.choice, Quot.sound
+Erdos404.ExplicitTail.density	propext, Classical.choice, Quot.sound
+Erdos404.ExplicitTail.tail	propext, Classical.choice, Quot.sound
+Erdos404.ExplicitWords.pair	propext, Classical.choice, Quot.sound
+Erdos404.ExplicitWords.pair101	propext, Classical.choice, Quot.sound
+Erdos404.ExplicitWords.pair103	propext, Classical.choice, Quot.sound
+Erdos404.ExplicitWords.pair107	propext, Classical.choice, Quot.sound
+Erdos404.ExplicitWords.pair109	propext, Classical.choice, Quot.sound
+Erdos404.ExplicitWords.pair113	propext, Classical.choice, Quot.sound
+Erdos404.ExplicitWords.pair127	propext, Classical.choice, Quot.sound
+Erdos404.ExplicitWords.pair29	propext, Classical.choice, Quot.sound
+Erdos404.ExplicitWords.pair31	propext, Classical.choice, Quot.sound
+Erdos404.ExplicitWords.pair37	propext, Classical.choice, Quot.sound
+Erdos404.ExplicitWords.pair41	propext, Classical.choice, Quot.sound
+Erdos404.ExplicitWords.pair43	propext, Classical.choice, Quot.sound
+Erdos404.ExplicitWords.pair47	propext, Classical.choice, Quot.sound
+Erdos404.ExplicitWords.pair53	propext, Classical.choice, Quot.sound
+Erdos404.ExplicitWords.pair59	propext, Classical.choice, Quot.sound
+Erdos404.ExplicitWords.pair61	propext, Classical.choice, Quot.sound
+Erdos404.ExplicitWords.pair67	propext, Classical.choice, Quot.sound
+Erdos404.ExplicitWords.pair71	propext, Classical.choice, Quot.sound
+Erdos404.ExplicitWords.pair73	propext, Classical.choice, Quot.sound
+Erdos404.ExplicitWords.pair79	propext, Classical.choice, Quot.sound
+Erdos404.ExplicitWords.pair83	propext, Classical.choice, Quot.sound
+Erdos404.ExplicitWords.pair89	propext, Classical.choice, Quot.sound
+Erdos404.ExplicitWords.pair97	propext, Classical.choice, Quot.sound
+Erdos404.ExplicitWords.segment	propext, Classical.choice, Quot.sound
+Erdos404.Fibre19.choose	propext, Classical.choice, Quot.sound
+Erdos404.Fibre19.endpoints	propext, Classical.choice, Quot.sound
+Erdos404.Fibre19.energy	propext, Classical.choice, Quot.sound
+Erdos404.Fibre19.lift	propext, Quot.sound
+Erdos404.Fibre19.lossless	propext, Classical.choice, Quot.sound
+Erdos404.Fibre19.uniform	propext, Classical.choice, Quot.sound
+Erdos404.FirstGaps.classify17	propext, Classical.choice, Quot.sound
+Erdos404.FirstGaps.classify19	propext, Classical.choice, Quot.sound
+Erdos404.FiveRows.check17_1	propext
+Erdos404.FiveRows.check17_10	propext
+Erdos404.FiveRows.check17_11	propext
+Erdos404.FiveRows.check17_12	propext
+Erdos404.FiveRows.check17_13	propext
+Erdos404.FiveRows.check17_14	propext
+Erdos404.FiveRows.check17_15	propext
+Erdos404.FiveRows.check17_16	propext
+Erdos404.FiveRows.check17_17	propext
+Erdos404.FiveRows.check17_2	propext
+Erdos404.FiveRows.check17_3	propext
+Erdos404.FiveRows.check17_4	propext
+Erdos404.FiveRows.check17_5	propext
+Erdos404.FiveRows.check17_6	propext
+Erdos404.FiveRows.check17_7	propext
+Erdos404.FiveRows.check17_8	propext
+Erdos404.FiveRows.check17_9	propext
+Erdos404.FiveRows.check19_1	propext
+Erdos404.FiveRows.check19_10	propext
+Erdos404.FiveRows.check19_11	propext
+Erdos404.FiveRows.check19_12	propext
+Erdos404.FiveRows.check19_13	propext
+Erdos404.FiveRows.check19_14	propext
+Erdos404.FiveRows.check19_15	propext
+Erdos404.FiveRows.check19_16	propext
+Erdos404.FiveRows.check19_17	propext
+Erdos404.FiveRows.check19_18	propext
+Erdos404.FiveRows.check19_19	propext
+Erdos404.FiveRows.check19_2	propext
+Erdos404.FiveRows.check19_3	propext
+Erdos404.FiveRows.check19_4	propext
+Erdos404.FiveRows.check19_5	propext
+Erdos404.FiveRows.check19_6	propext
+Erdos404.FiveRows.check19_7	propext
+Erdos404.FiveRows.check19_8	propext
+Erdos404.FiveRows.check19_9	propext
+Erdos404.FiveRows.lift17	propext, Classical.choice, Quot.sound
+Erdos404.FiveRows.lift19	propext, Classical.choice, Quot.sound
+Erdos404.FiveRows.start17	propext, Classical.choice, Quot.sound
+Erdos404.FiveRows.start19	propext, Classical.choice, Quot.sound
+Erdos404.FractalDimensionPrimeTwo.erdos404_p2_complete_fractal_dichotomy	propext, Classical.choice, Quot.sound
+Erdos404.HankelShortProducts.short_rising_prod_decay	propext, Classical.choice, Quot.sound
+Erdos404.MixedTail.mixed	propext, Classical.choice, Quot.sound
+Erdos404.MixedTail.prefix17	propext, Classical.choice, Quot.sound
+Erdos404.MixedTail.prefix19	propext, Classical.choice, Quot.sound
+Erdos404.NarrowTail.density	propext, Classical.choice, Quot.sound
+Erdos404.NarrowTail.tail	propext, Classical.choice, Quot.sound
+Erdos404.OddPrimePositiveMeasure.KpMod_density_lower_bound_explicit	propext, Classical.choice, Quot.sound
+Erdos404.PowerSavingPrimeTwo.erdos404_p2_power_saving_integer_density	propext, Classical.choice, Quot.sound
+Erdos404.Seven.aggregate	propext, Classical.choice, Quot.sound
+Erdos404.Seven.bad_card	propext, Classical.choice, Quot.sound
+Erdos404.Seven.bad_mass	propext, Classical.choice, Quot.sound
+Erdos404.Seven.baseBound	propext, Classical.choice, Quot.sound
+Erdos404.Seven.before_jump	propext, Classical.choice, Quot.sound
+Erdos404.Seven.cardA	propext, Classical.choice, Quot.sound
+Erdos404.Seven.cardB	propext, Classical.choice, Quot.sound
+Erdos404.Seven.charA_eq_prod	propext, Classical.choice, Quot.sound
+Erdos404.Seven.collision	propext, Classical.choice, Quot.sound
+Erdos404.Seven.combine	propext, Classical.choice, Quot.sound
+Erdos404.Seven.congrUnit	propext, Classical.choice, Quot.sound
+Erdos404.Seven.cover7	propext, Classical.choice, Quot.sound
+Erdos404.Seven.decay7	propext, Classical.choice, Quot.sound
+Erdos404.Seven.density_bound	propext, Classical.choice, Quot.sound
+Erdos404.Seven.distinct	propext, Classical.choice, Quot.sound
+Erdos404.Seven.drawPoly	propext, Classical.choice, Quot.sound
+Erdos404.Seven.energyA_congr	propext, Classical.choice, Quot.sound
+Erdos404.Seven.eval_diff	propext, Classical.choice, Quot.sound
+Erdos404.Seven.factor	propext, Classical.choice, Quot.sound
+Erdos404.Seven.force	propext, Classical.choice, Quot.sound
+Erdos404.Seven.ft_bound	propext, Classical.choice, Quot.sound
+Erdos404.Seven.geometric	propext, Classical.choice, Quot.sound
+Erdos404.Seven.integer7	propext, Classical.choice, Quot.sound
+Erdos404.Seven.integer_of_retention	propext, Classical.choice, Quot.sound
+Erdos404.Seven.inverse_squares	propext, Classical.choice, Quot.sound
+Erdos404.Seven.inversion	propext, Classical.choice, Quot.sound
+Erdos404.Seven.isometry	propext, Classical.choice, Quot.sound
+Erdos404.Seven.iterateJ	propext, Classical.choice, Quot.sound
+Erdos404.Seven.jumpStep	propext, Classical.choice, Quot.sound
+Erdos404.Seven.level7	propext, Classical.choice, Quot.sound
+Erdos404.Seven.level_of_retention	propext, Classical.choice, Quot.sound
+Erdos404.Seven.long_sum	propext, Classical.choice, Quot.sound
+Erdos404.Seven.margin	propext, Classical.choice, Quot.sound
+Erdos404.Seven.mixed_bound	propext, Classical.choice, Quot.sound
+Erdos404.Seven.mixed_pos	propext, Classical.choice, Quot.sound
+Erdos404.Seven.normalize	propext, Classical.choice, Quot.sound
+Erdos404.Seven.overhead	propext, Classical.choice, Quot.sound
+Erdos404.Seven.pair7	propext, Classical.choice, Quot.sound
+Erdos404.Seven.parse	propext, Classical.choice, Quot.sound
+Erdos404.Seven.partner_bound	propext, Classical.choice, Quot.sound
+Erdos404.Seven.positive7	propext, Classical.choice, Quot.sound
+Erdos404.Seven.prefix_step	propext, Classical.choice, Quot.sound
+Erdos404.Seven.prime7	propext, Classical.choice, Quot.sound
+Erdos404.Seven.realizeDraw	propext, Classical.choice, Quot.sound
+Erdos404.Seven.representatives	propext, Classical.choice, Quot.sound
+Erdos404.Seven.retention7	propext, Classical.choice, Quot.sound
+Erdos404.Seven.root_digit	propext, Classical.choice, Quot.sound
+Erdos404.Seven.root_unique	propext, Classical.choice, Quot.sound
+Erdos404.Seven.rowFactor	propext, Classical.choice, Quot.sound
+Erdos404.Seven.scale_bound	propext, Classical.choice, Quot.sound
+Erdos404.Seven.sharper	propext, Classical.choice, Quot.sound
+Erdos404.Seven.shells7	propext, Classical.choice, Quot.sound
+Erdos404.Seven.shift	propext, Classical.choice, Quot.sound
+Erdos404.Seven.shiftChar	propext, Classical.choice, Quot.sound
+Erdos404.Seven.shiftFT	propext, Classical.choice, Quot.sound
+Erdos404.Seven.short_sum	propext, Classical.choice, Quot.sound
+Erdos404.Seven.split7	propext, Classical.choice, Quot.sound
+Erdos404.Seven.stepJ	propext, Classical.choice, Quot.sound
+Erdos404.Seven.sum_loss	propext, Classical.choice, Quot.sound
+Erdos404.Seven.support7	propext, Classical.choice, Quot.sound
+Erdos404.Seven.support_of_mass	propext, Classical.choice, Quot.sound
+Erdos404.Seven.tight	propext, Classical.choice, Quot.sound
+Erdos404.Seven.total_rho	propext, Classical.choice, Quot.sound
+Erdos404.Seven.transfer	propext, Classical.choice, Quot.sound
+Erdos404.Seven.unique_target	propext, Classical.choice, Quot.sound
+Erdos404.Seven.unique_w	propext, Classical.choice, Quot.sound
+Erdos404.Seven.unit_mod	propext, Classical.choice, Quot.sound
+Erdos404.Seven.valUpper	propext, Classical.choice, Quot.sound
+Erdos404.Six19.classify	propext, Classical.choice, Quot.sound
+Erdos404.Six19.higher	propext, Classical.choice, Quot.sound
+Erdos404.SparsePartner.bound	propext, Classical.choice, Quot.sound
+Erdos404.SparsePartner.constants	propext, Classical.choice, Quot.sound
+Erdos404.SparsePartner.decay	propext, Classical.choice, Quot.sound
+Erdos404.SparsePartner.energy	propext, Classical.choice, Quot.sound
+Erdos404.SuperpolyFixedStart.erdos404_fixed_start_beats_every_power	propext, Classical.choice, Quot.sound
+Erdos404.SupportBarrier.capacity	propext, Classical.choice, Quot.sound
+Erdos404.SupportBarrier.no_pair	propext, Classical.choice, Quot.sound
+Erdos404.SupportBarrier.no_pair17	propext, Classical.choice, Quot.sound
+Erdos404.Survival23.integer_density	propext, Classical.choice, Quot.sound
+Erdos404.Survival23.levels	propext, Classical.choice, Quot.sound
+Erdos404.Survival23.positive	propext, Classical.choice, Quot.sound
+Erdos404.Survival23.setup	propext, Classical.choice, Quot.sound
+Erdos404.Survive.average	propext, Classical.choice, Quot.sound
+Erdos404.Survive.avoid_closed	propext, Classical.choice, Quot.sound
+Erdos404.Survive.bad_size	propext, Classical.choice, Quot.sound
+Erdos404.Survive.base_size	propext, Classical.choice, Quot.sound
+Erdos404.Survive.binary	propext, Classical.choice, Quot.sound
+Erdos404.Survive.closed	propext, Classical.choice, Quot.sound
+Erdos404.Survive.congr_cost	propext, Classical.choice, Quot.sound
+Erdos404.Survive.count	propext, Classical.choice, Quot.sound
+Erdos404.Survive.cover	propext, Classical.choice, Quot.sound
+Erdos404.Survive.cover17	propext, Classical.choice, Quot.sound
+Erdos404.Survive.cover19	propext, Classical.choice, Quot.sound
+Erdos404.Survive.distinct	propext, Classical.choice, Quot.sound
+Erdos404.Survive.early	propext, Classical.choice, Quot.sound
+Erdos404.Survive.enough	propext, Classical.choice, Quot.sound
+Erdos404.Survive.escape	propext, Classical.choice, Quot.sound
+Erdos404.Survive.factor	propext, Classical.choice, Quot.sound
+Erdos404.Survive.geometric	propext, Classical.choice, Quot.sound
+Erdos404.Survive.glue	propext, Classical.choice, Quot.sound
+Erdos404.Survive.inside	propext, Classical.choice, Quot.sound
+Erdos404.Survive.integer17	propext, Classical.choice, Quot.sound
+Erdos404.Survive.integer19	propext, Classical.choice, Quot.sound
+Erdos404.Survive.invert	propext, Classical.choice, Quot.sound
+Erdos404.Survive.later	propext, Classical.choice, Quot.sound
+Erdos404.Survive.level17	propext, Classical.choice, Quot.sound
+Erdos404.Survive.level19	propext, Classical.choice, Quot.sound
+Erdos404.Survive.level_budget	propext, Classical.choice, Quot.sound
+Erdos404.Survive.lower_all	propext, Classical.choice, Quot.sound
+Erdos404.Survive.nested	propext, Classical.choice, Quot.sound
+Erdos404.Survive.nonneg	propext, Classical.choice, Quot.sound
+Erdos404.Survive.outer_eq	propext, Classical.choice, Quot.sound
+Erdos404.Survive.parse	propext, Classical.choice, Quot.sound
+Erdos404.Survive.partner_bound	propext, Classical.choice, Quot.sound
+Erdos404.Survive.passed	propext, Classical.choice, Quot.sound
+Erdos404.Survive.positive17	propext, Classical.choice, Quot.sound
+Erdos404.Survive.positive19	propext, Classical.choice, Quot.sound
+Erdos404.Survive.push	propext, Classical.choice, Quot.sound
+Erdos404.Survive.ratio	propext, Classical.choice, Quot.sound
+Erdos404.Survive.realize	propext, Classical.choice, Quot.sound
+Erdos404.Survive.sample	propext, Classical.choice, Quot.sound
+Erdos404.Survive.simultaneous	propext, Classical.choice, Quot.sound
+Erdos404.Survive.small_zero	propext, Classical.choice, Quot.sound
+Erdos404.Survive.tight	propext, Classical.choice, Quot.sound
+Erdos404.SwappedWords.pair23	propext, Classical.choice, Quot.sound
+Erdos404.Thirteen.J_tail_per_w_bound	propext, Classical.choice, Quot.sound
+Erdos404.Thirteen.average	propext, Classical.choice, Quot.sound
+Erdos404.Thirteen.avoid_closed	propext, Classical.choice, Quot.sound
+Erdos404.Thirteen.bad_size	propext, Classical.choice, Quot.sound
+Erdos404.Thirteen.base_size	propext, Classical.choice, Quot.sound
+Erdos404.Thirteen.before	propext, Classical.choice, Quot.sound
+Erdos404.Thirteen.binary	propext, Classical.choice, Quot.sound
+Erdos404.Thirteen.closed	propext, Classical.choice, Quot.sound
+Erdos404.Thirteen.congr_cost	propext, Classical.choice, Quot.sound
+Erdos404.Thirteen.count	propext, Classical.choice, Quot.sound
+Erdos404.Thirteen.cover	propext, Classical.choice, Quot.sound
+Erdos404.Thirteen.cover13	propext, Classical.choice, Quot.sound
+Erdos404.Thirteen.distinct	propext, Classical.choice, Quot.sound
+Erdos404.Thirteen.early	propext, Classical.choice, Quot.sound
+Erdos404.Thirteen.enough	propext, Classical.choice, Quot.sound
+Erdos404.Thirteen.escape	propext, Classical.choice, Quot.sound
+Erdos404.Thirteen.factor	propext, Classical.choice, Quot.sound
+Erdos404.Thirteen.first13	propext, Classical.choice, Quot.sound
+Erdos404.Thirteen.geometric	propext, Classical.choice, Quot.sound
+Erdos404.Thirteen.glue	propext, Classical.choice, Quot.sound
+Erdos404.Thirteen.improved	propext, Classical.choice, Quot.sound
+Erdos404.Thirteen.inside	propext, Classical.choice, Quot.sound
+Erdos404.Thirteen.integer13	propext, Classical.choice, Quot.sound
+Erdos404.Thirteen.invert	propext, Classical.choice, Quot.sound
+Erdos404.Thirteen.later	propext, Classical.choice, Quot.sound
+Erdos404.Thirteen.level13	propext, Classical.choice, Quot.sound
+Erdos404.Thirteen.level_budget	propext, Classical.choice, Quot.sound
+Erdos404.Thirteen.long	propext, Classical.choice, Quot.sound
+Erdos404.Thirteen.lower13	propext, Classical.choice, Quot.sound
+Erdos404.Thirteen.lower_all	propext, Classical.choice, Quot.sound
+Erdos404.Thirteen.mixed	propext, Classical.choice, Quot.sound
+Erdos404.Thirteen.nat_mod_eq_of_add_mod_eq	propext, Classical.choice, Quot.sound
+Erdos404.Thirteen.nested	propext, Classical.choice, Quot.sound
+Erdos404.Thirteen.nonneg	propext, Classical.choice, Quot.sound
+Erdos404.Thirteen.outer_eq	propext, Classical.choice, Quot.sound
+Erdos404.Thirteen.parse	propext, Classical.choice, Quot.sound
+Erdos404.Thirteen.partner_bound	propext, Classical.choice, Quot.sound
+Erdos404.Thirteen.passed	propext, Classical.choice, Quot.sound
+Erdos404.Thirteen.positive13	propext, Classical.choice, Quot.sound
+Erdos404.Thirteen.push	propext, Classical.choice, Quot.sound
+Erdos404.Thirteen.ratio	propext, Classical.choice, Quot.sound
+Erdos404.Thirteen.realize	propext, Classical.choice, Quot.sound
+Erdos404.Thirteen.sample	propext, Classical.choice, Quot.sound
+Erdos404.Thirteen.short	propext, Classical.choice, Quot.sound
+Erdos404.Thirteen.simultaneous	propext, Classical.choice, Quot.sound
+Erdos404.Thirteen.small_zero	propext, Classical.choice, Quot.sound
+Erdos404.Thirteen.split13	propext, Classical.choice, Quot.sound
+Erdos404.Thirteen.tight	propext, Classical.choice, Quot.sound
+Erdos404.Thirteen.weighted	propext, Classical.choice, Quot.sound
+Erdos404.TripleTest.group0	propext
+Erdos404.TripleTest.group1	propext
+Erdos404.TripleTest.group10	propext
+Erdos404.TripleTest.group11	propext
+Erdos404.TripleTest.group12	propext
+Erdos404.TripleTest.group13	propext
+Erdos404.TripleTest.group14	propext
+Erdos404.TripleTest.group15	propext
+Erdos404.TripleTest.group16	propext
+Erdos404.TripleTest.group17	propext
+Erdos404.TripleTest.group18	propext
+Erdos404.TripleTest.group2	propext
+Erdos404.TripleTest.group3	propext
+Erdos404.TripleTest.group4	propext
+Erdos404.TripleTest.group5	propext
+Erdos404.TripleTest.group6	propext
+Erdos404.TripleTest.group7	propext
+Erdos404.TripleTest.group8	propext
+Erdos404.TripleTest.group9	propext
+Erdos404.Weighted19.all_triples	propext, Classical.choice, Quot.sound
+Erdos404.Weighted19.chooseBlock	propext, Classical.choice, Quot.sound
+Erdos404.Weighted19.double	propext, Classical.choice, Quot.sound
+Erdos404.Weighted19.no_loss	propext, Classical.choice, Quot.sound
+Erdos404.Weighted19.recursive	propext, Classical.choice, Quot.sound
+Erdos404.Weighted19.select	propext, Classical.choice, Quot.sound
+Erdos404.Weighted19.single	propext, Classical.choice, Quot.sound
+Erdos404.Weighted19.triple	propext, Classical.choice, Quot.sound

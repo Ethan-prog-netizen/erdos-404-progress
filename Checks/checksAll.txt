@@ -1,0 +1,22 @@
+--- verify_final7.py
+A,B sizes 29,4. Largest proper coverage 47. Largest split product 116.
+116 one-row permutations modulo 343 checked.
+Jump bounds through 10000, overhead for n=16..1024, exact geometric and exponential constants checked.
+--- verify_full11.py
+seeds [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 23, 24, 25, 26, 27, 28] prefixes [2, 5, 6, 7, 8, 9, 10, 11] active seed-level pairs 87
+Lower bound rounded down to 12 decimal places 0.084483521239
+All comparisons passed with exact rational arithmetic.
+--- verify13.py
+p=13: prefixes [2, 5, 6, 7, 8, 9, 10, 11, 12, 13] seeds 48 minimum exponent margin 4/3 lower bound rounded down 0.137947275934
+p=11: best dense coverage with full partner (62, 11, (2, 7, 8, 10))
+best dense coverage overall (87, 6, (5, 7, 9, 10))
+p=11: partner size 3 best pair and positions (112, 6, (3, 9, 10))
+p=11: partner size 2 best pair and positions (121, 3, (9, 10))
+--- verify_asym.py
+17 prefixes 13 allowed 38 margin 5249/1360 lower bound rounded down 0.090288792241
+19 prefixes 15 allowed 107 margin 22243/1520 lower bound rounded down 0.216561783256
+--- verify19.py
+ulog 722 residual low fibres 0 failures 0
+slog 722 residual low fibres 5904206 failures 0
+sixlog, seed and exponent OK
+All five checks passed.

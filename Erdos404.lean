@@ -54,3 +54,15 @@ import Erdos404.SharpSuperpolyRegime
 import Erdos404.PolynomialShadowObstructions
 import Erdos404.OddPrimeSpectralGaps
 import Erdos404.Question2Synthesis
+
+-- Part XXII: Small-prime Q2 positive measure (p = 7, 11, 13, 17, 19, 23..127)
+import Erdos404.ConcreteSurvival
+import Erdos404.Survival23
+import Erdos404.GainAtlas
+import Erdos404.JumpEnergy19
+import Erdos404.Uniform19
+import Erdos404.Fibre19
+import Erdos404.CylinderCover
+import Erdos404.P13Cover
+import Erdos404.P11Cover
+import Erdos404.P7Survival

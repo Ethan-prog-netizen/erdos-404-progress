@@ -1,0 +1,73 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+ℹ [3147/3178] Replayed Erdos404.HankelShortProducts
+info: Erdos404/HankelShortProducts.lean:1923:0: 'Erdos404.HankelShortProducts.short_rising_prod_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3152/3178] Replayed Erdos404.BlockEnergy
+info: Erdos404/BlockEnergy.lean:122:0: 'Erdos404.BlockEnergy.fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/BlockEnergy.lean:123:0: 'Erdos404.BlockEnergy.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/BlockEnergy.lean:124:0: 'Erdos404.BlockEnergy.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/BlockEnergy.lean:125:0: 'Erdos404.BlockEnergy.excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3153/3178] Replayed Erdos404.BlockCover
+info: Erdos404/BlockCover.lean:63:0: 'Erdos404.BlockCover.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/BlockCover.lean:64:0: 'Erdos404.BlockCover.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3155/3178] Replayed Erdos404.Band
+info: Erdos404/Band.lean:48:0: 'Erdos404.Band.table17' depends on axioms: [propext]
+info: Erdos404/Band.lean:49:0: 'Erdos404.Band.table19' depends on axioms: [propext]
+info: Erdos404/Band.lean:50:0: 'Erdos404.Band.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/Band.lean:77:0: 'Erdos404.Band.all_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3156/3178] Replayed Erdos404.Weighted19
+info: Erdos404/Weighted19.lean:98:0: 'Erdos404.Weighted19.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/Weighted19.lean:99:0: 'Erdos404.Weighted19.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/Weighted19.lean:100:0: 'Erdos404.Weighted19.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/Weighted19.lean:101:0: 'Erdos404.Weighted19.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3157/3178] Replayed Erdos404.TripleSet0
+info: Erdos404/TripleSet0.lean:45:0: 'Erdos404.TripleTest.group0' depends on axioms: [propext]
+ℹ [3158/3178] Replayed Erdos404.TripleSet1
+info: Erdos404/TripleSet1.lean:45:0: 'Erdos404.TripleTest.group1' depends on axioms: [propext]
+ℹ [3159/3178] Replayed Erdos404.TripleSet2
+info: Erdos404/TripleSet2.lean:45:0: 'Erdos404.TripleTest.group2' depends on axioms: [propext]
+ℹ [3160/3178] Replayed Erdos404.TripleSet3
+info: Erdos404/TripleSet3.lean:45:0: 'Erdos404.TripleTest.group3' depends on axioms: [propext]
+ℹ [3161/3178] Replayed Erdos404.TripleSet4
+info: Erdos404/TripleSet4.lean:45:0: 'Erdos404.TripleTest.group4' depends on axioms: [propext]
+ℹ [3162/3178] Replayed Erdos404.TripleSet5
+info: Erdos404/TripleSet5.lean:45:0: 'Erdos404.TripleTest.group5' depends on axioms: [propext]
+ℹ [3163/3178] Replayed Erdos404.TripleSet6
+info: Erdos404/TripleSet6.lean:45:0: 'Erdos404.TripleTest.group6' depends on axioms: [propext]
+ℹ [3164/3178] Replayed Erdos404.TripleSet7
+info: Erdos404/TripleSet7.lean:45:0: 'Erdos404.TripleTest.group7' depends on axioms: [propext]
+ℹ [3165/3178] Replayed Erdos404.TripleSet8
+info: Erdos404/TripleSet8.lean:45:0: 'Erdos404.TripleTest.group8' depends on axioms: [propext]
+ℹ [3166/3178] Replayed Erdos404.TripleSet9
+info: Erdos404/TripleSet9.lean:45:0: 'Erdos404.TripleTest.group9' depends on axioms: [propext]
+ℹ [3167/3178] Replayed Erdos404.TripleSet10
+info: Erdos404/TripleSet10.lean:45:0: 'Erdos404.TripleTest.group10' depends on axioms: [propext]
+ℹ [3168/3178] Replayed Erdos404.TripleSet11
+info: Erdos404/TripleSet11.lean:45:0: 'Erdos404.TripleTest.group11' depends on axioms: [propext]
+ℹ [3169/3178] Replayed Erdos404.TripleSet12
+info: Erdos404/TripleSet12.lean:45:0: 'Erdos404.TripleTest.group12' depends on axioms: [propext]
+ℹ [3170/3178] Replayed Erdos404.TripleSet13
+info: Erdos404/TripleSet13.lean:45:0: 'Erdos404.TripleTest.group13' depends on axioms: [propext]
+ℹ [3171/3178] Replayed Erdos404.TripleSet14
+info: Erdos404/TripleSet14.lean:45:0: 'Erdos404.TripleTest.group14' depends on axioms: [propext]
+ℹ [3172/3178] Replayed Erdos404.TripleSet15
+info: Erdos404/TripleSet15.lean:45:0: 'Erdos404.TripleTest.group15' depends on axioms: [propext]
+ℹ [3173/3178] Replayed Erdos404.TripleSet16
+info: Erdos404/TripleSet16.lean:45:0: 'Erdos404.TripleTest.group16' depends on axioms: [propext]
+ℹ [3174/3178] Replayed Erdos404.TripleSet17
+info: Erdos404/TripleSet17.lean:45:0: 'Erdos404.TripleTest.group17' depends on axioms: [propext]
+ℹ [3175/3178] Replayed Erdos404.TripleSet18
+info: Erdos404/TripleSet18.lean:45:0: 'Erdos404.TripleTest.group18' depends on axioms: [propext]
+ℹ [3176/3178] Replayed Erdos404.DenseEnergy
+info: Erdos404/DenseEnergy.lean:121:0: 'Erdos404.DenseEnergy.fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/DenseEnergy.lean:122:0: 'Erdos404.DenseEnergy.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/DenseEnergy.lean:123:0: 'Erdos404.DenseEnergy.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/DenseEnergy.lean:124:0: 'Erdos404.DenseEnergy.excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/DenseEnergy.lean:150:0: 'Erdos404.DenseEnergy.from_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3177/3178] Built Erdos404.Recursive19 (7.7s)
+info: Erdos404/Recursive19.lean:129:0: 'Erdos404.Weighted19.all_triples' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/Recursive19.lean:130:0: 'Erdos404.Weighted19.chooseBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/Recursive19.lean:131:0: 'Erdos404.Weighted19.recursive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos404/Recursive19.lean:132:0: 'Erdos404.Weighted19.no_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3178/3178] Built Erdos404.JumpEnergy19 (4.8s)
+Build completed successfully (3178 jobs).
+4695 modules, flagged 0 []
