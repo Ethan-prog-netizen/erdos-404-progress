@@ -1,0 +1,7 @@
+normalized conductor 369499/1000000 minimum slope margin 56774224811/500000000000
+normalized conductor 630501/1000000 minimum slope margin 669293/100000000000
+long-tail margin 1169781/500000000 short-tail margin 1/1000
+prefix witness exponent at least 6892006431/50000000000
+suffix witness exponent at least 6891984569/50000000000
+total witness exponent at least 13783991/50000000
+linearization slack 1/500000

@@ -1,0 +1,3 @@
+Third alignment and four independent boundary checks passed.
+Block size lower bound 5746643023072729810225899779045332112385938294857697215341361631481298944
+Interval, collision and polynomial scale margins passed.

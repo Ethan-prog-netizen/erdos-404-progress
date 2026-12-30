@@ -1,0 +1,11 @@
+prime 3 conservative slope margin 3041/1000000 linearization margin 1/500 witness exponent 22253/100000
+prime 5 conservative slope margin 52/15625 linearization margin 1/500 witness exponent 2911/3125
+finite lattice and convolution checks 3 passed
+finite lattice and convolution checks 9 passed
+finite lattice and convolution checks 27 passed
+finite lattice and convolution checks 81 passed
+finite lattice and convolution checks 243 passed
+finite lattice and convolution checks 5 passed
+finite lattice and convolution checks 25 passed
+finite lattice and convolution checks 125 passed
+finite lattice and convolution checks 625 passed

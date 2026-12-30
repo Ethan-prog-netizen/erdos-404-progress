@@ -1,0 +1,4 @@
+597 0.46673357552672545 0.32358049769869135
+Arithmetic mean certificate 10604463534505142/729 collision savings 808667/2500000 404561/1250000
+Energy threshold, induction and transfer margins passed
+Linear range check passed

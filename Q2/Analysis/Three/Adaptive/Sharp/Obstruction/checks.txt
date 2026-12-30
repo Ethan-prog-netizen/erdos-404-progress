@@ -1,0 +1,6 @@
+243 environments, minimum cost in cents 99224 maximum excess in cents 80683
+81 positions lower bound 38.4572399391124 > 38
+81 positions lower bound 37.62987702425234 > 37
+27 positions lower bound 15.613135383994534 > 15
+54 positions, j <= 2 lower bound 5.430971069673946 > 5
+Geometric mean strictly above 27.6

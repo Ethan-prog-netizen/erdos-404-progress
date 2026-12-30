@@ -1,0 +1,5 @@
+diagonal and off-diagonal margins: 53/12500 31/25000
+diagonal and off-diagonal margins: 313/1250 1/2000
+25-index geometric mean 12599565.476611497
+mask geometric mean 3632775369064.63
+Independent Python enumeration: all 26 mask counts agree

@@ -1,0 +1,7 @@
+Source check passed
+'Erdos404.Restart.aligned_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.Restart.full_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.Restart.deterministic_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom check passed
+replaying Erdos404.Q2UniformRestart
+Kernel replay passed

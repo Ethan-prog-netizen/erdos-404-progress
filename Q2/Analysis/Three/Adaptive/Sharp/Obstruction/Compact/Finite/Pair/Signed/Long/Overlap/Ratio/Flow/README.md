@@ -1,0 +1,115 @@
+# Erdős 404, Question 2 · A consistent law of successful paths at 3
+
+Research argument for review, using the written estimates enclosed under Base. Neither those analytic prerequisites nor the new argument have been verified in Lean. The finite computations are independently replayable. No assertion of priority or of a solution for all multipliers is intended.
+
+## 1. Claim
+
+Let $L=\lfloor\log_3 Y\rfloor$. Write $F_Y(k)$ for the fraction of $1\le a\le Y$ admitting a finite sum of distinct factorials with smallest term $a!$ and valuation at least $v_3(a!)+k$. Let $\beta_3$ be the infimum of the fixed-precision full-period proportions. I obtain
+$$F_Y(\lfloor1.2750006L\rfloor)\longrightarrow\beta_3.$$
+At least $Y^{0.30833}$ distinct sums witness this on a set of starts of proportion tending to $\beta_3$. The previous proposed multiplier was 1.26804.
+
+There is also a distributional conclusion. Use the aligned charts of Base, with valuation measured from the start of the chart tail. Put
+$$c=1.2750004,\quad d=\lfloor0.0000002L\rfloor,\quad e=\lfloor0.0000004L\rfloor.$$
+Let $W$ be the first group cut at or above $cL$. Draw words from the law below conditioned on success through $W+d$. Use enough groups after $W$ to supply $d$ digits. At each group cut $U$ from $0.65L$ to $W$, the passing remainder is the negative of the already selected sum divided by the next factorial, in $\mathbb Z_3$.
+
+For **every** window of group cuts $U\le B\le W$ with $B-U\le d$, the joint distribution of
+
+* the remainder at $U$ modulo $3^d$,
+* all actual word choices between $U$ and $B$,
+* the remainder at $B$ modulo $3^d$
+
+is within $3^{-10^{-8}L}$ in total variation of the following experiment. Draw the intervening words by their original independent laws and independently draw a fresh optional suffix sum at $B$ modulo $3^d$, normalized by the factorial at $B$. Use that sum as the final remainder and compute the first remainder backwards by adding the intervening sum and the product times the final remainder. This holds even jointly with the initial prefix at the parent cut $V$ of Section 3, whose comparison law is specified there and is independent of this experiment.
+
+The probability measure on successful paths is the same for every window. Thus for any polynomial-sized collection of such tests, if their forbidden probabilities in the comparison experiments sum to at most $1-\epsilon$ for fixed $\epsilon>0$, a fraction at least $\epsilon-o(1)$ of the successful paths avoids them all. Tests can depend on the start. This includes single-cut exclusions at every boundary by taking $U=B$. It does not assert that different windows are independent on the actual path.
+
+## 2. Refining the tags
+
+At $X=27z$ write $P_i=\prod_{j=1}^i(X+j)$ and $P_0=1$. Each binary mask on indices 0 through 26 gives a polynomial sum $S$ of the indicated $P_i$. Put $A=P_{27}, H=P'_{27}$ and $M=3^{13}$. Count multiples to get $v_3(A)=13+v_3(z+1)$ and $3^{10}\mid H$. For $(x,y)=(S,S')$ use the tag
+$$ (x\bmod K,\ y-C\lfloor x/K\rfloor\bmod N) $$
+with parameters
+
+| condition | $K$ | $N$ | $C\bmod N$ |
+|---|---:|---:|---|
+| $3\nmid z+1$ | $M$ | $3^{11}$ | $H(A/M)^{-1}$ |
+| $3\mid z+1$ | $3M$ | $3^{10}$ | $0$ |
+
+Choose the least mask per tag and use uniform independent choices between groups. Adding $(Au,Hu+Av)$ preserves the tag, since $K\mid A$, $N\mid A$ and $C(A/K)\equiv H\pmod N$. The new equivalence refines that of Base. Agreement of both coordinates of the original pair modulo $3^{24}$ suffices for equal tags.
+
+The partition depends only on $X\bmod 3^{11}$. In the first case $A/M$ is needed only modulo 3 and all individual factors have valuation at most 3, so its unit residue is fixed. In either case if two masks have equal tags, their difference polynomial $G$ has $3^{10}\mid G'$. Translating by a multiple of $3^{11}$ changes $G$ by a multiple of $3^{21}$ and preserves $G'$ modulo $N$. This preserves the equality test including the quotient adjustment. Translate back for the converse. Thus there are 6561 environments. The suffix-only partition obeys the same argument. Its value residues modulo $M$ are unchanged under translation since suffix derivatives are divisible by $3^6$.
+
+### Exact counting
+
+Set $m=3^8$, $R=K/m$, $T=N/m$ and $D=P'_{18}(P_{18}/m)^{-1}\bmod m$. Here $v_3(P_{18})=8$ and $3^6\mid D$. Every suffix on indices 18 through 26 has zero label
+$$ (x\bmod m,\ y-D\lfloor x/m\rfloor\bmod m). $$
+Indeed this follows from the product rule. The label is unchanged by adding such a suffix, and equal full tags imply equal labels since $m\mid C$ and $m\mid DR$. For prefixes of one label take differences from a fixed representative. The difference has $x=mw$ and $y\equiv Dw\bmod m$. Its full class in this subgroup is given by
+$$ r=w\bmod R,\quad t=(y-Dr-C\lfloor w/R\rfloor)/m\bmod T.$$
+These coordinates classify the differences because equality of tags means that the difference lies in the lattice generated by $(K,C)$ and $(0,N)$. In adding two coordinate pairs a wrap of the first coordinate adds $(DR-C)/m$ to the second. Thus a bitset on $RT=6561$ positions suffices to count unions within each label. The computation keeps $x$ modulo $3M$ since $3C\equiv0\pmod N$ when $K=M$.
+
+The table columns give $z$, full count $q_z$, suffix count, peak raw 18-bit prefix multiplicity modulo $m$, and peak distinct suffix multiplicity at fixed value modulo $M$. The product of the peaks bounds the number of full classes at any fixed value modulo $M$, by first forcing the prefix residue modulo $m$, then the suffix value. The replay uses another lift of the input, reversed subset generation and direct coordinates for each prefix with its label removed. Both methods share the algebra above.
+
+For $s=4760/19683$ and $\alpha=0.19$, check.py verifies
+$$\overline{\log_3 q_z}>(1+s)27/2,\qquad
+\max_a\Pr(S\equiv a\bmod M)\le 1/192000<3^{-(1-\alpha)27/2}.$$
+Indeed the product of every ninth sorted count starting with the smallest, squared, exceeds $3^{24443}$, and $729\cdot27(1+s)=24443$. Each batch has nine entries. Periodicity gives a bounded error in the log sum for any run.
+
+## 3. Pointwise transfer retaining the early prefix
+
+Use Base/README.md Sections 3 and 4 with these replacements. The initial nine balanced rows stay unchanged. The word lists now require eleven fixed digits. Take the logarithmic jump cap at least 24. The separation depth 24, whole-group overshoot bound and stopping rule at $40$ times the cap still apply. The successive forced residues use only the value modulo $M$, even in the second case. Thus the capped early density bound is $3^{\alpha I+O(\log L)}$ at a group cut of valuation $I$. The chart increment margin $(s-\alpha-0.0001)/4>1/5000$ holds. In the slope and energy arguments the cost of forcing a common run of valuation $I$ is at most $3^{-(1+s)I+O(\log L)}$ by periodicity and counting multiples. These are the alphabet inputs in Base and its cited arguments.
+
+In particular retain the finite-chart candidates for fixed loss, with bounded densities as there. Outside $o(Y)$ exceptions use the simultaneous local primitive energy estimate of Base Section 3 for a block of valuation $J$,
+$$D_k^*\le3^{-sk+(1+s)(k-J)_++o(\sqrt L)},\qquad L^{1/4}+2\le k\le0.84L.$$
+This also applies to fresh optional suffixes by taking enough whole groups to exceed the tested depth. Only $O(L)$ offsets and polynomially many tests are used. For sampling the large block use the restriction for the individual shell on the parent, not a restriction involving deeper shells.
+
+Take $v=0.63750045$, $h=1-v$, $V$ the first cut at or above $vL$, $m_0=\lfloor0.0001L\rfloor$. At any cut $U$ give passing prefixes mass $\mu_U=3^U$ times their original draw probability. Write $y_P$ for the remainder of prefix $P$ at $V$. Write $f^{V}_{m_0}$ for the normalized density of the next optional sum modulo $3^{m_0}$, meaning $3^{m_0}$ times its probability mass function. Put
+$$\lambda(P)=\mu_V(P)f^{V}_{m_0}(y_P),\qquad Z=\sum_P\lambda(P)=R_{V+m_0}\in[2\tau,T_0]$$
+for the fixed chart bounds. The early comparison law is $\lambda/Z$.
+
+For every $U$ in Section 1, let $\mu_U(P,z)$ denote the mass restricted to early prefix $P$ and remainder $z$ modulo $3^e$. The needed estimate is
+$$\sum_P\max_z |3^e\mu_U(P,z)-\lambda(P)|\le 3^{-4\cdot10^{-8}L}.\tag{1}$$
+This is the absolute-error estimate before summing out prefixes in Base Section 4. To check it, put $J=U-V$. We have $J>m_0$ and $J+e<V-O(\log L)$ since $2v-c=0.0000005$. For the intervening multiplier $D_0$, the scaled mass is $\mu_V(P) f_{J+e}(y_P-D_0z)$ with the block density. The affine progression and coefficient bound of Base apply through this precision. In normalized conductor $h\le i\le v$, put $M_i=si-\alpha(v-i)$. The three squared kernel exponents are
+$$2(i-h)-(i+M_i)/2,\quad i-h-0.9M_i,\quad i-h-0.7M_i-i/20.$$
+Each subtracted from $si$ leaves more than $0.00000144$ by affine endpoint checks. With $b=0.0000004$, the rate after taking a square root and summing over shifts exceeds
+$$ (0.00000144-(1+s)b)/2-b>7\cdot10^{-8}.$$
+For low conductors the rates before lower order errors are at least $0.0001s/2$ up to shell $J$ where shifts disappear, and $(s(0.65-v)-b)/2-b$ above $J$. These bounds follow by the absolute shell Fourier inequality (5) of Base/Prior/Joint/Previous/Direct/README.md with the sharper kernel in its parent directory. Summing shells, applying Markov and taking the polynomial union gives (1). All assertions hereafter are on the retained starts. Averaging over lifts gives (1) at each smaller precision as well.
+
+## 4. Comparing measures on paths
+
+At cut $U$ let $f^U_j$ denote the normalized density of the independent optional suffix through $j$ digits. Put
+$$\rho_U(Q)=\mu_U(Q)f^U_d(y_Q)$$
+on complete passing histories $Q$ through that cut. If $B$ is the very next cut and $I=B-U$, projection of $\rho_B$ to histories at $U$ is **exactly**
+$$\mu_U(Q)f^U_{I+d}(y_Q).\tag{2}$$
+Indeed the next word must match $y_Q$ through $I$ digits. Its residual target after division by the multiplier must then match the independent suffix through $d$ digits. The two normalizing powers multiply to $3^{I+d}$.
+
+Here $I=O(\log L)$ and $I+d\le e$. By (1) the mass of each incoming residue at this latter precision is at most $(Z+o(1))3^{-(I+d)}$. Parseval and Cauchy–Schwarz therefore bound the **sum of absolute mass differences** between (2) and $\rho_U$ by
+$$ (Z+o(1))\left(\sum_{d<k\le I+d}D_k^*\right)^{1/2}
+\le 3^{-sd/2+o(L)}.$$
+Projection cannot increase this norm. Telescoping over $O(L)$ adjacent cuts shows that the projection of $\rho_W$ to any $B$ differs from $\rho_B$ by at most $3^{-2\cdot10^{-8}L}$ for large $L$, since $s\cdot0.0000002/2>2\cdot10^{-8}$. Each total mass is $Z+O(3^{-4\cdot10^{-8}L})$ by (1) and the mean-one property. The normalized terminal measure is exactly the law of prefixes at $W$ conditioned on success through $W+d$.
+
+For a window of valuation $I=B-U\le d$, fix intervening words $A$ of draw probability $p_A$, normalized sum $T_A$ and common multiplier $D_A$. For final residue $z\bmod3^d$, the projected joint mass under $\rho_B$ is
+$$3^I p_A f^B_d(z)\,\mu_U(P, T_A+D_Az\bmod3^{I+d}).$$
+The incoming residue modulo $3^d$ is already determined. Since $I+d\le e$, (1) permits replacing the last factor by $3^{-I-d}\lambda(P)$. On summing absolute errors over $P,A,z$ the cost is at most $3^{-4\cdot10^{-8}L}$ since $\sum_A p_A=1$ and $\sum_z f^B_d(z)=3^d$. Projecting the terminal measure as above and normalizing proves Section 1. The union bound needs no consistency assumptions on the comparison experiments.
+
+The success probability is $(Z+o(1))3^{-W-d}$. Each draw through $W$ costs at most $3^{-(1+s)W+O(\log L)}$. Consequently even a fixed positive fraction of the conditional law requires at least $3^{sW-d-O(\log L)}$ distinct prefixes, each with a completion. Distinct masks give distinct sums by factorial domination. Since $sc-0.0000002>0.30833$, this gives the count. Also $W+d\ge\lfloor1.2750006L\rfloor$. Letting the fixed chart loss tend to zero gives the lower proportion, and comparison to each fixed gain gives the upper proportion.
+
+## 5. What is still needed
+
+For a proposed more distant endpoint $W'$, define the nonnegative one-sided loss at each consecutive pair $U,B$ by
+$$\ell_U=\sum_Q\mu_U(Q)\left(f^U_d(y_Q)-f^U_{B-U+d}(y_Q)\right)_+.$$
+Equation (2) implies $\|\rho_{W'}\|_1\ge\|\rho_W\|_1-\sum_{W\le U<W'}\ell_U$. Thus a bound below the available mass by a fixed margin would suffice for those starts. Even a bound for these losses restricted to retained histories would work by discarding excess child mass at each step. This asks only for control of decreases and does not require all the joint laws above.
+
+The unresolved issue is integrating these decreases against the actual later prefix masses. Local energy controls the uniform integral. The proof transferring it to those masses still needs $U-V+e<V-O(\log L)$. The comparison laws themselves cannot simply be iterated beyond that range, because the next division consumes incoming digits. This is where the argument stops.
+
+## Reproduction
+
+Run in this directory with Python 3 and a C++17 OpenMP compiler. Keep assertions enabled.
+
+~~~sh
+python3 check.py
+g++ -std=c++17 -O3 -march=native -fopenmp refine.cpp -o refine
+OMP_NUM_THREADS=8 ./refine | sort -n > regenerated
+cmp table regenerated
+g++ -std=c++17 -O3 -march=native -fopenmp replay.cpp -o replay
+OMP_NUM_THREADS=8 ./replay
+~~~
+
+Base contains the previous proof and its dependencies at their own historical constants. The finite checks do not verify any analytic limit.

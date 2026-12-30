@@ -1,0 +1,5 @@
+Verified group rate and maximum atom bounds.
+Minimum squared margin 3659/10000 9578617/80000000
+Minimum squared margin 6341/10000 1931/3200000
+Witness exponent 58637/200000 tail coverage margin 31/40
+All path and terminal transfer margins verified.

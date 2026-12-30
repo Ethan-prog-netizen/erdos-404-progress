@@ -1,0 +1,4 @@
+endpoint 1923/5000 penalties (Fraction(-5893921, 20000000), Fraction(-4493829, 40000000))
+endpoint 3077/5000 penalties (Fraction(-882099, 20000000), Fraction(-8231, 40000000))
+six rows 2187 triple cases 243 energy exponent lower estimate 0.2146705258490147
+witness exponent 0.263835 linearization margin 1/1250

@@ -1,0 +1,5 @@
+27-index universal upper rate 669469/984150 0.680250978001321
+Induction margins passed
+18 direct one-step inequalities checked
+36 small concatenation inequalities checked
+100 weighted multi-frequency examples passed

@@ -1,0 +1,26 @@
+replaying Erdos404.Q2Words
+Exit status 0
+replaying Erdos404.Q2Limits
+Exit status 0
+replaying Erdos404.Q2Sharp
+Exit status 0
+replaying Erdos404.Q2Defect
+Exit status 0
+replaying Erdos404.Q2Restart
+Exit status 0
+replaying Erdos404.Q2Cases
+Exit status 0
+replaying Erdos404.Q2First
+Exit status 0
+replaying Erdos404.Q2Growing
+Exit status 0
+replaying Erdos404.Q2Strip
+Exit status 0
+replaying Erdos404.Q2Strip35
+Exit status 0
+replaying Erdos404.Q2SevenShell
+Exit status 0
+replaying Erdos404.Q2Strip7
+Exit status 0
+replaying Erdos404.Q2Beyond
+Exit status 0

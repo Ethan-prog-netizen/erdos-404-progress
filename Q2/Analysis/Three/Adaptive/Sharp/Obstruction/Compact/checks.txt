@@ -1,0 +1,6 @@
+Revised induction, terminal and transfer margins passed
+All 243 separating guard environments have zero deletions
+Valuations and periods passed
+Index period 150094635296999121 reduction factor 323257909929174534292273980721360271853387
+Weighted checks on actual small factorial fibres 1243
+Sufficient geometric mean 25.93 passed the exact budget comparison

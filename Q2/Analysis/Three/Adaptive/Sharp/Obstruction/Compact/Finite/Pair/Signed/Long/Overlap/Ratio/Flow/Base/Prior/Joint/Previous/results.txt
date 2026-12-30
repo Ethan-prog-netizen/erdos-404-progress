@@ -1,0 +1,4 @@
+i = 1849/5000 margins [Fraction(1418453, 5000000), Fraction(2833249, 25000000), Fraction(3113757, 25000000)]
+i = 3151/5000 margins [Fraction(1877, 5000000), Fraction(15721, 25000000), Fraction(116553, 25000000)]
+Witness exponent 6867/25000 linearization slack 1/2500
+Triple and six-row bounds, slope margins and obstruction checks passed.

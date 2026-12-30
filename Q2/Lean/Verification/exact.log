@@ -1,0 +1,6 @@
+Source check passed
+'Erdos404.Restart.exact_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos404.Restart.exact_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom check passed
+replaying Erdos404.Q2ExactClass
+Kernel replay passed

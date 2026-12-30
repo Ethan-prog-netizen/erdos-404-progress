@@ -1,0 +1,2 @@
+p = 3 regular margin 1057/500 final margin 2663/1000000 parent margin 1/500
+p = 5 regular margin 318/125 final margin 311/125000 parent margin 1/125

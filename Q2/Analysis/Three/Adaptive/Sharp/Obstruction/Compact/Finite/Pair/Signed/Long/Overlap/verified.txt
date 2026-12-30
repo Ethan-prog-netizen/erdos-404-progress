@@ -1,0 +1,4 @@
+Verified suffix multiplicities and table bounds
+Guard table passed, six independent replays
+Triple count and slope margins passed
+Common-bit costs and late collision margins passed [27325, 26788, 24020]

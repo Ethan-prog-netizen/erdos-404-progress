@@ -1,0 +1,7 @@
+low shell margin 236146431/100000000000
+short progression margin 676693/50000000
+squared high shell margin 669293/100000000000 low shell rate 10931/10000000000
+density exponents after selection 6891506431/50000000000 6891979569/50000000000
+full-resolution support exponent upper bound 138079719/1000000000
+All margin checks passed
+Mixed frequency and interval checks passed
